@@ -30,9 +30,13 @@ function eq(schema, name, value) {
   return { property: name, [type]: { equals: value } };
 }
 
-// Public entry types: "Teaching", "Sermon" and every "Resources…" option
-// (e.g. "Resources", "Resources: Book", "Resources: Website").
-const isPublicType = name => /^(teaching|sermon|resources?\b)/i.test((name || '').trim());
+// Public entry types: "Teaching", "Sermon", "Resources" / "Resources: …" and the resource kinds
+// used as their own options (Book, Website, Video, Images, Audio / Podcast).
+const RESOURCE_KINDS = /^(book|website|video|images?|audio|podcast|audio\s*\/\s*podcast)$/i;
+const isPublicType = name => {
+  const n = (name || '').trim();
+  return /^(teaching|sermon|resources?\b)/i.test(n) || RESOURCE_KINDS.test(n);
+};
 
 // Notion only pre-filters by Entry type. Status is checked here in the script,
 // because Notion's own filter misses renamed select options.
@@ -244,6 +248,7 @@ async function main() {
     const rm = /^resources?\s*[:\-–]\s*(.+)$/i.exec(props['Entry type'] || '');
     if (rm) { props['Entry type'] = 'Resources'; props['Media type'] = [rm[1].trim()]; }
     else if (/^resources?$/i.test(props['Entry type'] || '')) props['Entry type'] = 'Resources';
+    else if (RESOURCE_KINDS.test(props['Entry type'] || '')) { props['Media type'] = [props['Entry type']]; props['Entry type'] = 'Resources'; }
     const html = await renderBlocks(await children(pg.id));
     entries.push({
       id: pg.id.replace(/-/g, ''),
