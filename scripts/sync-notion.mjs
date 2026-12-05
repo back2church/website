@@ -1,7 +1,7 @@
 // Pulls the PUBLIC entries of the "B2C master database" from Notion
 // and writes them to data/wiki.json (+ downloads Notion-hosted images to media/).
 //
-// Public = Entry type "Resources"/"Teaching"/"Sermon"  AND  Status "Published".
+// Public = Entry type "Teaching"/"Sermon"/"Resources…" (any "Resources: …" option)  AND  Status "Published".
 // Contacts, Tasks, Meetings, Events and drafts are NEVER exported.
 //
 // Needs env NOTION_TOKEN (internal integration secret, shared with the database).
@@ -30,14 +30,30 @@ function eq(schema, name, value) {
   return { property: name, [type]: { equals: value } };
 }
 
+// Public entry types: "Teaching", "Sermon" and every "Resources…" option
+// (e.g. "Resources", "Resources: Book", "Resources: Website").
+const isPublicType = name => /^(teaching|sermon|resources?\b)/i.test((name || '').trim());
+
 // Notion only pre-filters by Entry type. Status is checked here in the script,
 // because Notion's own filter misses renamed select options.
-const publicFilter = schema => ({ or: ['Resources', 'Teaching', 'Sermon'].map(t => eq(schema, 'Entry type', t)) });
+function publicFilter(schema) {
+  const prop = schema['Entry type'];
+  if (!prop) throw new Error('Property "Entry type" not found in the Notion database.');
+  const names = (prop[prop.type]?.options || []).map(o => o.name).filter(isPublicType);
+  if (!names.length) throw new Error('No public options (Teaching / Sermon / Resources…) in "Entry type".');
+  return { or: names.map(t => eq(schema, 'Entry type', t)) };
+}
 const optionName = p => (p?.select || p?.status)?.name?.trim() || null;
 const isPublished = pg => optionName(pg.properties['Status']) === 'Published';
 
-// Properties that may be published. Everything else (Email, Mobile, Address, Birthdate, …) is dropped.
-const SAFE_PROPS = ['Entry type', 'Language', 'Series', 'Lesson type', 'Media type', 'Ministry', 'Depth', 'Tags', 'URL'];
+// Properties that may be published, as [Notion name, name in wiki.json].
+// Everything else (Email, Mobile, Address, Birthdate, Summary, …) is dropped.
+const SAFE_PROPS = [
+  ['Entry type', 'Entry type'], ['Language', 'Language'], ['Series', 'Series'],
+  ['Lesson type', 'Lesson type'], ['Ministry', 'Ministry'], ['Level', 'Level'],
+  ['Category', 'Category'], ['Curriculum unit', 'Curriculum unit'], ['Tags', 'Tags'],
+  ['Source URL', 'URL'], ['URL', 'URL'],
+];
 
 async function notion(method, url, body, attempt = 0) {
   const res = await fetch(API + url, {
@@ -158,9 +174,29 @@ async function renderBlocks(blocks) {
   return html;
 }
 
-function propValue(p) {
+// Titles of related pages (e.g. "Series"), cached; only for pages the integration can read.
+const titleCache = new Map();
+async function pageTitle(id) {
+  if (!titleCache.has(id)) {
+    let t = null;
+    try {
+      const pg = await notion('GET', `/pages/${id}`);
+      const tp = Object.values(pg.properties).find(p => p.type === 'title');
+      t = plain(tp?.title).trim() || null;
+    } catch { t = null; }
+    titleCache.set(id, t);
+  }
+  return titleCache.get(id);
+}
+
+async function propValue(p) {
   if (!p) return null;
   switch (p.type) {
+    case 'relation': {
+      const titles = [];
+      for (const r of p.relation || []) { const t = await pageTitle(r.id); if (t) titles.push(t); }
+      return titles;
+    }
     case 'select': return p.select?.name ?? null;
     case 'status': return p.status?.name ?? null;
     case 'multi_select': return p.multi_select.map(o => o.name);
@@ -199,10 +235,15 @@ async function main() {
     const title = plain(titleProp?.title).trim();
     if (!title || /template/i.test(title)) continue;
     const props = {};
-    for (const k of SAFE_PROPS) {
-      const v = propValue(pg.properties[k]);
-      if (v && (!Array.isArray(v) || v.length)) props[k] = v;
+    for (const [k, out] of SAFE_PROPS) {
+      if (props[out]) continue;
+      const v = await propValue(pg.properties[k]);
+      if (v && (!Array.isArray(v) || v.length)) props[out] = v;
     }
+    // "Resources: Book" → Entry type "Resources" + Media type "Book" (keeps the website's filters simple).
+    const rm = /^resources?\s*[:\-–]\s*(.+)$/i.exec(props['Entry type'] || '');
+    if (rm) { props['Entry type'] = 'Resources'; props['Media type'] = [rm[1].trim()]; }
+    else if (/^resources?$/i.test(props['Entry type'] || '')) props['Entry type'] = 'Resources';
     const html = await renderBlocks(await children(pg.id));
     entries.push({
       id: pg.id.replace(/-/g, ''),

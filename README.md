@@ -5,8 +5,10 @@ Static website for **back2church.org**: landing page, Good News & Truth app link
 ## How the wiki works
 - `scripts/sync-notion.mjs` runs in GitHub Actions on every push and hourly (at :17).
 - It exports **only** public entries to `data/wiki.json`:
-  - Entry type **Resources / Teaching / Sermon**, and
+  - Entry type **Teaching / Sermon** or any **Resources…** option (e.g. "Resources: Book" → shown as Resource, kind "Book"), and
   - Status **Published**.
+- Exported properties: Entry type, Language, Series (titles of the linked series pages), Lesson type, Ministry, Level, Category, Curriculum unit, Tags, Source URL. Summary, Key Scriptures, Slug and private fields are not exported.
+- Full list of what the site needs from Notion: Notion page "Notion dependencies – website, app & automations" (back2church Dashboard).
 - Contacts, Tasks, Meetings, Events, drafts and private fields (Email, Mobile, Address, Birthdate) are never exported. Pages titled "…template…" are skipped.
 - To publish a teaching: set its Status to **Published** in Notion. It appears after the next hourly run (or run the workflow manually: Actions → "Sync Notion wiki & deploy" → Run workflow).
 
