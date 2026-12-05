@@ -32,7 +32,7 @@ function eq(schema, name, value) {
 
 // Public entry types: "Teaching", "Sermon", "Resources" / "Resources: …" and the resource kinds
 // used as their own options (Book, Website, Video, Images, Audio / Podcast).
-const RESOURCE_KINDS = /^(book|website|video|images?|audio|podcast|audio\s*\/\s*podcast)$/i;
+const RESOURCE_KINDS = /^(book|website|video|images?|audio|podcast|audio\s*\/\s*podcast|bible\s*study\s*aids?)$/i;
 const isPublicType = name => {
   const n = (name || '').trim();
   return /^(teaching|sermon|resources?\b)/i.test(n) || RESOURCE_KINDS.test(n);
