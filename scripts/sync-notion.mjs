@@ -82,12 +82,13 @@ async function notion(method, url, body, attempt = 0) {
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const safeUrl = u => (/^(https?:|mailto:)/i.test(u || '') ? u : (u && /^[\w.-]+\.[a-z]{2,}/i.test(u) ? 'https://' + u : null));
 
+let pageLang = 'en';   // language of the page being rendered: 'en' or 'de'
 function richText(arr = []) {
   return arr.map(t => {
     const a = t.annotations || {};
     const href = t.href && safeUrl(t.href) && !t.href.includes('notion.so') ? t.href : null;
     let s = esc(t.plain_text);
-    if (!href && !a.code) s = linkVerses(s);   // "John 3:16" → NASB 1995 on BibleGateway
+    if (!href && !a.code) s = linkVerses(s, pageLang);   // Bible references → links (see verse-links.mjs)
     if (a.code) s = `<code>${s}</code>`;
     if (a.bold) s = `<strong>${s}</strong>`;
     if (a.italic) s = `<em>${s}</em>`;
@@ -251,6 +252,7 @@ async function main() {
     if (rm) { props['Entry type'] = 'Resources'; props['Media type'] = [rm[1].trim()]; }
     else if (/^resources?$/i.test(props['Entry type'] || '')) props['Entry type'] = 'Resources';
     else if (RESOURCE_KINDS.test(props['Entry type'] || '')) { props['Media type'] = [props['Entry type']]; props['Entry type'] = 'Resources'; }
+    pageLang = /^(german|deutsch)$/i.test(String(props['Language'] || '')) ? 'de' : 'en';
     const html = await renderBlocks(await children(pg.id));
     entries.push({
       id: pg.id.replace(/-/g, ''),
