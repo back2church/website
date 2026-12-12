@@ -55,7 +55,7 @@ const isPublished = pg => optionName(pg.properties['Status']) === 'Published';
 const SAFE_PROPS = [
   ['Entry type', 'Entry type'], ['Language', 'Language'], ['Series', 'Series'],
   ['Lesson type', 'Lesson type'], ['Ministry', 'Ministry'], ['Level', 'Level'],
-  ['Category', 'Category'], ['Curriculum unit', 'Curriculum unit'], ['Tags', 'Tags'],
+  ['Category', 'Category'], ['Tags', 'Tags'],
   ['Source URL', 'URL'], ['URL', 'URL'],
 ];
 
