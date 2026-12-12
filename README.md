@@ -8,6 +8,7 @@ Static website for **back2church.org**: landing page, Good News & Truth app link
   - Entry type **Teaching / Sermon / Resources** or a resource kind (**Book, Website, Video, Images, Audio / Podcast**, also "Resources: Book") → shown as Resource with its kind, and
   - Status **Published**.
 - Exported properties: Entry type, Language, Series (titles of the linked series pages), Lesson type, Ministry, Level, Category, Tags, Source URL. Summary, Key Scriptures, Slug and private fields are not exported.
+- Bible references in the page text (e.g. "John 3:16", "1 Cor 15:1-5", "Matthew 5:3-12; 6:1-4") become links to that passage in the **NASB 1995** on BibleGateway (`scripts/verse-links.mjs`). English book names and common abbreviations only; text that is already a link or code is left alone. "Job", "Mark", "Acts", "James", "John" and similar names are only linked with chapter:verse, so prose like "Mark my words" stays plain.
 - Full list of what the site needs from Notion: Notion page "Notion dependencies – website, app & automations" (back2church Dashboard).
 - Contacts, Tasks, Meetings, Events, drafts and private fields (Email, Mobile, Address, Birthdate) are never exported. Pages titled "…template…" are skipped.
 - To publish a teaching: set its Status to **Published** in Notion. It appears after the next hourly run (or run the workflow manually: Actions → "Sync Notion wiki & deploy" → Run workflow).

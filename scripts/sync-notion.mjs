@@ -10,6 +10,7 @@
 import { mkdir, writeFile, rm } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
+import { linkVerses } from './verse-links.mjs';
 
 const TOKEN = process.env.NOTION_TOKEN;
 const DATABASE_ID = process.env.NOTION_DATABASE_ID || '2cc4485380c34b78b457c486a96afc5a';
@@ -83,14 +84,15 @@ const safeUrl = u => (/^(https?:|mailto:)/i.test(u || '') ? u : (u && /^[\w.-]+\
 
 function richText(arr = []) {
   return arr.map(t => {
-    let s = esc(t.plain_text);
     const a = t.annotations || {};
+    const href = t.href && safeUrl(t.href) && !t.href.includes('notion.so') ? t.href : null;
+    let s = esc(t.plain_text);
+    if (!href && !a.code) s = linkVerses(s);   // "John 3:16" → NASB 1995 on BibleGateway
     if (a.code) s = `<code>${s}</code>`;
     if (a.bold) s = `<strong>${s}</strong>`;
     if (a.italic) s = `<em>${s}</em>`;
     if (a.strikethrough) s = `<s>${s}</s>`;
     if (a.underline) s = `<u>${s}</u>`;
-    const href = t.href && safeUrl(t.href) && !t.href.includes('notion.so') ? t.href : null;
     if (href) s = `<a href="${esc(href)}" target="_blank" rel="noopener">${s}</a>`;
     return s;
   }).join('');
