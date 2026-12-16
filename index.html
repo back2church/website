@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>back2church – Kirche bauen, wie JESUS es will</title>
 <meta name="description" content="back2church – Building Church CHRIST's way. Good News &amp; Truth App and the back2church Wiki.">
 <meta property="og:title" content="back2church">
@@ -54,11 +54,22 @@ nav.main{margin-left:auto;display:flex;flex-wrap:wrap;align-items:center;gap:4px
 /* web app: install button, and back / reload when running as an installed app */
 .install{margin-left:8px;color:#000;background:var(--accent);font:700 13px var(--body);border:1px solid var(--accent);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
 .install:hover{filter:brightness(1.08)}
-.appnav{display:none;gap:6px;margin-right:4px}
-.appnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line-2);background:none;color:var(--text);font:600 20px/1 var(--body);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.appnav{display:none;gap:10px;margin-right:8px}
+.appnav button{width:52px;height:52px;border-radius:50%;border:1px solid var(--line-2);background:none;color:var(--text);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.appnav svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.75;stroke-linecap:round;stroke-linejoin:round;display:block}
 .appnav button:hover{border-color:var(--accent);color:var(--accent)}
 html.standalone .appnav{display:flex}
-html.standalone header{padding-top:env(safe-area-inset-top)}
+/* installed app: keep clear of the screen edges, rounded corners and system bar */
+html.standalone header{padding-top:max(14px,env(safe-area-inset-top))}
+html.standalone header .wrap{padding-left:max(28px,calc(env(safe-area-inset-left) + 20px));padding-right:max(28px,calc(env(safe-area-inset-right) + 20px))}
+html.standalone .wrap{padding-left:max(24px,calc(env(safe-area-inset-left) + 16px));padding-right:max(24px,calc(env(safe-area-inset-right) + 16px))}
+@media (max-width:520px){
+  .appnav{gap:8px;margin-right:2px}
+  .appnav button{width:46px;height:46px}
+  .appnav svg{width:26px;height:26px}
+  html.standalone header .wrap{padding-left:max(18px,calc(env(safe-area-inset-left) + 12px));padding-right:max(18px,calc(env(safe-area-inset-right) + 12px))}
+  html.standalone .brand span{font-size:16px}
+}
 .ios-hint{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:50;max-width:420px;margin:0 auto;background:var(--card);border:1px solid var(--line-2);border-radius:16px;padding:20px 48px 20px 20px;color:var(--soft);font-size:15px;line-height:1.5}
 .ios-hint strong{color:var(--text)}
 .ios-hint button{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line-2);background:none;color:var(--text);cursor:pointer}
@@ -206,8 +217,8 @@ footer.site nav a:hover{color:var(--text)}
 <header>
   <div class="wrap bar">
     <div class="appnav">
-      <button type="button" id="backBtn">←</button>
-      <button type="button" id="reloadBtn">↻</button>
+      <button type="button" id="backBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 5l-7 7 7 7"/></svg></button>
+      <button type="button" id="reloadBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5"/></svg></button>
     </div>
     <a class="brand" href="#top"><img src="assets/logo.png" alt="" width="44" height="44"><span>back2church</span></a>
     <nav class="main" aria-label="Main">
