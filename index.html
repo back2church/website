@@ -10,7 +10,12 @@
 <meta property="og:image" content="https://back2church.org/assets/hero.jpg">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="assets/logo.png" type="image/png">
-<link rel="apple-touch-icon" href="assets/logo.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="back2church">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -46,6 +51,17 @@ nav.main{margin-left:auto;display:flex;flex-wrap:wrap;align-items:center;gap:4px
 .navlink[aria-current=page]{color:var(--text);border-bottom-color:var(--accent)}
 .lang{margin-left:8px;color:var(--text);background:none;font:600 13px var(--body);letter-spacing:.08em;border:1px solid var(--line-2);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
 .lang:hover{border-color:var(--accent);color:var(--accent)}
+/* web app: install button, and back / reload when running as an installed app */
+.install{margin-left:8px;color:#000;background:var(--accent);font:700 13px var(--body);border:1px solid var(--accent);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
+.install:hover{filter:brightness(1.08)}
+.appnav{display:none;gap:6px;margin-right:4px}
+.appnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line-2);background:none;color:var(--text);font:600 20px/1 var(--body);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.appnav button:hover{border-color:var(--accent);color:var(--accent)}
+html.standalone .appnav{display:flex}
+html.standalone header{padding-top:env(safe-area-inset-top)}
+.ios-hint{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:50;max-width:420px;margin:0 auto;background:var(--card);border:1px solid var(--line-2);border-radius:16px;padding:20px 48px 20px 20px;color:var(--soft);font-size:15px;line-height:1.5}
+.ios-hint strong{color:var(--text)}
+.ios-hint button{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line-2);background:none;color:var(--text);cursor:pointer}
 
 /* buttons */
 .cta{display:flex;flex-wrap:wrap;gap:12px}
@@ -189,6 +205,10 @@ footer.site nav a:hover{color:var(--text)}
 
 <header>
   <div class="wrap bar">
+    <div class="appnav">
+      <button type="button" id="backBtn">←</button>
+      <button type="button" id="reloadBtn">↻</button>
+    </div>
     <a class="brand" href="#top"><img src="assets/logo.png" alt="" width="44" height="44"><span>back2church</span></a>
     <nav class="main" aria-label="Main">
       <a class="navlink" href="#top" id="navHome" data-i18n="navHome">Start</a>
@@ -196,9 +216,11 @@ footer.site nav a:hover{color:var(--text)}
       <a class="navlink app-link" href="https://gospel.back2church.org/?lang=de" target="_blank" rel="noopener">App ↗</a>
       <a class="navlink" href="#kontakt" id="navContact" data-i18n="navContact">Kontakt</a>
       <button class="lang" id="langBtn" type="button">EN</button>
+      <button class="install" id="installBtn" type="button" data-i18n="install" hidden>App installieren</button>
     </nav>
   </div>
 </header>
+<div class="ios-hint" id="iosHint" role="dialog" hidden><span id="iosHintText"></span><button type="button" id="iosHintClose">✕</button></div>
 
 <main id="top">
   <section class="hero">
@@ -335,6 +357,8 @@ footer.site nav a:hover{color:var(--text)}
       cMail:'E-Mail', cMailCta:'E-Mail schreiben →', cTgCta:'Chat starten ↗',
       eyebrow:'Kirche bauen, wie JESUS es will',
       heroTitle:'Gehst du immer noch in die Kirche – oder bist du bereit, die Kirche zu werden?',
+      install:'App installieren', back:'Zurück', reload:'Neu laden', close:'Schliessen',
+      iosHint:'Tippe unten auf <strong>Teilen</strong> (□↑) und dann auf <strong>Zum Home-Bildschirm</strong>.',
       ctaWiki:'Wiki durchsuchen', ctaApp:'App öffnen ↗', appAria:'Good News & Truth – App öffnen', appAlt:'Screenshot der App Good News & Truth',
       appLead:'Unsere kostenlose App: das Evangelium klar erklärt, Antworten auf Glaubensfragen, mehrsprachig – direkt im Browser.',
       appF1:'Das Evangelium klar und biblisch erklärt', appF2:'Antworten auf häufige Glaubensfragen', appF3:'Mehrsprachig – ideal zum Weitergeben',
@@ -367,6 +391,8 @@ footer.site nav a:hover{color:var(--text)}
       cMail:'Email', cMailCta:'Send an email →', cTgCta:'Start a chat ↗',
       eyebrow:"Building Church CHRIST's way",
       heroTitle:'Are you still going to church – or are you ready to become the Church?',
+      install:'Install app', back:'Back', reload:'Reload', close:'Close',
+      iosHint:'Tap <strong>Share</strong> (□↑) at the bottom, then <strong>Add to Home Screen</strong>.',
       ctaWiki:'Search the wiki', ctaApp:'Open the app ↗', appAria:'Good News & Truth – open the app', appAlt:'Screenshot of the Good News & Truth app',
       appLead:'Our free app: the Gospel explained clearly, answers to questions of faith, in multiple languages – right in your browser.',
       appF1:'The Gospel explained clearly and biblically', appF2:'Answers to common questions of faith', appF3:'Multilingual – made for sharing',
@@ -398,12 +424,37 @@ footer.site nav a:hover{color:var(--text)}
     if (!shot.src.endsWith(t('shot'))) shot.src = t('shot');
     document.getElementById('heroVerse').textContent = t('q')[0] + t('heroVerse') + t('q')[1];
     document.getElementById('heroRef').textContent = t('heroRef');
+    for (const [id, k] of [['backBtn','back'],['reloadBtn','reload'],['iosHintClose','close']]) {
+      const b = document.getElementById(id); b.setAttribute('aria-label', t(k)); b.title = t(k);
+    }
+    document.getElementById('iosHintText').innerHTML = t('iosHint');
     const lb = document.getElementById('langBtn'); lb.textContent = lang === 'de' ? 'EN' : 'DE'; lb.setAttribute('aria-label', t('switchTo'));
     document.getElementById('gospelVerse').innerHTML = t('q')[0] + t('gospelVerse') + t('q')[1];
     document.getElementById('gospelRef').textContent = t('gospelRef');
     document.getElementById('pillars').innerHTML = t('pillars').map(p => `<li><h3>${p[0]}</h3><p>${p[1]}</p></li>`).join('');
     renderChips(); renderSeries(); route();
   }
+  /* ---------- web app ---------- */
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  if (standalone) document.documentElement.classList.add('standalone');
+  document.getElementById('backBtn').onclick = () => {
+    if (history.length > 1) history.back(); else location.hash = '#top';
+  };
+  document.getElementById('reloadBtn').onclick = () => location.reload();
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  const $install = document.getElementById('installBtn'), $hint = document.getElementById('iosHint');
+  let installEvent = null;
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvent = e; $install.hidden = false; });
+  addEventListener('appinstalled', () => { installEvent = null; $install.hidden = true; });
+  // iPhone / iPad Safari has no install prompt: show how to add it to the home screen.
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (ios && !standalone) $install.hidden = false;
+  $install.onclick = async () => {
+    if (installEvent) { installEvent.prompt(); await installEvent.userChoice; installEvent = null; $install.hidden = true; }
+    else $hint.hidden = false;
+  };
+  document.getElementById('iosHintClose').onclick = () => { $hint.hidden = true; };
+
   document.getElementById('langBtn').onclick = () => {
     lang = lang === 'de' ? 'en' : 'de'; typeFilter = null; showAll = false;
     try { localStorage.setItem('b2c-lang', lang); } catch(e){}
