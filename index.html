@@ -210,6 +210,13 @@ footer.site nav a:hover{color:var(--text)}
   .scripture .wrap,section.block>.wrap{padding-top:72px;padding-bottom:72px}
   .phone{max-width:240px}
 }
+.bible-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px;margin-top:8px}
+.bible-col h3{margin:0 0 16px;font:700 22px/1.2 var(--head)}
+.bible-col .ccard{margin-bottom:16px}
+.ccard .soon{color:var(--muted-2);font-weight:600;font-size:15px}
+.ccard.soon-card{cursor:default}
+.ccard.soon-card:hover{border-color:var(--line);background:var(--card)}
+.copy{margin:32px 0 0;color:var(--muted);font-size:13px;max-width:80ch}
 </style>
 </head>
 <body>
@@ -332,6 +339,26 @@ footer.site nav a:hover{color:var(--text)}
       </div>
     </div>
   </section>
+  <section class="block" id="bibel">
+    <div class="wrap">
+      <p class="label" data-i18n="bibleLabel">Bibel</p>
+      <h2 class="sec" data-i18n="bibleTitle">Die Bibel lesen</h2>
+      <p class="lead" data-i18n="bibleLead">Gute Bibelübersetzungen zum Lesen und Studieren.</p>
+      <div class="bible-grid">
+        <div class="bible-col">
+          <h3 data-i18n="bibleEn">Englisch</h3>
+          <a class="ccard" href="https://www.lockman.org/nasb/" target="_blank" rel="noopener"><span class="cn">NASB</span><span class="cv">New American Standard Bible 1995</span><span class="cl" data-i18n="bibleOpen">Öffnen ↗</span></a>
+          <a class="ccard" href="https://www.tyndale.com/nlt/" target="_blank" rel="noopener"><span class="cn">NLT</span><span class="cv">New Living Translation</span><span class="cl" data-i18n="bibleOpen">Öffnen ↗</span></a>
+        </div>
+        <div class="bible-col">
+          <h3 data-i18n="bibleDe">Deutsch</h3>
+          <a class="ccard" href="https://www.bibleserver.com/NLB" target="_blank" rel="noopener"><span class="cn">NLB</span><span class="cv">Neues Leben Bibel</span><span class="cl" data-i18n="bibleOpen">Öffnen ↗</span></a>
+          <div class="ccard soon-card"><span class="cn">NDÜ</span><span class="cv" data-i18n="bibleNew">Neue Übersetzung in heutigem Deutsch</span><span class="soon" data-i18n="bibleSoon">in Arbeit</span></div>
+        </div>
+      </div>
+      <p class="copy">Scripture quotations taken from the (NASB®) New American Standard Bible®, Copyright © 1960, 1971, 1977, 1995 by The Lockman Foundation. Used by permission. www.Lockman.org</p>
+    </div>
+  </section>
 </main>
 
 <footer class="site">
@@ -341,6 +368,7 @@ footer.site nav a:hover{color:var(--text)}
       <a href="#top" data-i18n="navHome">Start</a>
       <a href="#wiki">Wiki</a>
       <a class="app-link" href="https://gospel.back2church.org/?lang=de" target="_blank" rel="noopener">Good News &amp; Truth ↗</a>
+      <a href="#bibel" data-i18n="bibleLabel">Bibel</a>
       <a href="#kontakt" data-i18n="navContact">Kontakt</a>
     </nav>
   </div>
@@ -351,6 +379,7 @@ footer.site nav a:hover{color:var(--text)}
   /* ---------- i18n ---------- */
   const T = {
     de: {
+      bibleLabel:'Bibel', bibleTitle:'Die Bibel lesen', bibleLead:'Gute Bibelübersetzungen zum Lesen und Studieren.', bibleEn:'Englisch', bibleDe:'Deutsch', bibleOpen:'Öffnen ↗', bibleNew:'Neue Übersetzung in heutigem Deutsch', bibleSoon:'in Arbeit',
       gospelLabel:'Die gute Nachricht', gospelTitle:'Das Herz der guten Nachricht',
       heroRef:'Epheser 2,19–22 · Neues Leben Bibel',
       heroVerse:'Deshalb seid ihr nicht länger Fremde und ohne Bürgerrecht, sondern ihr gehört zu den Gläubigen, zu GOTTES Familie. Wir sind Sein Haus, das auf dem Fundament der Apostel und Propheten erbaut ist mit CHRISTUS JESUS selbst als Eckstein. Dieser Eckstein fügt den ganzen Bau zu einem heiligen Tempel für den HERRN zusammen. Durch CHRISTUS, den Eckstein, werdet auch ihr eingefügt und zu einer Wohnung, in der GOTT durch Seinen Geist lebt.',
@@ -385,6 +414,7 @@ footer.site nav a:hover{color:var(--text)}
       types:{'Teaching':'Lehre','Sermon':'Predigt','Ressources':'Ressource','Resources':'Ressource'}, switchTo:'Switch to English'
     },
     en: {
+      bibleLabel:'Bible', bibleTitle:'Read the Bible', bibleLead:'Good Bible translations for reading and study.', bibleEn:'English', bibleDe:'German', bibleOpen:'Open ↗', bibleNew:'New translation in today’s German', bibleSoon:'in progress',
       gospelLabel:'The Good News', gospelTitle:'The heart of the Good News',
       heroRef:'Ephesians 2:19–22 · NASB 1995',
       heroVerse:'So then you are no longer strangers and aliens, but you are fellow citizens with the saints, and are of GOD’s household, having been built on the foundation of the apostles and prophets, CHRIST JESUS Himself being the corner stone, in whom the whole building, being fitted together, is growing into a holy temple in the LORD, in whom you also are being built together into a dwelling of GOD in the Spirit.',
