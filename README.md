@@ -16,6 +16,11 @@ Static website for **back2church.org**: landing page, Good News & Truth app link
 - Contacts, Tasks, Meetings, Events, drafts and private fields (Email, Mobile, Address, Birthdate) are never exported. Pages titled "…template…" are skipped.
 - To publish a teaching: set its Status to **Published** in Notion. It appears after the next hourly run (or run the workflow manually: Actions → "Sync Notion wiki & deploy" → Run workflow).
 
+## Bible reader (NDÜ)
+- `bibel/index.html` is the reader for the "Neue Deutsche Übersetzung" (back2church.org/bibel/). It reads one JSON file per book from `bibel/data/`.
+- The JSON is built from the chapter Markdown files on the Mac, not from Notion: `node scripts/build-bibel.mjs "<path to>/Projekt NDÜ"`, then commit `bibel/data/`. Notes files and `_Inbox` are never published.
+- Chapters show "In Überprüfung" until they are listed in `bibel/data/published.json`, e.g. `{"43": [1, 2, 3]}` for John 1–3. Run the script again after changing it.
+
 ## One-time setup
 1. **Repo:** push this folder to `back2church/website` (branch `main`).
 2. **Pages:** Settings → Pages → Source: **GitHub Actions**. Custom domain: `back2church.org` → Save → tick **Enforce HTTPS** once available.

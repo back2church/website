@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="de-CH" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Neue Deutsche Übersetzung (NDÜ) – back2church</title>
+<meta name="description" content="Die Bibel in heutigem Deutsch, nah am Grundtext. Neue Deutsche Übersetzung (NDÜ), in Arbeit und in Überprüfung.">
+<meta property="og:title" content="Neue Deutsche Übersetzung (NDÜ)">
+<meta property="og:description" content="Die Bibel in heutigem Deutsch, nah am Grundtext. In Arbeit.">
+<meta property="og:image" content="https://back2church.org/assets/hero.jpg">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../assets/logo.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/icon-192.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<script>
+/* before the first paint, so a light page never flashes dark */
+try { if (localStorage.getItem('ndue-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+</script>
+<style>
+:root{
+  --bg:#000; --text:#fff; --read:#e6e6e6; --accent:#f26b1d; --on-accent:#000;
+  --card:#141414; --card-hover:#1f1f1f; --line:#2a2a2a; --line-2:#3a3a3a; --muted:#9a9a9a; --bar:rgba(0,0,0,.94); --mark:rgba(242,107,29,.32);
+  --head:Montserrat,"Helvetica Neue",Arial,sans-serif; --body:Inter,"Helvetica Neue",Arial,sans-serif;
+  --fs:19px; color-scheme:dark;
+}
+[data-theme=light]{
+  --bg:#fff; --text:#000; --read:#222; --accent:#b8480f; --on-accent:#fff;
+  --card:#f5f5f5; --card-hover:#ebebeb; --line:#dedede; --line-2:#c4c4c4; --muted:#5f5f5f; --bar:rgba(255,255,255,.95); --mark:rgba(242,107,29,.25); color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--read);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+a{color:var(--accent)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2.75;stroke-linecap:round;stroke-linejoin:round;display:block}
+
+/* top bar */
+header{position:sticky;top:0;z-index:10;background:var(--bar);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.bar{max-width:1120px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.side{flex:1;display:flex;align-items:center;gap:4px}
+.side.r{justify-content:flex-end}
+.brand{display:flex;align-items:center;gap:12px;min-height:48px;color:var(--text);text-decoration:none;font:800 16px var(--head);letter-spacing:.04em}
+.brand img{width:40px;height:40px;border-radius:50%;display:block}
+.mid{display:flex;align-items:center;gap:4px}
+.ib{width:48px;height:48px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--text);padding:0}
+.ib:hover:not(:disabled),.ib[aria-expanded=true]{background:var(--card);color:var(--accent)}
+.ib:disabled{color:var(--line-2);cursor:default}
+.ib .aa{font:700 19px var(--head)}
+.pick{min-height:48px;display:inline-flex;align-items:center;gap:8px;padding:0 18px;border:1px solid var(--line-2);border-radius:999px;color:var(--text);font:700 16px var(--head);white-space:nowrap}
+.pick:hover{border-color:var(--accent);color:var(--accent)}
+.pick svg.i{width:16px;height:16px;stroke-width:3.25}
+.pick .s{display:none}
+
+/* text */
+main{max-width:720px;margin:0 auto;padding:48px 24px 96px}
+.welcome{margin:0 0 56px;padding-bottom:48px;border-bottom:1px solid var(--line)}
+.welcome h1{margin:0 0 16px;color:var(--text);font:800 clamp(32px,6vw,48px)/1.1 var(--head);text-wrap:balance}
+.welcome p{margin:0 0 24px;font-size:18px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);font:700 15px var(--body);text-decoration:none}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:none;border-color:var(--line-2);color:var(--text)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent);filter:none}
+.btn svg.i{width:18px;height:18px;stroke-width:3.25}
+h2.ch{margin:0 0 20px;color:var(--text);font:700 clamp(30px,5vw,40px)/1.15 var(--head)}
+.review{margin:0 0 36px;padding:14px 18px;border:1px solid var(--accent);border-radius:12px;font-size:15px;line-height:1.5}
+.review b{display:block;color:var(--accent);font-weight:700}
+.ptitle{margin:0 0 24px;color:var(--muted);font-style:italic}
+.v{margin:0 0 .85em;font-size:var(--fs);line-height:1.7;overflow-wrap:break-word;border-radius:6px}
+.v.hit{background:var(--mark);box-shadow:0 0 0 6px var(--mark)}
+.v .n{margin-right:.4em;color:var(--accent);font:700 .68em var(--body);vertical-align:.45em;text-decoration:none}
+.v .n:hover{text-decoration:underline}
+.alt{color:var(--muted);font-size:.88em}
+.no-alt .alt{display:none}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:56px}
+.about{margin-top:64px;border-top:1px solid var(--line)}
+.about summary{padding:20px 0;cursor:pointer;color:var(--text);font:700 18px var(--head)}
+.about h3{margin:24px 0 8px;color:var(--text);font:700 16px var(--head)}
+.about p,.about ul{margin:0 0 12px;font-size:16px}
+.about ul{padding-left:20px}
+.msg{padding:48px 0;color:var(--muted)}
+
+/* panels */
+dialog{width:min(760px,100%);max-width:none;max-height:none;height:min(86dvh,900px);margin:auto;padding:0;border:1px solid var(--line-2);border-radius:16px;background:var(--bg);color:var(--read);overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:rgba(0,0,0,.65)}
+.dh{display:flex;align-items:center;gap:8px;padding:10px 12px 10px 20px;border-bottom:1px solid var(--line)}
+.dh h2{flex:1;margin:0;color:var(--text);font:700 20px var(--head)}
+.db{flex:1;overflow-y:auto;padding:20px;overscroll-behavior:contain}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.tabs button,.seg button{min-height:48px;padding:0 12px;border:1px solid var(--line-2);border-radius:999px;font-weight:600;font-size:15px}
+.tabs button[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.grp{margin:20px 0 10px;color:var(--muted);font:600 14px var(--body)}
+.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.books button,.chs a,.chs span{min-height:48px;border-radius:10px;background:var(--card);border:1px solid var(--line);color:var(--text)}
+.books button{padding:10px 14px;text-align:left;font-weight:600;font-size:15px;line-height:1.3;overflow-wrap:anywhere}
+.books button:disabled{background:none;color:var(--muted);cursor:default;font-weight:400}
+.books small{display:block;font-weight:400;font-size:13px}
+.chs{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:8px}
+.chs a,.chs span{display:flex;align-items:center;justify-content:center;text-decoration:none;font-weight:600}
+.chs span{background:none;color:var(--muted);font-weight:400}
+.books button:hover:not(:disabled),.chs a:hover{border-color:var(--accent);background:var(--card-hover)}
+.books .cur,.chs .cur{border-color:var(--accent);color:var(--accent)}
+.sf{display:flex;flex:1;align-items:center;gap:10px}
+.sf input{flex:1;min-width:0;min-height:48px;padding:0;border:0;outline:0;background:none;color:var(--text);font:400 18px var(--body)}
+.sf input::-webkit-search-cancel-button{display:none}
+.hint{margin:0 0 16px;color:var(--muted);font-size:15px}
+.res{margin:0;padding:0;list-style:none}
+.res a{display:block;padding:14px 0;border-bottom:1px solid var(--line);color:var(--read);text-decoration:none;font-size:16px}
+.res a:hover b{text-decoration:underline}
+.res b{display:block;color:var(--accent);font-size:14px}
+mark{background:var(--mark);color:inherit;border-radius:3px}
+#set{height:fit-content;width:min(420px,calc(100% - 32px))}
+.row{margin-bottom:24px}
+.row:last-child{margin:0}
+.row>span{display:block;margin-bottom:8px;color:var(--text);font-weight:600;font-size:15px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
+@media(max-width:640px){
+  .bar{padding:6px 8px;gap:0}
+  .brand span{display:none}
+  .side,.side.r{flex:none;gap:0}
+  .mid{gap:0;min-width:0}
+  .ib{width:44px}
+  .pick{padding:0 12px;font-size:15px}
+  .pick .l{display:none}.pick .s{display:inline}
+  main{padding-top:32px}
+  dialog:not(#set){height:100dvh;border:0;border-radius:0;padding-top:env(safe-area-inset-top)}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+</svg>
+
+<header>
+  <div class="bar">
+    <div class="side"><a class="brand" href="../" aria-label="Zur Startseite von back2church"><img src="../assets/logo.png" alt="" width="40" height="40"><span>NDÜ</span></a></div>
+    <nav class="mid" aria-label="Kapitel">
+      <button class="ib" id="prev" type="button" aria-label="Voriges Kapitel" title="Voriges Kapitel"><svg class="i"><use href="#left"/></svg></button>
+      <button class="pick" id="pick" type="button" aria-haspopup="dialog" title="Buch und Kapitel wählen"><span class="l" id="pickL">1. Mose 1</span><span class="s" id="pickS">1Mo 1</span><svg class="i"><use href="#down"/></svg></button>
+      <button class="ib" id="next" type="button" aria-label="Nächstes Kapitel" title="Nächstes Kapitel"><svg class="i"><use href="#right"/></svg></button>
+    </nav>
+    <div class="side r">
+      <button class="ib" id="openSearch" type="button" aria-haspopup="dialog" aria-label="Suchen" title="Suchen"><svg class="i"><use href="#search"/></svg></button>
+      <button class="ib" id="openSet" type="button" aria-haspopup="dialog" aria-label="Darstellung" title="Darstellung"><span class="aa" aria-hidden="true">Aa</span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="welcome" id="welcome" hidden>
+    <h1>Willkommen! Schön, dass du die Bibel liest.</h1>
+    <p>Das ist die Neue Deutsche Übersetzung (NDÜ): nah am Grundtext und in dem Deutsch, das wir heute sprechen. Sie ist noch in Arbeit. Beginne hier ganz am Anfang oder wähle ein Buch.</p>
+    <div class="acts">
+      <button class="btn" type="button" id="wBooks">Buch wählen</button>
+      <a class="btn ghost" id="resume" hidden></a>
+    </div>
+  </section>
+  <article id="text" aria-live="polite"><p class="msg">Der Text wird geladen …</p></article>
+  <details class="about">
+    <summary>Über diese Übersetzung</summary>
+    <h3>So liest du den Text</h3>
+    <ul>
+      <li>In [eckigen Klammern] stehen andere mögliche Übersetzungen («oder:»), die wörtliche Angabe bei Zeit, Geld, Mass und Gewicht («w.:») oder das Wort im Grundtext. Unter «Aa» kannst du sie ausblenden.</li>
+      <li>Verse, die in den ältesten Handschriften fehlen, sind nicht übersetzt. Die Verszählung springt dann.</li>
+      <li>HERR in Grossbuchstaben steht für den Gottesnamen JHWH.</li>
+    </ul>
+    <h3>Grundtext</h3>
+    <p>Altes Testament: Westminster Leningrad Codex, bereitgestellt vom <a href="https://github.com/openscriptures/morphhb" target="_blank" rel="noopener">Open Scriptures Hebrew Bible Project</a>. Neues Testament: <a href="https://sblgnt.com" target="_blank" rel="noopener">SBL Greek New Testament</a>, © 2010 Society of Biblical Literature und Logos Bible Software, Lizenz <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
+    <h3>Fehler gefunden?</h3>
+    <p>Die Übersetzung entsteht mit Hilfe von KI und wird laufend geprüft. Schreib uns an <a href="mailto:info@back2church.org?subject=ND%C3%9C">info@back2church.org</a>, wenn dir etwas auffällt.</p>
+  </details>
+</main>
+
+<dialog id="nav" aria-labelledby="navT">
+  <div class="dh"><button class="ib" id="navBack" type="button" aria-label="Zurück zu den Büchern" hidden><svg class="i"><use href="#left"/></svg></button><h2 id="navT">Buch wählen</h2><button class="ib" data-close type="button" aria-label="Schliessen"><svg class="i"><use href="#close"/></svg></button></div>
+  <div class="db" id="navB"></div>
+</dialog>
+
+<dialog id="find" aria-label="Suchen">
+  <div class="dh"><form class="sf" id="sf" role="search"><svg class="i"><use href="#search"/></svg><input id="q" type="search" placeholder="Wort oder Stelle, z. B. Joh 3,16" aria-label="Wort oder Bibelstelle" autocomplete="off" enterkeyhint="search"></form><button class="ib" data-close type="button" aria-label="Schliessen"><svg class="i"><use href="#close"/></svg></button></div>
+  <div class="db"><p class="hint" id="hint" role="status"></p><ul class="res" id="res"></ul></div>
+</dialog>
+
+<dialog id="set" aria-labelledby="setT">
+  <div class="dh"><h2 id="setT">Darstellung</h2><button class="ib" data-close type="button" aria-label="Schliessen"><svg class="i"><use href="#close"/></svg></button></div>
+  <div class="db">
+    <div class="row"><span>Schriftgrösse</span><div class="seg" data-set="size"><button type="button" data-v="17">Klein</button><button type="button" data-v="19">Mittel</button><button type="button" data-v="23">Gross</button></div></div>
+    <div class="row"><span>Hintergrund</span><div class="seg" data-set="theme"><button type="button" data-v="dark">Dunkel</button><button type="button" data-v="light">Hell</button></div></div>
+    <div class="row"><span>Alternativen in Klammern</span><div class="seg" data-set="alt"><button type="button" data-v="on">Zeigen</button><button type="button" data-v="off">Ausblenden</button></div></div>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const store = { get(k){ try { return localStorage.getItem('ndue-' + k); } catch (e) { return null; } }, set(k, v){ try { localStorage.setItem('ndue-' + k, v); } catch (e) {} } };
+  const GROUPS = [['Die fünf Bücher Mose',1,5],['Geschichtsbücher',6,17],['Poesie und Weisheit',18,22],['Grosse Propheten',23,27],['Kleine Propheten',28,39],
+    ['Evangelien und Apostelgeschichte',40,44],['Briefe von Paulus',45,57],['Weitere Briefe',58,65],['Offenbarung',66,66]];
+  let books = [], order = [], cur = null, shown = 0;
+  const cache = {};
+
+  /* data */
+  async function json(f){ const r = await fetch('data/' + f, {cache:'no-cache'}); if (!r.ok) throw new Error(r.status); return r.json(); }
+  function load(b){ return cache[b.id] || (cache[b.id] = json(b.id + '.json').catch(e => { delete cache[b.id]; throw e; })); }
+  const label = (b, c) => (b.slug === 'psalmen' ? 'Psalm' : b.name) + ' ' + c;
+  const link = (b, c, v) => `#/${b.slug}/${c}${v ? '/' + v : ''}`;
+
+  /* A bracket is a note ("oder: …", "hebr.: …"), unless it only adds a name or words missing in some manuscripts. */
+  const isNote = s => !/^(,.*|\p{Lu}\p{L}+)$/u.test(s);
+  const italic = s => s.replace(/\*([^*]+)\*/g, '<i>$1</i>');
+  const verse = s => italic(esc(s).replace(/( ?)\[([^\[\]]*)\]/g, (m, sp, x) => isNote(x) ? `<span class="alt">${sp}[${x}]</span>` : m));
+  const plain = s => s.replace(/ ?\[([^\[\]]*)\]/g, (m, x) => isNote(x) ? '' : m).replace(/\*/g, '');
+
+  /* reading */
+  function parseHash(){
+    const m = location.hash.match(/^#\/([^/]+)\/(\d+)(?:\/(\d+))?$/);
+    const b = m && books.find(x => x.slug === m[1]);
+    return b && b.have.includes(+m[2]) ? {b, c:+m[2], v:+m[3] || 0} : null;
+  }
+  async function show(){
+    const at = parseHash(), home = !at, {b, c, v} = at || {b:books[0], c:1, v:0}, run = ++shown;
+    cur = {b, c};
+    $('welcome').hidden = !home;
+    if (home) {
+      const [slug, ch] = (store.get('last') || '').split('/'), lb = books.find(x => x.slug === slug), go = lb && lb.have.includes(+ch);
+      $('resume').hidden = !go;
+      if (go) { $('resume').href = link(lb, +ch); $('resume').textContent = 'Weiterlesen: ' + label(lb, +ch); }
+    } else store.set('last', b.slug + '/' + c);
+    $('pickL').textContent = label(b, c); $('pickS').textContent = b.abbr + ' ' + c;
+    document.title = (home ? 'Neue Deutsche Übersetzung (NDÜ)' : label(b, c) + ' – NDÜ') + ' – back2church';
+    const i = order.findIndex(o => o.b === b && o.c === c), p = order[i - 1], n = order[i + 1];
+    $('prev').disabled = !p; $('next').disabled = !n;
+    let ch;
+    try { ch = (await load(b))[c]; }
+    catch (e) {
+      if (run !== shown) return;
+      $('text').innerHTML = '<p class="msg">Der Text konnte nicht geladen werden. Prüfe deine Internetverbindung.</p><button class="btn" type="button">Nochmals versuchen</button>';
+      $('text').querySelector('button').onclick = show; return;
+    }
+    if (run !== shown) return;
+    $('text').innerHTML = `<h2 class="ch">${esc(label(b, c))}</h2>`
+      + (b.done.includes(c) ? '' : '<p class="review"><b>In Überprüfung</b>Dieses Kapitel ist ein Entwurf und wird noch geprüft. Der Wortlaut kann sich ändern.</p>')
+      + (ch.t ? `<p class="ptitle">${verse(ch.t)}</p>` : '')
+      + ch.v.map(([k, s]) => `<p class="v${k === v ? ' hit' : ''}" id="v${k}"><a class="n" href="${link(b, c, k)}" aria-label="Vers ${k}">${k}</a>${verse(s)}</p>`).join('')
+      + '<nav class="pager" aria-label="Weiterblättern">'
+      + (p ? `<a class="btn ghost" href="${link(p.b, p.c)}"><svg class="i"><use href="#left"/></svg>${esc(label(p.b, p.c))}</a>` : '<span></span>')
+      + (n ? `<a class="btn" href="${link(n.b, n.c)}">${esc(label(n.b, n.c))}<svg class="i"><use href="#right"/></svg></a>` : '') + '</nav>';
+    const el = v && $('v' + v);
+    if (el) el.scrollIntoView({block:'center'}); else scrollTo(0, 0);
+  }
+  function step(d){
+    const o = order[order.findIndex(x => x.b === cur.b && x.c === cur.c) + d];
+    if (o) location.hash = link(o.b, o.c);
+  }
+  $('prev').onclick = () => step(-1);
+  $('next').onclick = () => step(1);
+  addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || !cur || document.querySelector('dialog[open]')) return;
+    if (e.key === 'ArrowLeft') step(-1); else if (e.key === 'ArrowRight') step(1);
+  });
+
+  /* panels */
+  document.querySelectorAll('dialog').forEach(d => {
+    d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close], a[href^="#/"]')) d.close(); });
+  });
+
+  /* books and chapters */
+  function showBooks(nt){
+    $('navT').textContent = 'Buch wählen'; $('navBack').hidden = true;
+    $('navB').innerHTML = `<div class="tabs"><button type="button" data-t="0" aria-pressed="${!nt}">Altes Testament</button><button type="button" data-t="1" aria-pressed="${nt}">Neues Testament</button></div>`
+      + GROUPS.filter(g => (g[1] > 39) === nt).map(([name, a, z]) => `<h3 class="grp">${name}</h3><div class="books">` + books.slice(a - 1, z).map(b =>
+        `<button type="button" data-b="${b.id}" class="${b === cur.b ? 'cur' : ''}"${b.have.length ? '' : ' disabled'}>${b.name}${b.have.length ? '' : '<small>folgt noch</small>'}</button>`).join('') + '</div>').join('');
+    $('navB').scrollTop = 0;
+  }
+  function showChapters(b){
+    $('navT').textContent = b.name; $('navBack').hidden = false; $('navBack').onclick = () => { showBooks(+b.id > 39); $('navB').querySelector('.cur, button').focus(); };
+    $('navB').innerHTML = (b.have.length < b.count ? '<p class="hint">Graue Kapitel folgen noch.</p>' : '') + '<div class="chs">' + Array.from({length:b.count}, (_, i) => i + 1).map(c =>
+      b.have.includes(c) ? `<a href="${link(b, c)}" class="${b === cur.b && c === cur.c ? 'cur' : ''}">${c}</a>` : `<span>${c}</span>`).join('') + '</div>';
+    $('navB').scrollTop = 0; $('navB').querySelector('a').focus();
+  }
+  $('navB').onclick = e => {
+    const t = e.target.closest('[data-t]'), k = e.target.closest('[data-b]');
+    if (t) { showBooks(t.dataset.t === '1'); $('navB').querySelector('[aria-pressed=true]').focus(); }
+    else if (k) showChapters(books.find(b => b.id === k.dataset.b));
+  };
+  $('pick').onclick = $('wBooks').onclick = () => { if (!cur) return; showBooks(+cur.b.id > 39); $('nav').showModal(); };
+
+  /* search: a reference ("Joh 3,16") or words in the text */
+  const fold = s => s.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss');
+  const key = s => fold(s).replace(/[.\s]/g, '');
+  const ALIAS = {genesis:'1mose',gen:'1mose',exodus:'2mose',ex:'2mose',levitikus:'3mose',lev:'3mose',numeri:'4mose',num:'4mose',deuteronomium:'5mose',dtn:'5mose',psalm:'psalmen',matth:'matthaeus',ezechiel:'hesekiel',ez:'hesekiel',off:'offenbarung'};
+  function reference(q){
+    const m = q.match(/^\s*((?:[1-5]\.?\s*)?\p{L}+\.?)\s*(\d+)?(?:\s*[,.:]\s*(\d+))?/u);
+    if (!m || m[0].trim().length < q.trim().replace(/\s*[-–]\s*\d+$/, '').length) return null;
+    const k = key(m[1]);
+    const b = books.find(x => x.slug === ALIAS[k] || key(x.name) === k || key(x.abbr) === k) || (m[2] && k.length > 2 && books.find(x => key(x.name).startsWith(k)));
+    return b ? {b, c:+m[2] || b.have[0] || 1, v:+m[3] || 0} : null;
+  }
+  function highlight(text, terms){
+    // folding changes lengths (ä → ae), so map each folded character back to its original
+    let f = '', at = [];
+    [...text].forEach((ch, i) => { const x = fold(ch); f += x; for (let j = 0; j < x.length; j++) at.push(i); });
+    const chars = [...text], on = new Set();
+    terms.forEach(t => { for (let i = f.indexOf(t); i >= 0; i = f.indexOf(t, i + t.length)) for (let j = 0; j < t.length; j++) on.add(at[i + j]); });
+    return chars.map((ch, i) => (on.has(i) && !on.has(i - 1) ? '<mark>' : '') + esc(ch) + (on.has(i) && !on.has(i + 1) ? '</mark>' : '')).join('');
+  }
+  let all = null, seq = 0, timer;
+  function everything(){
+    return all || (all = Promise.all(books.filter(b => b.have.length).map(async b => { const d = await load(b); return b.have.flatMap(c => d[c].v.map(([v, s]) => { const p = plain(s); return {b, c, v, p, f:fold(p)}; })); }))
+      .then(x => x.flat()).catch(e => { all = null; throw e; }));
+  }
+  async function search(){
+    const q = $('q').value.trim(), run = ++seq;
+    $('res').innerHTML = '';
+    if (!q) { $('hint').textContent = 'Suche ein Wort oder gib eine Bibelstelle ein.'; return; }
+    const r = reference(q); let first = '';
+    if (r) first = r.b.have.includes(r.c)
+      ? `<li><a href="${link(r.b, r.c, r.v)}"><b>${esc(label(r.b, r.c))}${r.v ? ',' + r.v : ''}</b>Stelle öffnen</a></li>`
+      : `<li class="hint">${esc(label(r.b, r.c))} ist noch nicht verfügbar.</li>`;
+    $('res').innerHTML = first;
+    const terms = fold(q).split(/\s+/).filter(Boolean);
+    if (r && /\d/.test(q)) { $('hint').textContent = 'Bibelstelle'; return; }
+    if (q.length < 3) { $('hint').textContent = 'Gib mindestens drei Buchstaben ein.'; return; }
+    $('hint').textContent = 'Suche läuft …';
+    let vs; try { vs = await everything(); } catch (e) { if (run === seq) $('hint').textContent = 'Die Suche konnte nicht geladen werden. Prüfe deine Internetverbindung.'; return; }
+    if (run !== seq) return;
+    const hits = vs.filter(x => terms.every(t => x.f.includes(t)));
+    $('hint').textContent = hits.length ? `${hits.length} ${hits.length === 1 ? 'Vers' : 'Verse'} gefunden${hits.length > 100 ? ', die ersten 100 siehst du hier' : ''}` : 'Keine Verse gefunden.';
+    $('res').innerHTML = first + hits.slice(0, 100).map(x => `<li><a href="${link(x.b, x.c, x.v)}"><b>${esc(label(x.b, x.c))},${x.v}</b>${highlight(x.p, terms)}</a></li>`).join('');
+  }
+  $('q').oninput = () => { clearTimeout(timer); timer = setTimeout(search, 200); };
+  $('sf').onsubmit = e => {
+    e.preventDefault(); clearTimeout(timer);
+    const r = reference($('q').value);
+    if (r && /\d/.test($('q').value) && r.b.have.includes(r.c)) { $('find').close(); location.hash = link(r.b, r.c, r.v); } else search();
+  };
+  $('openSearch').onclick = () => { if (!cur) return; $('find').showModal(); $('q').focus(); $('q').select(); if (!$('q').value) search(); };
+
+  /* display settings */
+  const set = {size:store.get('size') || '19', theme:document.documentElement.dataset.theme, alt:store.get('alt') || 'on'};
+  function apply(){
+    const root = document.documentElement;
+    root.style.setProperty('--fs', set.size + 'px'); root.dataset.theme = set.theme; root.classList.toggle('no-alt', set.alt === 'off');
+    document.querySelector('meta[name=theme-color]').content = set.theme === 'light' ? '#ffffff' : '#000000';
+    document.querySelectorAll('[data-set] button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === set[x.parentNode.dataset.set]));
+  }
+  $('set').addEventListener('click', e => {
+    const x = e.target.closest('[data-v]'); if (!x) return;
+    const k = x.parentNode.dataset.set; set[k] = x.dataset.v; store.set(k, x.dataset.v); apply();
+  });
+  $('openSet').onclick = () => $('set').showModal();
+  apply();
+
+  async function start(){
+    try { books = await json('index.json'); }
+    catch (e) {
+      $('text').innerHTML = '<p class="msg">Der Text konnte nicht geladen werden. Prüfe deine Internetverbindung.</p><button class="btn" type="button">Nochmals versuchen</button>';
+      $('text').querySelector('button').onclick = start; return;
+    }
+    order = books.flatMap(b => b.have.map(c => ({b, c})));
+    addEventListener('hashchange', show); show();
+  }
+  start();
+})();
+</script>
+</body>
+</html>
