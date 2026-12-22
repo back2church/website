@@ -56,7 +56,7 @@ nav.main{margin-left:auto;display:flex;flex-wrap:wrap;align-items:center;gap:4px
 .install:hover{filter:brightness(1.08)}
 .appnav{display:none;gap:10px;margin-right:8px}
 .appnav button{width:52px;height:52px;border-radius:50%;border:1px solid var(--line-2);background:none;color:var(--text);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
-.appnav svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.75;stroke-linecap:round;stroke-linejoin:round;display:block}
+.appnav svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:3.25;stroke-linecap:round;stroke-linejoin:round;display:block}
 .appnav button:hover{border-color:var(--accent);color:var(--accent)}
 html.standalone .appnav{display:flex}
 /* installed app: keep clear of the screen edges, rounded corners and system bar */
@@ -211,12 +211,12 @@ footer.site nav a:hover{color:var(--text)}
   .phone{max-width:240px}
 }
 .bible-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px;margin-top:8px}
-.bible-col h3{margin:0 0 16px;font:700 22px/1.2 var(--head)}
-.bible-col .ccard{margin-bottom:16px}
 .ccard .soon{color:var(--muted-2);font-weight:600;font-size:15px}
 .ccard.soon-card{cursor:default}
 .ccard.soon-card:hover{border-color:var(--line);background:var(--card)}
 .copy{margin:32px 0 0;color:var(--muted);font-size:13px;max-width:80ch}
+.arrow{width:1.15em;height:1.15em;flex:none;margin-left:.4em;fill:none;stroke:currentColor;stroke-width:3.25;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em}
+.arrow.lead{margin:0 .4em 0 0}
 </style>
 </head>
 <body>
@@ -232,6 +232,7 @@ footer.site nav a:hover{color:var(--text)}
       <a class="navlink" href="#top" id="navHome" data-i18n="navHome">Start</a>
       <a class="navlink" href="#wiki" id="navWiki">Wiki</a>
       <a class="navlink app-link" href="https://gospel.back2church.org/?lang=de" target="_blank" rel="noopener">App ↗</a>
+      <a class="navlink" href="#bibel" id="navBible" data-i18n="navBible">Bibel lesen</a>
       <a class="navlink" href="#kontakt" id="navContact" data-i18n="navContact">Kontakt</a>
       <button class="lang" id="langBtn" type="button">EN</button>
       <button class="install" id="installBtn" type="button" data-i18n="install" hidden>App installieren</button>
@@ -318,6 +319,21 @@ footer.site nav a:hover{color:var(--text)}
     </div>
   </section>
 
+  <section class="block" id="bibel">
+    <div class="wrap">
+      <p class="label" data-i18n="bibleLabel">Bibel</p>
+      <h2 class="sec" data-i18n="bibleTitle">Die Bibel lesen</h2>
+      <p class="lead" data-i18n="bibleLead">Gute Bibelübersetzungen zum Lesen und Studieren.</p>
+      <div class="bible-grid">
+        <a class="ccard" data-only="en" href="https://www.bible.com/bible/100/JHN.1.NASB1995" target="_blank" rel="noopener"><span class="cn">NASB</span><span class="cv">New American Standard Bible 1995</span><span class="cl" data-i18n="bibleOpen">Öffnen ↗</span></a>
+        <a class="ccard" data-only="en" href="https://www.bible.com/bible/116/JHN.1.NLT" target="_blank" rel="noopener"><span class="cn">NLT</span><span class="cv">New Living Translation</span><span class="cl" data-i18n="bibleOpen">Öffnen ↗</span></a>
+        <a class="ccard" data-only="de" href="https://www.bibleserver.com/NLB/Johannes1" target="_blank" rel="noopener"><span class="cn">NLB</span><span class="cv">Neues Leben Bibel</span><span class="cl" data-i18n="bibleOpen">Öffnen ↗</span></a>
+        <div class="ccard soon-card" data-only="de"><span class="cn">NDÜ</span><span class="cv" data-i18n="bibleNew">Neue Übersetzung in heutigem Deutsch</span><span class="soon" data-i18n="bibleSoon">in Arbeit</span></div>
+      </div>
+      <p class="copy" data-only="en">Scripture quotations taken from the (NASB®) New American Standard Bible®, Copyright © 1960, 1971, 1977, 1995 by The Lockman Foundation. Used by permission. www.Lockman.org</p>
+    </div>
+  </section>
+
   <section class="block" id="kontakt">
     <div class="wrap">
       <p class="label" data-i18n="navContact">Kontakt</p>
@@ -339,26 +355,6 @@ footer.site nav a:hover{color:var(--text)}
       </div>
     </div>
   </section>
-  <section class="block" id="bibel">
-    <div class="wrap">
-      <p class="label" data-i18n="bibleLabel">Bibel</p>
-      <h2 class="sec" data-i18n="bibleTitle">Die Bibel lesen</h2>
-      <p class="lead" data-i18n="bibleLead">Gute Bibelübersetzungen zum Lesen und Studieren.</p>
-      <div class="bible-grid">
-        <div class="bible-col">
-          <h3 data-i18n="bibleEn">Englisch</h3>
-          <a class="ccard" href="https://www.lockman.org/nasb/" target="_blank" rel="noopener"><span class="cn">NASB</span><span class="cv">New American Standard Bible 1995</span><span class="cl" data-i18n="bibleOpen">Öffnen ↗</span></a>
-          <a class="ccard" href="https://www.tyndale.com/nlt/" target="_blank" rel="noopener"><span class="cn">NLT</span><span class="cv">New Living Translation</span><span class="cl" data-i18n="bibleOpen">Öffnen ↗</span></a>
-        </div>
-        <div class="bible-col">
-          <h3 data-i18n="bibleDe">Deutsch</h3>
-          <a class="ccard" href="https://www.bibleserver.com/NLB" target="_blank" rel="noopener"><span class="cn">NLB</span><span class="cv">Neues Leben Bibel</span><span class="cl" data-i18n="bibleOpen">Öffnen ↗</span></a>
-          <div class="ccard soon-card"><span class="cn">NDÜ</span><span class="cv" data-i18n="bibleNew">Neue Übersetzung in heutigem Deutsch</span><span class="soon" data-i18n="bibleSoon">in Arbeit</span></div>
-        </div>
-      </div>
-      <p class="copy">Scripture quotations taken from the (NASB®) New American Standard Bible®, Copyright © 1960, 1971, 1977, 1995 by The Lockman Foundation. Used by permission. www.Lockman.org</p>
-    </div>
-  </section>
 </main>
 
 <footer class="site">
@@ -368,7 +364,7 @@ footer.site nav a:hover{color:var(--text)}
       <a href="#top" data-i18n="navHome">Start</a>
       <a href="#wiki">Wiki</a>
       <a class="app-link" href="https://gospel.back2church.org/?lang=de" target="_blank" rel="noopener">Good News &amp; Truth ↗</a>
-      <a href="#bibel" data-i18n="bibleLabel">Bibel</a>
+      <a href="#bibel" data-i18n="navBible">Bibel lesen</a>
       <a href="#kontakt" data-i18n="navContact">Kontakt</a>
     </nav>
   </div>
@@ -379,7 +375,7 @@ footer.site nav a:hover{color:var(--text)}
   /* ---------- i18n ---------- */
   const T = {
     de: {
-      bibleLabel:'Bibel', bibleTitle:'Die Bibel lesen', bibleLead:'Gute Bibelübersetzungen zum Lesen und Studieren.', bibleEn:'Englisch', bibleDe:'Deutsch', bibleOpen:'Öffnen ↗', bibleNew:'Neue Übersetzung in heutigem Deutsch', bibleSoon:'in Arbeit',
+      bibleLabel:'Bibel', bibleTitle:'Die Bibel lesen', bibleLead:'Gute Bibelübersetzungen zum Lesen und Studieren.', bibleOpen:'Öffnen ↗', bibleNew:'Neue Übersetzung in heutigem Deutsch', bibleSoon:'in Arbeit',
       gospelLabel:'Die gute Nachricht', gospelTitle:'Das Herz der guten Nachricht',
       heroRef:'Epheser 2,19–22 · Neues Leben Bibel',
       heroVerse:'Deshalb seid ihr nicht länger Fremde und ohne Bürgerrecht, sondern ihr gehört zu den Gläubigen, zu GOTTES Familie. Wir sind Sein Haus, das auf dem Fundament der Apostel und Propheten erbaut ist mit CHRISTUS JESUS selbst als Eckstein. Dieser Eckstein fügt den ganzen Bau zu einem heiligen Tempel für den HERRN zusammen. Durch CHRISTUS, den Eckstein, werdet auch ihr eingefügt und zu einer Wohnung, in der GOTT durch Seinen Geist lebt.',
@@ -392,7 +388,7 @@ footer.site nav a:hover{color:var(--text)}
                ['Er erschien den Zeugen','Er wurde von Petrus und den zwölf Aposteln gesehen – die Auferstehung ist durch historische Augenzeugen verbürgt.']],
       seriesTitle:'Fundament des Glaubens', seriesSub:'Die Grundlagen des christlichen Glaubens – Schritt für Schritt.',
       seriesCount:n=>`${n} ${n===1?'Lektion':'Lektionen'}`, seriesEmpty:'Die ersten Lektionen erscheinen hier in Kürze.', overview:'Übersicht',
-      navHome:'Start', navContact:'Kontakt', contactTitle:'Schreib uns',
+      navHome:'Start', navBible:'Bibel lesen', navContact:'Kontakt', contactTitle:'Schreib uns',
       contactLead:'Fragen zum Glauben, zur App oder zum Wiki? Wir freuen uns auf deine Nachricht.',
       cMail:'E-Mail', cMailCta:'E-Mail schreiben →', cTgCta:'Chat starten ↗',
       eyebrow:'Kirche bauen, wie JESUS es will',
@@ -414,7 +410,7 @@ footer.site nav a:hover{color:var(--text)}
       types:{'Teaching':'Lehre','Sermon':'Predigt','Ressources':'Ressource','Resources':'Ressource'}, switchTo:'Switch to English'
     },
     en: {
-      bibleLabel:'Bible', bibleTitle:'Read the Bible', bibleLead:'Good Bible translations for reading and study.', bibleEn:'English', bibleDe:'German', bibleOpen:'Open ↗', bibleNew:'New translation in today’s German', bibleSoon:'in progress',
+      bibleLabel:'Bible', bibleTitle:'Read the Bible', bibleLead:'Good Bible translations for reading and study.', bibleOpen:'Open ↗', bibleNew:'New translation in today’s German', bibleSoon:'in progress',
       gospelLabel:'The Good News', gospelTitle:'The heart of the Good News',
       heroRef:'Ephesians 2:19–22 · NASB 1995',
       heroVerse:'So then you are no longer strangers and aliens, but you are fellow citizens with the saints, and are of GOD’s household, having been built on the foundation of the apostles and prophets, CHRIST JESUS Himself being the corner stone, in whom the whole building, being fitted together, is growing into a holy temple in the LORD, in whom you also are being built together into a dwelling of GOD in the Spirit.',
@@ -427,7 +423,7 @@ footer.site nav a:hover{color:var(--text)}
                ['He Appeared to Eyewitnesses','He appeared to Cephas (Peter) and then to the Twelve, providing overwhelming historical eyewitness confirmation of His victory over death.']],
       seriesTitle:'Faith Foundations', seriesSub:'The foundations of the Christian faith – step by step.',
       seriesCount:n=>`${n} ${n===1?'lesson':'lessons'}`, seriesEmpty:'The first lessons will appear here soon.', overview:'Overview',
-      navHome:'Home', navContact:'Contact', contactTitle:'Get in touch',
+      navHome:'Home', navBible:'Read the Bible', navContact:'Contact', contactTitle:'Get in touch',
       contactLead:'Questions about the faith, the app or the wiki? We look forward to hearing from you.',
       cMail:'Email', cMailCta:'Send an email →', cTgCta:'Start a chat ↗',
       eyebrow:"Building Church CHRIST's way",
@@ -455,10 +451,23 @@ footer.site nav a:hover{color:var(--text)}
   const t = k => T[lang][k];
   let data = [], typeFilter = null, showAll = false;
 
+  const ARROWS = {'↗':'M7 17 17 7M8 7h9v9', '→':'M4 12h16M13 5l7 7-7 7', '←':'M20 12H4M11 5l-7 7 7 7'};
+  function drawArrows(root){
+    root.querySelectorAll('.btn,.ghost,.navlink,.cl,.back,footer nav a').forEach(el => {
+      [...el.childNodes].filter(n => n.nodeType === 3 && /[↗→←]/.test(n.data)).forEach(n => {
+        const box = document.createElement('template');
+        box.innerHTML = esc(n.data.trim()).replace(/\s*([↗→←])\s*/g, (m, a) => `<svg class="arrow${a === '←' ? ' lead' : ''}" viewBox="0 0 24 24" aria-hidden="true"><path d="${ARROWS[a]}"/></svg>`);
+        n.replaceWith(box.content);
+      });
+    });
+  }
+
   function applyLang(){
     document.documentElement.lang = lang;
     document.querySelectorAll('[data-i18n]').forEach(el => el.textContent = t(el.dataset.i18n));
     document.querySelectorAll('[data-i18n-ph]').forEach(el => el.placeholder = t(el.dataset.i18nPh));
+    document.querySelectorAll('[data-only]').forEach(el => el.hidden = el.dataset.only !== lang);
+    drawArrows(document);
     document.querySelectorAll('.app-link').forEach(a => a.href = 'https://gospel.back2church.org/?lang=' + lang);
     const ph = document.getElementById('phoneLink'); ph.setAttribute('aria-label', t('appAria'));
     const shot = ph.querySelector('img'); shot.alt = t('appAlt'); shot.setAttribute('height', t('shotH'));
@@ -631,6 +640,7 @@ footer.site nav a:hover{color:var(--text)}
             `<a class="card" href="#wiki/${x.id}"><span class="tt">${esc(x.title)}</span><span class="ts">${tagLine(x)}</span></a>`).join('')}</div></section>` : ''}
         </aside>
       </div>`;
+    drawArrows($entry);
     $entry.querySelector('.back').onclick = () => { location.hash = 'wiki'; };
     $search.hidden = true; $entry.hidden = false;
     document.getElementById('wiki').scrollIntoView();
@@ -639,8 +649,8 @@ footer.site nav a:hover{color:var(--text)}
   function route(){
     const m = location.hash.match(/^#wiki\/([0-9a-f]{32})$/);
     const inWiki = /^#wiki/.test(location.hash), inContact = location.hash === '#kontakt';
-    const cur = inWiki ? 'navWiki' : inContact ? 'navContact' : 'navHome';
-    ['navHome','navWiki','navContact'].forEach(id => {
+    const cur = inWiki ? 'navWiki' : location.hash === '#bibel' ? 'navBible' : inContact ? 'navContact' : 'navHome';
+    ['navHome','navWiki','navBible','navContact'].forEach(id => {
       const el = document.getElementById(id);
       if (id === cur) el.setAttribute('aria-current','page'); else el.removeAttribute('aria-current');
     });
