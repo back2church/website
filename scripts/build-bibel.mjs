@@ -3,7 +3,10 @@
 //   node scripts/build-bibel.mjs "<path to>/Projekt NDÜ"
 //
 // Reads <NN-Book>/<Book>-<chapter>.md ("# Book", "## Kapitel N", "<sup>1</sup> verse…", an optional "*psalm title*").
-// Only the chapter text is published: *_Notizen.md files and folders starting with "_" (such as _Inbox) are skipped.
+// Folders starting with "_" (such as _Inbox) are skipped.
+// Translation notes come from <Book>_Notizen.md: under "## Kapitel N", one line per note, "- **V. 9** text"
+// (also "V. 5–6", "V. 2, 4", or "Titel" for a psalm title). "## Allgemein" is internal and never published.
+// NDUE-Tools/ndue_publish.py on the Mac writes the same files, so change both together.
 // Every chapter gets the status "review", unless it is listed in bibel/data/published.json, e.g. {"43": [1, 2, 3]}.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -40,6 +43,25 @@ function parse(file) {
   return [nr, ch];
 }
 
+// Adds the notes to their chapters as ch.n = [[verse numbers, label, text], …]; verse 0 is the psalm title.
+function addNotes(file, chapters) {
+  let nr = 0;
+  for (const line of fs.readFileSync(file, 'utf8').split(/\r?\n/).map(l => l.trim()).filter(Boolean)) {
+    if (line.startsWith('## ')) { nr = +(line.match(/^## (?:Kapitel|Psalm) (\d+)$/)?.[1] || 0); continue; }
+    if (!nr || line.startsWith('#')) continue;
+    const ch = chapters[nr], m = line.match(/^- \*\*(Titel|V\. (\d+(?:–\d+)?(?:, \d+(?:–\d+)?)*))\*\* (.+)$/);
+    if (!ch || !m || (!m[2] && !ch.t)) { console.warn(`  NOTE SKIPPED ${path.basename(file)}, ${nr}: ${line.slice(0, 80)}`); continue; }
+    let on = [0];
+    if (m[2]) {
+      const have = ch.v.map(v => v[0]), ranges = m[2].split(', ').map(r => r.split('–').map(Number));
+      on = have.filter(v => ranges.some(r => v >= r[0] && v <= r[r.length - 1]));
+      // a verse that is left out of the text (missing in the oldest manuscripts): show its note on the verse before it
+      if (!on.length) on = [have.filter(v => v < ranges[0][0]).pop() ?? have[0]];
+    }
+    (ch.n ||= []).push([on, m[1], m[3]]);
+  }
+}
+
 fs.mkdirSync(out, { recursive: true });
 const pubFile = path.join(out, 'published.json');
 const published = fs.existsSync(pubFile) ? JSON.parse(fs.readFileSync(pubFile, 'utf8')) : {};
@@ -54,6 +76,7 @@ const index = BOOKS.map(([slug, name, abbr, count], i) => {
     if (nr !== +f.match(/(\d+)\.md$/)[1] || nr > +count) throw new Error(`${f}: heading says chapter ${nr}`);
     chapters[nr] = ch;
   }
+  for (const f of dir ? fs.readdirSync(path.join(src, dir)).filter(f => f.endsWith('_Notizen.md')) : []) addNotes(path.join(src, dir, f), chapters);
   const have = Object.keys(chapters).map(Number), file = path.join(out, id + '.json');
   if (have.length) fs.writeFileSync(file, JSON.stringify(chapters)); else fs.rmSync(file, { force: true });
   total += have.length;

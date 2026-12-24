@@ -75,6 +75,11 @@ h2.ch{margin:0 0 20px;color:var(--text);font:700 clamp(30px,5vw,40px)/1.15 var(-
 .v.hit{background:var(--mark);box-shadow:0 0 0 6px var(--mark)}
 .v .n{margin-right:.4em;color:var(--accent);font:700 .68em var(--body);vertical-align:.45em;text-decoration:none}
 .v .n:hover{text-decoration:underline}
+.v,.ptitle.has{cursor:pointer;-webkit-tap-highlight-color:transparent}
+@media(hover:hover){.v:hover,.ptitle.has:hover{background:var(--card);box-shadow:0 0 0 6px var(--card)}.v.hit:hover{background:var(--mark);box-shadow:0 0 0 6px var(--mark)}}
+.v.sel{background:var(--mark);box-shadow:0 0 0 6px var(--mark)}
+.m{margin-left:.3em;padding:0 .2em;color:var(--accent);vertical-align:-.12em}
+.m svg.i{display:inline-block;width:.85em;height:.85em;vertical-align:0}
 .alt{color:var(--muted);font-size:.88em}
 .no-alt .alt{display:none}
 .pager{display:flex;justify-content:space-between;gap:12px;margin-top:56px}
@@ -116,6 +121,12 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 .res b{display:block;color:var(--accent);font-size:14px}
 mark{background:var(--mark);color:inherit;border-radius:3px}
 #set{height:fit-content;width:min(420px,calc(100% - 32px))}
+#vp{height:fit-content;max-height:min(80dvh,720px);width:min(520px,calc(100% - 32px))}
+#vpText{margin:0 0 20px;color:var(--text);font-size:18px;line-height:1.6}
+#vp h3{margin:28px 0 12px;color:var(--text);font:700 16px var(--head)}
+#vpNotes{margin:0;padding:0;list-style:none}
+#vpNotes li{padding:12px 0;border-top:1px solid var(--line);font-size:16px;overflow-wrap:break-word}
+#vpNotes b{display:block;color:var(--accent);font-size:14px}
 .row{margin-bottom:24px}
 .row:last-child{margin:0}
 .row>span{display:block;margin-bottom:8px;color:var(--text);font-weight:600;font-size:15px}
@@ -129,7 +140,8 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
   .pick{padding:0 12px;font-size:15px}
   .pick .l{display:none}.pick .s{display:inline}
   main{padding-top:32px}
-  dialog:not(#set){height:100dvh;border:0;border-radius:0;padding-top:env(safe-area-inset-top)}
+  dialog:not(#set,#vp){height:100dvh;border:0;border-radius:0;padding-top:env(safe-area-inset-top)}
+  #vp{width:100%;margin:auto 0 0;border-width:1px 0 0;border-radius:16px 16px 0 0;padding-bottom:env(safe-area-inset-bottom)}
 }
 </style>
 </head>
@@ -139,6 +151,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
   <symbol id="right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
   <symbol id="down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
   <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></symbol>
+  <symbol id="note" viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 9h6M9 14h6"/></symbol>
   <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
 </svg>
 
@@ -171,10 +184,13 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
     <summary>Über diese Übersetzung</summary>
     <h3>So liest du den Text</h3>
     <ul>
+      <li>Tippe oder klicke auf einen Vers, um ihn zu kopieren und die Übersetzernotizen zu lesen. Verse mit Notiz haben ein kleines Notizzeichen.</li>
       <li>In [eckigen Klammern] stehen andere mögliche Übersetzungen («oder:»), die wörtliche Angabe bei Zeit, Geld, Mass und Gewicht («w.:») oder das Wort im Grundtext. Unter «Aa» kannst du sie ausblenden.</li>
       <li>Verse, die in den ältesten Handschriften fehlen, sind nicht übersetzt. Die Verszählung springt dann.</li>
       <li>HERR in Grossbuchstaben steht für den Gottesnamen JHWH.</li>
     </ul>
+    <h3>Abkürzungen in den Notizen</h3>
+    <p>a.Ü.: andere Übersetzungen. w.: wörtlich. WLC, MT: hebräischer Text des Alten Testaments. Ketib, Qere: geschriebene und gelesene Form im hebräischen Text. LXX: alte griechische Übersetzung des Alten Testaments. SBLGNT: griechischer Text des Neuen Testaments. NASB: New American Standard Bible 1995, © The Lockman Foundation.</p>
     <h3>Grundtext</h3>
     <p>Altes Testament: Westminster Leningrad Codex, bereitgestellt vom <a href="https://github.com/openscriptures/morphhb" target="_blank" rel="noopener">Open Scriptures Hebrew Bible Project</a>. Neues Testament: <a href="https://sblgnt.com" target="_blank" rel="noopener">SBL Greek New Testament</a>, © 2010 Society of Biblical Literature und Logos Bible Software, Lizenz <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
     <h3>Fehler gefunden?</h3>
@@ -190,6 +206,17 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
 <dialog id="find" aria-label="Suchen">
   <div class="dh"><form class="sf" id="sf" role="search"><svg class="i"><use href="#search"/></svg><input id="q" type="search" placeholder="Wort oder Stelle, z. B. Joh 3,16" aria-label="Wort oder Bibelstelle" autocomplete="off" enterkeyhint="search"></form><button class="ib" data-close type="button" aria-label="Schliessen"><svg class="i"><use href="#close"/></svg></button></div>
   <div class="db"><p class="hint" id="hint" role="status"></p><ul class="res" id="res"></ul></div>
+</dialog>
+
+<dialog id="vp" aria-labelledby="vpT">
+  <div class="dh"><h2 id="vpT"></h2><button class="ib" data-close type="button" aria-label="Schliessen"><svg class="i"><use href="#close"/></svg></button></div>
+  <div class="db">
+    <p id="vpText"></p>
+    <button class="btn" id="vpCopy" type="button">Vers kopieren</button>
+    <p class="hint" id="vpMsg" role="status" hidden></p>
+    <h3 id="vpH">Übersetzernotizen</h3>
+    <ul id="vpNotes"></ul>
+  </div>
 </dialog>
 
 <dialog id="set" aria-labelledby="setT">
@@ -250,10 +277,12 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
       $('text').querySelector('button').onclick = show; return;
     }
     if (run !== shown) return;
+    cur.ch = ch;
+    const noted = new Set((ch.n || []).flatMap(x => x[0])), mark = k => noted.has(k) ? '<button class="m" type="button" aria-label="Notiz anzeigen"><svg class="i"><use href="#note"/></svg></button>' : '';
     $('text').innerHTML = `<h2 class="ch">${esc(label(b, c))}</h2>`
       + (b.done.includes(c) ? '' : '<p class="review"><b>In Überprüfung</b>Dieses Kapitel ist ein Entwurf und wird noch geprüft. Der Wortlaut kann sich ändern.</p>')
-      + (ch.t ? `<p class="ptitle">${verse(ch.t)}</p>` : '')
-      + ch.v.map(([k, s]) => `<p class="v${k === v ? ' hit' : ''}" id="v${k}"><a class="n" href="${link(b, c, k)}" aria-label="Vers ${k}">${k}</a>${verse(s)}</p>`).join('')
+      + (ch.t ? `<p class="ptitle${noted.has(0) ? ' has' : ''}" data-v="0">${verse(ch.t)}${mark(0)}</p>` : '')
+      + ch.v.map(([k, s]) => `<p class="v${k === v ? ' hit' : ''}" id="v${k}" data-v="${k}"><a class="n" href="${link(b, c, k)}" aria-label="Vers ${k}">${k}</a>${verse(s)}${mark(k)}</p>`).join('')
       + '<nav class="pager" aria-label="Weiterblättern">'
       + (p ? `<a class="btn ghost" href="${link(p.b, p.c)}"><svg class="i"><use href="#left"/></svg>${esc(label(p.b, p.c))}</a>` : '<span></span>')
       + (n ? `<a class="btn" href="${link(n.b, n.c)}">${esc(label(n.b, n.c))}<svg class="i"><use href="#right"/></svg></a>` : '') + '</nav>';
@@ -275,6 +304,37 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
   document.querySelectorAll('dialog').forEach(d => {
     d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close], a[href^="#/"]')) d.close(); });
   });
+
+  /* one verse: its notes, and copying it with the reference */
+  let copyText = '';
+  $('text').onclick = e => {
+    const p = e.target.closest('[data-v]');
+    if (!p || e.ctrlKey || e.metaKey || e.shiftKey || !cur.ch || String(getSelection())) return;
+    const {b, c, ch} = cur, k = +p.dataset.v, notes = (ch.n || []).filter(x => x[0].includes(k));
+    if (!k && !notes.length) return;
+    e.preventDefault();
+    const text = plain(k ? ch.v.find(x => x[0] === k)[1] : ch.t).trim(), ref = label(b, c) + (k ? ',' + k : '');
+    copyText = `${text}\n${ref} (NDÜ${b.done.includes(c) ? '' : ', in Überprüfung'})\n${new URL(link(b, c, k), location.href)}`;
+    $('vpT').textContent = ref; $('vpText').textContent = text;
+    $('vpCopy').hidden = !k; $('vpCopy').textContent = 'Vers kopieren'; $('vpMsg').hidden = true;
+    $('vpH').hidden = !notes.length;
+    $('vpNotes').innerHTML = notes.map(([on, l, s]) => `<li>${l === 'V. ' + k || !k ? '' : `<b>Zu ${esc(l)}</b>`}${italic(esc(s))}</li>`).join('');
+    p.classList.add('sel');
+    $('vp').showModal(); $('vp').querySelector('.db').scrollTop = 0;
+  };
+  $('vp').addEventListener('close', () => document.querySelectorAll('.sel').forEach(x => x.classList.remove('sel')));
+  $('vpCopy').onclick = async () => {
+    let ok = true;
+    try { await navigator.clipboard.writeText(copyText); }
+    catch (e) {
+      const t = document.createElement('textarea');
+      t.value = copyText; t.style.cssText = 'position:fixed;opacity:0'; $('vp').append(t); t.select();
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      t.remove(); $('vpCopy').focus();
+    }
+    $('vpCopy').textContent = ok ? 'Kopiert' : 'Vers kopieren';
+    $('vpMsg').hidden = ok; $('vpMsg').textContent = ok ? '' : 'Kopieren hat nicht geklappt. Markiere den Text und kopiere ihn von Hand.';
+  };
 
   /* books and chapters */
   function showBooks(nt){
