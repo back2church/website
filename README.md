@@ -18,7 +18,8 @@ Static website for **back2church.org**: landing page, Good News & Truth app link
 
 ## Bible reader (NDÜ)
 - `bibel/index.html` is the reader for the "Neue Deutsche Übersetzung" (back2church.org/bibel/). It reads one JSON file per book from `bibel/data/`.
-- The JSON is built from the chapter Markdown files on the Mac, not from Notion: `node scripts/build-bibel.mjs "<path to>/Projekt NDÜ"`, then commit `bibel/data/`. Notes files and `_Inbox` are never published.
+- The JSON is built from the chapter Markdown files on the Mac, not from Notion: `node scripts/build-bibel.mjs "<path to>/Projekt NDÜ"`, then commit `bibel/data/`. `_Inbox` is never published.
+- Tapping a verse opens its translation notes and "Vers kopieren". The notes come from `<Book>_Notizen.md`, one line per note under `## Kapitel N`: `- **V. 9** text` (also `V. 5–6`, `V. 2, 4`, `Titel`). The `## Allgemein` section is internal and not published. The script lists every line it could not match.
 - Chapters show "In Überprüfung" until they are listed in `bibel/data/published.json`, e.g. `{"43": [1, 2, 3]}` for John 1–3. Run the script again after changing it.
 
 ## One-time setup
