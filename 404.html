@@ -54,7 +54,7 @@ footer nav a:hover{color:#fff}
     <nav class="main" aria-label="Main">
       <a class="navlink" href="/" data-t="home">Start</a>
       <a class="navlink" href="/#wiki">Wiki</a>
-      <a class="navlink app" href="https://gospel.back2church.org/?lang=de" target="_blank" rel="noopener">App ↗</a>
+      <a class="navlink app" href="https://gospel.back2church.org/?lang=de" target="_blank" rel="noopener" data-t="app">Gospel-App ↗</a>
       <a class="navlink" href="/#kontakt" data-t="contact">Kontakt</a>
       <button class="lang" id="langBtn" type="button">EN</button>
     </nav>
@@ -86,10 +86,10 @@ footer nav a:hover{color:#fff}
 <script>
 (() => {
   const T = {
-    de: { doc:'Seite nicht gefunden – back2church', home:'Start', contact:'Kontakt', title:'Diese Seite gibt es nicht',
+    de: { doc:'Seite nicht gefunden – back2church', home:'Start', app:'Gospel-App ↗', contact:'Kontakt', title:'Diese Seite gibt es nicht',
           lead:'Vielleicht wurde sie verschoben oder der Link ist veraltet. Starte auf der Startseite oder durchsuche das Wiki.',
           toHome:'Zur Startseite', toWiki:'Wiki durchsuchen', switchTo:'Switch to English' },
-    en: { doc:'Page not found – back2church', home:'Home', contact:'Contact', title:'This page doesn’t exist',
+    en: { doc:'Page not found – back2church', home:'Home', app:'Gospel app ↗', contact:'Contact', title:'This page doesn’t exist',
           lead:'It may have moved or the link is out of date. Start on the home page or search the wiki.',
           toHome:'Go to the home page', toWiki:'Search the wiki', switchTo:'Auf Deutsch wechseln' }
   };
