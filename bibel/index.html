@@ -122,7 +122,11 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 mark{background:var(--mark);color:inherit;border-radius:3px}
 #set{height:fit-content;width:min(420px,calc(100% - 32px))}
 #vp{height:fit-content;max-height:min(80dvh,720px);width:min(520px,calc(100% - 32px))}
-#vpText{margin:0 0 20px;color:var(--text);font-size:18px;line-height:1.6}
+#vpText{margin:0;color:var(--text);font-size:18px;line-height:1.6}
+#vpDo{display:flex;margin-bottom:20px;flex-wrap:wrap;align-items:center;gap:12px 20px}
+#vpDo[hidden],#vpToL[hidden]{display:none!important}
+#vpDo label{display:flex;align-items:center;gap:8px;color:var(--text);font-size:16px}
+#vpDo select{min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font:inherit}
 #vp h3{margin:28px 0 12px;color:var(--text);font:700 16px var(--head)}
 #vpNotes{margin:0;padding:0;list-style:none}
 #vpNotes li{padding:12px 0;border-top:1px solid var(--line);font-size:16px;overflow-wrap:break-word}
@@ -184,7 +188,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
     <summary>Über diese Übersetzung</summary>
     <h3>So liest du den Text</h3>
     <ul>
-      <li>Tippe oder klicke auf einen Vers, um ihn zu kopieren und die Übersetzernotizen zu lesen. Verse mit Notiz haben ein kleines Notizzeichen.</li>
+      <li>Tippe oder klicke auf einen Vers, um ihn zu kopieren und die Übersetzernotizen zu lesen. Mit «bis Vers» kopierst du mehrere Verse. Verse mit Notiz haben ein kleines Notizzeichen.</li>
       <li>In [eckigen Klammern] stehen andere mögliche Übersetzungen («oder:»), die wörtliche Angabe bei Zeit, Geld, Mass und Gewicht («w.:») oder das Wort im Grundtext. Unter «Aa» kannst du sie ausblenden.</li>
       <li>Verse, die in den ältesten Handschriften fehlen, sind nicht übersetzt. Die Verszählung springt dann.</li>
       <li>HERR in Grossbuchstaben steht für den Gottesnamen JHWH.</li>
@@ -211,9 +215,12 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
 <dialog id="vp" aria-labelledby="vpT">
   <div class="dh"><h2 id="vpT"></h2><button class="ib" data-close type="button" aria-label="Schliessen"><svg class="i"><use href="#close"/></svg></button></div>
   <div class="db">
-    <p id="vpText"></p>
-    <button class="btn" id="vpCopy" type="button">Vers kopieren</button>
+    <div id="vpDo">
+      <button class="btn" id="vpCopy" type="button">Vers kopieren</button>
+      <label id="vpToL">bis Vers <select id="vpTo"></select></label>
+    </div>
     <p class="hint" id="vpMsg" role="status" hidden></p>
+    <p id="vpText"></p>
     <h3 id="vpH">Übersetzernotizen</h3>
     <ul id="vpNotes"></ul>
   </div>
@@ -306,23 +313,37 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
   });
 
   /* one verse: its notes, and copying it with the reference */
-  let copyText = '';
+  let copyText = '', from = 0;
+  const unselect = () => document.querySelectorAll('.sel').forEach(x => x.classList.remove('sel'));
+  // shows the verses from..to of the open chapter in the panel (from 0 = psalm title)
+  function showVerses(to) {
+    const {b, c, ch} = cur, verses = from ? ch.v.filter(x => x[0] >= from && x[0] <= to) : [[0, ch.t]];
+    const text = verses.map(x => plain(x[1]).trim()).join(' ');
+    const ref = label(b, c) + (from ? ',' + from + (to > from ? '–' + to : '') : '');
+    const notes = (ch.n || []).filter(x => x[0].some(v => v >= from && v <= to));
+    copyText = `${text}\n${ref} (NDÜ${b.done.includes(c) ? '' : ', in Überprüfung'})\n${new URL(link(b, c, from), location.href)}`;
+    $('vpT').textContent = ref; $('vpText').textContent = text;
+    $('vpCopy').textContent = to > from ? 'Verse kopieren' : 'Vers kopieren'; $('vpMsg').hidden = true;
+    $('vpH').hidden = !notes.length;
+    $('vpNotes').innerHTML = notes.map(([, l, s]) => `<li>${!from || (to === from && l === 'V. ' + from) ? '' : `<b>Zu ${esc(l)}</b>`}${italic(esc(s))}</li>`).join('');
+    unselect();
+    document.querySelectorAll('#text [data-v]').forEach(x => x.classList.toggle('sel', +x.dataset.v >= from && +x.dataset.v <= to));
+  }
   $('text').onclick = e => {
     const p = e.target.closest('[data-v]');
     if (!p || e.ctrlKey || e.metaKey || e.shiftKey || !cur.ch || String(getSelection())) return;
-    const {b, c, ch} = cur, k = +p.dataset.v, notes = (ch.n || []).filter(x => x[0].includes(k));
-    if (!k && !notes.length) return;
+    const {ch} = cur, k = +p.dataset.v;
+    if (!k && !(ch.n || []).some(x => x[0].includes(0))) return;
     e.preventDefault();
-    const text = plain(k ? ch.v.find(x => x[0] === k)[1] : ch.t).trim(), ref = label(b, c) + (k ? ',' + k : '');
-    copyText = `${text}\n${ref} (NDÜ${b.done.includes(c) ? '' : ', in Überprüfung'})\n${new URL(link(b, c, k), location.href)}`;
-    $('vpT').textContent = ref; $('vpText').textContent = text;
-    $('vpCopy').hidden = !k; $('vpCopy').textContent = 'Vers kopieren'; $('vpMsg').hidden = true;
-    $('vpH').hidden = !notes.length;
-    $('vpNotes').innerHTML = notes.map(([on, l, s]) => `<li>${l === 'V. ' + k || !k ? '' : `<b>Zu ${esc(l)}</b>`}${italic(esc(s))}</li>`).join('');
-    p.classList.add('sel');
+    from = k;
+    const rest = ch.v.filter(x => x[0] >= k);
+    $('vpDo').hidden = !k; $('vpToL').hidden = rest.length < 2;
+    $('vpTo').innerHTML = rest.map(x => `<option>${x[0]}</option>`).join('');
+    showVerses(k);
     $('vp').showModal(); $('vp').querySelector('.db').scrollTop = 0;
   };
-  $('vp').addEventListener('close', () => document.querySelectorAll('.sel').forEach(x => x.classList.remove('sel')));
+  $('vpTo').onchange = () => showVerses(+$('vpTo').value);
+  $('vp').addEventListener('close', unselect);
   $('vpCopy').onclick = async () => {
     let ok = true;
     try { await navigator.clipboard.writeText(copyText); }
@@ -332,7 +353,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
       try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
       t.remove(); $('vpCopy').focus();
     }
-    $('vpCopy').textContent = ok ? 'Kopiert' : 'Vers kopieren';
+    if (ok) $('vpCopy').textContent = 'Kopiert';
     $('vpMsg').hidden = ok; $('vpMsg').textContent = ok ? '' : 'Kopieren hat nicht geklappt. Markiere den Text und kopiere ihn von Hand.';
   };
 
