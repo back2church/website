@@ -259,12 +259,12 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
 
   /* reading */
   function parseHash(){
-    const m = location.hash.match(/^#\/([^/]+)\/(\d+)(?:\/(\d+))?$/);
+    const m = location.hash.match(/^#\/([^/]+)\/(\d+)(?:\/(\d+)(?:-(\d+))?)?$/);
     const b = m && books.find(x => x.slug === m[1]);
-    return b && b.have.includes(+m[2]) ? {b, c:+m[2], v:+m[3] || 0} : null;
+    return b && b.have.includes(+m[2]) ? {b, c:+m[2], v:+m[3] || 0, to:+m[4] || +m[3] || 0} : null;
   }
   async function show(){
-    const at = parseHash(), home = !at, {b, c, v} = at || {b:books[0], c:1, v:0}, run = ++shown;
+    const at = parseHash(), home = !at, {b, c, v, to} = at || {b:books[0], c:1, v:0, to:0}, run = ++shown;
     cur = {b, c};
     $('welcome').hidden = !home;
     if (home) {
@@ -289,7 +289,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
     $('text').innerHTML = `<h2 class="ch">${esc(label(b, c))}</h2>`
       + (b.done.includes(c) ? '' : '<p class="review"><b>In Überprüfung</b>Dieses Kapitel ist ein Entwurf und wird noch geprüft. Der Wortlaut kann sich ändern.</p>')
       + (ch.t ? `<p class="ptitle${noted.has(0) ? ' has' : ''}" data-v="0">${verse(ch.t)}${mark(0)}</p>` : '')
-      + ch.v.map(([k, s]) => `<p class="v${k === v ? ' hit' : ''}" id="v${k}" data-v="${k}"><a class="n" href="${link(b, c, k)}" aria-label="Vers ${k}">${k}</a>${verse(s)}${mark(k)}</p>`).join('')
+      + ch.v.map(([k, s]) => `<p class="v${v && k >= v && k <= to ? ' hit' : ''}" id="v${k}" data-v="${k}"><a class="n" href="${link(b, c, k)}" aria-label="Vers ${k}">${k}</a>${verse(s)}${mark(k)}</p>`).join('')
       + '<nav class="pager" aria-label="Weiterblättern">'
       + (p ? `<a class="btn ghost" href="${link(p.b, p.c)}"><svg class="i"><use href="#left"/></svg>${esc(label(p.b, p.c))}</a>` : '<span></span>')
       + (n ? `<a class="btn" href="${link(n.b, n.c)}">${esc(label(n.b, n.c))}<svg class="i"><use href="#right"/></svg></a>` : '') + '</nav>';

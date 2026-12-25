@@ -33,6 +33,15 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
 a{color:var(--accent)} a:hover{color:var(--accent-hover)}
 .body sup a.verse-alt{font-size:.7em;margin-left:2px;text-decoration:none}
+/* NDÜ verse tooltip (hover, keyboard focus or tap on a German Bible reference) */
+.vtip{position:absolute;z-index:30;width:min(380px,calc(100vw - 24px));padding:16px 18px;background:var(--card);border:1px solid var(--line-2);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.6);font-size:15px;line-height:1.55;text-align:left}
+.vtip .label{margin:0 0 8px}
+.vtip .tx{max-height:min(260px,40vh);overflow-y:auto;overscroll-behavior:contain;color:var(--text)}
+.vtip .tx p{margin:0 0 6px}
+.vtip .tx sup{color:var(--accent);font-weight:700;margin-right:4px}
+.vtip .go{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:10px;font-size:14px;font-weight:600}
+.vtip .go a{display:inline-flex;align-items:center;min-height:32px}
+@media(max-width:640px){.vtip{position:fixed;left:12px!important;top:auto!important;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:auto}}
 img{max-width:100%;height:auto}
 [hidden]{display:none!important}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
@@ -656,6 +665,82 @@ footer.site nav a:hover{color:var(--text)}
     else { $entry.hidden = true; $search.hidden = false; if (data.length) search(); }
   }
   window.addEventListener('hashchange', route);
+
+  /* ---------- NDÜ verse tooltip ---------- */
+  // The text comes from the Bible reader's own files, so a revised verse shows up here at once.
+  const tip = document.createElement('div');
+  tip.className = 'vtip'; tip.id = 'vtip'; tip.hidden = true; tip.lang = 'de';
+  tip.setAttribute('role', 'dialog'); tip.setAttribute('aria-label', 'Bibelvers');
+  document.body.append(tip);
+  const files = {};
+  const bible = f => files[f] || (files[f] = fetch('bibel/data/' + f + '.json', {cache:'no-cache'})
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .catch(e => { delete files[f]; throw e; }));
+  // Same rule as the reader: brackets with translation notes are left out.
+  const clean = s => s.replace(/ ?\[([^\[\]]*)\]/g, (m, x) => /^(,.*|\p{Lu}\p{L}+)$/u.test(x) ? m : '').replace(/\*/g, '');
+  let tipFor = null, showTimer, hideTimer, touched = false;
+
+  function place(a){
+    const r = a.getClientRects()[0] || a.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+    const head = document.querySelector('header').offsetHeight;
+    const below = r.bottom + h + 12 < innerHeight || r.top - head < h + 12;
+    tip.style.left = Math.max(12, Math.min(r.left, document.documentElement.clientWidth - w - 12)) + scrollX + 'px';
+    tip.style.top = (below ? r.bottom + 8 : r.top - h - 8) + scrollY + 'px';
+  }
+  function hideTip(){
+    clearTimeout(showTimer); clearTimeout(hideTimer);
+    if (tipFor) tipFor.removeAttribute('aria-describedby');
+    tipFor = null; tip.hidden = true;
+  }
+  function showTip(a){
+    clearTimeout(showTimer); clearTimeout(hideTimer);
+    if (tipFor === a) return;
+    hideTip(); tipFor = a; a.setAttribute('aria-describedby', 'vtip');
+    const elb = a.nextElementSibling?.querySelector('a.verse-alt');
+    const draw = (body, review) => {
+      if (tipFor !== a) return;
+      tip.innerHTML = `<p class="label">${esc(a.textContent)} · NDÜ${review ? ' · in Überprüfung' : ''}</p><div class="tx">${body}</div>
+        <div class="go"><a href="${esc(a.getAttribute('href'))}" target="_blank" rel="noopener">Im Bibelleser öffnen</a>${
+          elb ? `<a href="${esc(elb.href)}" target="_blank" rel="noopener">ELB03</a>` : ''}<a href="${esc(a.dataset.nlb)}" target="_blank" rel="noopener">NLB</a></div>`;
+      tip.hidden = false; place(a);
+    };
+    draw('<p>Der Vers wird geladen …</p>');
+    Promise.all([bible('index'), bible(a.dataset.b)]).then(([index, book]) => {
+      const out = [], done = index.find(x => x.id === a.dataset.b)?.done || [];
+      let review = false;
+      for (const part of a.dataset.s.split(',')){
+        const [from, to] = part.split('-').map(x => x.split(':').map(Number));
+        for (let c = from[0]; c <= to[0] && book[c]; c++){
+          if (!done.includes(c)) review = true;
+          for (const [n, s] of book[c].v)
+            if ((c > from[0] || n >= from[1]) && (c < to[0] || n <= Math.max(to[1], from[1]))) out.push(`<p><sup>${n}</sup>${esc(clean(s))}</p>`);
+        }
+      }
+      draw(out.slice(0, 30).join('') + (out.length > 30 ? '<p>… weiter im Bibelleser</p>' : ''), review);
+    }).catch(() => draw('<p>Der Vers konnte nicht geladen werden.</p>'));
+  }
+  const refAt = e => e.target.closest?.('a.ndue[data-s]');
+  const leave = () => { clearTimeout(showTimer); hideTimer = setTimeout(hideTip, 250); };
+  document.addEventListener('pointerover', e => {
+    if (e.pointerType === 'touch') return;
+    const a = refAt(e);
+    if (a) { clearTimeout(hideTimer); clearTimeout(showTimer); showTimer = setTimeout(() => showTip(a), 150); }
+    else if (tip.contains(e.target)) clearTimeout(hideTimer);
+  });
+  document.addEventListener('pointerout', e => { if (e.pointerType !== 'touch' && (refAt(e) || tip.contains(e.target))) leave(); });
+  document.addEventListener('pointerdown', e => { touched = e.pointerType !== 'mouse'; if (!refAt(e) && !tip.contains(e.target)) hideTip(); });
+  // On a touch screen the first tap shows the verse; the tooltip links lead on.
+  document.addEventListener('click', e => {
+    const a = refAt(e);
+    if (a && touched && e.detail) { e.preventDefault(); showTip(a); }
+  });
+  document.addEventListener('focusin', e => { const a = refAt(e); if (a && !touched) showTip(a); else if (!a && !tip.contains(e.target)) hideTip(); });
+  document.addEventListener('keydown', e => {
+    touched = false;
+    if (e.key === 'Escape' && tipFor) { const a = tipFor, inside = tip.contains(document.activeElement); if (inside) a.focus(); hideTip(); }
+  });
+  addEventListener('hashchange', hideTip);
+  addEventListener('resize', hideTip);
   applyLang();
 })();
 </script>

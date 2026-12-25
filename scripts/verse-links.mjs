@@ -1,8 +1,17 @@
 // Turns Bible references in (already HTML-escaped) text into links.
 //   English pages: "John 3:16", "1 Cor 15:1-5"   → NASB 1995 on BibleGateway.
-//   German pages:  "Johannes 3,16", "1. Mose 1:1" → ELB03 (Elberfelder, Edition CSV 2003)
-//                  on bible.com, plus a small "NLB" link (Neues Leben Bibel) on bibleserver.com.
+//   German pages:  "Johannes 3,16", "1. Mose 1:1" → our NDÜ translation in the Bible reader (bibel/),
+//                  plus a small "ELB03" link (Elberfelder, Edition CSV 2003) on bible.com.
+//                  The data attributes feed the verse tooltip in index.html.
+//                  A reference the NDÜ has no verse for goes to ELB03, with a small "NLB" link.
 // No dependencies.
+
+import { readFileSync } from 'node:fs';
+
+const ndue = file => JSON.parse(readFileSync(new URL(`../bibel/data/${file}.json`, import.meta.url), 'utf8'));
+// NDÜ books in canonical order (the same order as BOOKS below); chapters are loaded on first use.
+const INDEX = ndue('index'), CACHE = new Map();
+const chapters = id => CACHE.get(id) || CACHE.set(id, ndue(id)).get(id);
 
 // [USFM code, English name + abbreviations, German name (bibleserver) + abbreviations]
 const BOOKS = [
@@ -110,16 +119,51 @@ function english(book, loc, text) {
   return link(`https://www.biblegateway.com/passage/?search=${encodeURIComponent(q)}&version=NASB1995`, text);
 }
 
+// "3,16-18.20;4,1" → passages [chapter, verse, end chapter, end verse]; a whole chapter has verse 0.
+function passages(loc, oneChapter) {
+  const out = [];
+  for (const part of loc.split(';')) {
+    let ch = oneChapter ? 1 : 0;
+    for (const item of part.split('.').filter(Boolean)) {
+      const m = /^(?:(\d+)[:,])?(\d+)(?:-(?:(\d+)[:,])?(\d+))?(ff?)?$/.exec(item);
+      if (!m) continue;
+      if (m[1]) ch = +m[1];
+      const a = +m[2], b = m[4] ? +m[4] : a + (m[5] ? m[5].length : 0);
+      out.push(ch ? [ch, a, m[3] ? +m[3] : ch, b] : [a, 0, b, 0]);
+    }
+  }
+  return out;
+}
+
+// The reader link and tooltip data for a reference, or null if the NDÜ does not have it.
+function reader(book, loc) {
+  const b = INDEX[BOOKS.indexOf(book)];
+  const list = passages(loc.replace(/(ff?)\.(?=;|$)/g, '$1'), b.count === 1);
+  if (!list.length) return null;
+  const has = ([c, a, c2, z]) => {
+    const ch = b.have.includes(c) && chapters(b.id)[c];
+    return !!ch && (!a || ch.v.some(([n]) => n >= a && (c2 > c || n <= Math.max(a, z))));
+  };
+  if (!list.every(has)) return null;
+  const [c, a, c2, z] = list[0];
+  const url = `bibel/#/${b.slug}/${c}${a ? `/${a}${c2 === c && z > a ? `-${z}` : ''}` : ''}`;
+  const verses = list.filter(p => p[1]).map(([x, y, x2, y2]) => `${x}:${y}-${x2}:${y2}`).join(',');
+  return { url, data: verses ? ` data-b="${b.id}" data-s="${verses}"` : '' };
+}
+
 function german(book, loc, text) {
-  const clean = loc.replace(/[–—]/g, '-').replace(/\s+/g, '').replace(/ff?\.$/, '');
+  const clean = loc.replace(/[–—]/g, '-').replace(/\s+/g, '');
   // bible.com takes one passage: the first part, within one chapter ("3,16-18" → JHN.3.16-18).
-  const m = /^(\d+)(?:[:,](\d+)(?:-(\d+)(?![:,]))?)?/.exec(clean);
+  const m = /^(\d+)(?:[:,](\d+)(?:-(\d+)(?![:,\d]))?)?/.exec(clean);
   const usfm = `${book[0]}.${m[1]}${m[2] ? `.${m[2]}${m[3] ? `-${m[3]}` : ''}` : ''}`;
   const elb = `https://www.bible.com/bible/2351/${usfm}.ELBBK`;
   // bibleserver understands German names and the full reference ("1.Mose1,1-3;2,4").
-  const bs = book[2][0].replace(/\.\s/, '.') + clean.replace(/:/g, ',');
+  const bs = book[2][0].replace(/\.\s/, '.') + clean.replace(/ff?\.$/, '').replace(/:/g, ',');
   const nlb = `https://www.bibleserver.com/NLB/${encodeURIComponent(bs)}`;
-  return `${link(elb, text)}<sup>${link(nlb, 'NLB', 'verse-alt')}</sup>`;
+  const own = reader(book, clean);
+  if (!own) return `${link(elb, text)}<sup>${link(nlb, 'NLB', 'verse-alt')}</sup>`;
+  const main = `<a class="verse ndue" href="${own.url}"${own.data} data-nlb="${amp(nlb)}" target="_blank" rel="noopener">${text}</a>`;
+  return `${main}<sup>${link(elb, 'ELB03', 'verse-alt')}</sup>`;
 }
 
 export function linkVerses(escaped, lang = 'en') {
