@@ -71,6 +71,7 @@ h2.ch{margin:0 0 20px;color:var(--text);font:700 clamp(30px,5vw,40px)/1.15 var(-
 .review{margin:0 0 36px;padding:14px 18px;border:1px solid var(--accent);border-radius:12px;font-size:15px;line-height:1.5}
 .review b{display:block;color:var(--accent);font-weight:700}
 .ptitle{margin:0 0 24px;color:var(--muted);font-style:italic}
+.ptitle .n{margin-right:.4em;color:var(--accent);font:700 .68em var(--body);font-style:normal;vertical-align:.45em}
 .v{margin:0 0 .85em;font-size:var(--fs);line-height:1.7;overflow-wrap:break-word;border-radius:6px}
 .v.hit{background:var(--mark);box-shadow:0 0 0 6px var(--mark)}
 .v .n{margin-right:.4em;color:var(--accent);font:700 .68em var(--body);vertical-align:.45em;text-decoration:none}
@@ -191,6 +192,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
       <li>Tippe oder klicke auf einen Vers, um ihn zu kopieren und die Übersetzernotizen zu lesen. Mit «bis Vers» kopierst du mehrere Verse. Verse mit Notiz haben ein kleines Notizzeichen.</li>
       <li>In [eckigen Klammern] stehen andere mögliche Übersetzungen («oder:»), die wörtliche Angabe bei Zeit, Geld, Mass und Gewicht («w.:») oder das Wort im Grundtext. Unter «Aa» kannst du sie ausblenden.</li>
       <li>Verse, die in den ältesten Handschriften fehlen, sind nicht übersetzt. Die Verszählung springt dann.</li>
+      <li>Kapitel und Verse sind wie in der Elberfelder Bibel gezählt. Darum ist in vielen Psalmen die Überschrift Vers 1.</li>
       <li>HERR in Grossbuchstaben steht für den Gottesnamen JHWH.</li>
     </ul>
     <h3>Abkürzungen in den Notizen</h3>
@@ -235,6 +237,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
   </div>
 </dialog>
 
+<script src="numbering.js"></script>
 <script>
 (() => {
   const $ = id => document.getElementById(id);
@@ -247,7 +250,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
 
   /* data */
   async function json(f){ const r = await fetch('data/' + f, {cache:'no-cache'}); if (!r.ok) throw new Error(r.status); return r.json(); }
-  function load(b){ return cache[b.id] || (cache[b.id] = json(b.id + '.json').catch(e => { delete cache[b.id]; throw e; })); }
+  function load(b){ return cache[b.id] || (cache[b.id] = json(b.id + '.json').then(d => ndueNumbering.book(b.id, d)).catch(e => { delete cache[b.id]; throw e; })); }
   const label = (b, c) => (b.slug === 'psalmen' ? 'Psalm' : b.name) + ' ' + c;
   const link = (b, c, v) => `#/${b.slug}/${c}${v ? '/' + v : ''}`;
 
@@ -259,12 +262,12 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
 
   /* reading */
   function parseHash(){
-    const m = location.hash.match(/^#\/([^/]+)\/(\d+)(?:\/(\d+))?$/);
+    const m = location.hash.match(/^#\/([^/]+)\/(\d+)(?:\/(\d+)(?:-(\d+))?)?$/);
     const b = m && books.find(x => x.slug === m[1]);
-    return b && b.have.includes(+m[2]) ? {b, c:+m[2], v:+m[3] || 0} : null;
+    return b && b.have.includes(+m[2]) ? {b, c:+m[2], v:+m[3] || 0, to:+m[4] || +m[3] || 0} : null;
   }
   async function show(){
-    const at = parseHash(), home = !at, {b, c, v} = at || {b:books[0], c:1, v:0}, run = ++shown;
+    const at = parseHash(), home = !at, {b, c, v, to} = at || {b:books[0], c:1, v:0, to:0}, run = ++shown;
     cur = {b, c};
     $('welcome').hidden = !home;
     if (home) {
@@ -288,12 +291,12 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
     const noted = new Set((ch.n || []).flatMap(x => x[0])), mark = k => noted.has(k) ? '<button class="m" type="button" aria-label="Notiz anzeigen"><svg class="i"><use href="#note"/></svg></button>' : '';
     $('text').innerHTML = `<h2 class="ch">${esc(label(b, c))}</h2>`
       + (b.done.includes(c) ? '' : '<p class="review"><b>In Überprüfung</b>Dieses Kapitel ist ein Entwurf und wird noch geprüft. Der Wortlaut kann sich ändern.</p>')
-      + (ch.t ? `<p class="ptitle${noted.has(0) ? ' has' : ''}" data-v="0">${verse(ch.t)}${mark(0)}</p>` : '')
-      + ch.v.map(([k, s]) => `<p class="v${k === v ? ' hit' : ''}" id="v${k}" data-v="${k}"><a class="n" href="${link(b, c, k)}" aria-label="Vers ${k}">${k}</a>${verse(s)}${mark(k)}</p>`).join('')
+      + (ch.t ? `<p class="ptitle${noted.has(0) ? ' has' : ''}${v && v <= (ch.titles || 0) ? ' v hit' : ''}" data-v="0">${ch.tn ? `<span class="n">${ch.tn}</span>` : ''}${verse(ch.t)}${mark(0)}</p>` : '')
+      + ch.v.map(([k, s]) => `<p class="v${v && k >= v && k <= to ? ' hit' : ''}" id="v${k}" data-v="${k}"><a class="n" href="${link(b, c, k)}" aria-label="Vers ${k}">${k}</a>${verse(s)}${mark(k)}</p>`).join('')
       + '<nav class="pager" aria-label="Weiterblättern">'
       + (p ? `<a class="btn ghost" href="${link(p.b, p.c)}"><svg class="i"><use href="#left"/></svg>${esc(label(p.b, p.c))}</a>` : '<span></span>')
       + (n ? `<a class="btn" href="${link(n.b, n.c)}">${esc(label(n.b, n.c))}<svg class="i"><use href="#right"/></svg></a>` : '') + '</nav>';
-    const el = v && $('v' + v);
+    const el = v && ($('v' + v) || $('text').querySelector('.ptitle.hit'));
     if (el) el.scrollIntoView({block:'center'}); else scrollTo(0, 0);
   }
   function step(d){
@@ -319,7 +322,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
   function showVerses(to) {
     const {b, c, ch} = cur, verses = from ? ch.v.filter(x => x[0] >= from && x[0] <= to) : [[0, ch.t]];
     const text = verses.map(x => (to > from ? x[0] + ' ' : '') + plain(x[1]).trim()).join('\n');
-    const ref = label(b, c) + (from ? ',' + from + (to > from ? '–' + to : '') : '');
+    const ref = label(b, c) + (from ? ',' + from + (to > from ? '–' + to : '') : ch.tn ? ',' + ch.tn : '');
     const notes = (ch.n || []).filter(x => x[0].some(v => v >= from && v <= to));
     copyText = `${text}\n${ref} (NDÜ${b.done.includes(c) ? '' : ', in Überprüfung'})\n${new URL(link(b, c, from), location.href)}`;
     $('vpT').textContent = ref; $('vpText').textContent = text;
@@ -445,7 +448,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
   apply();
 
   async function start(){
-    try { books = await json('index.json'); }
+    try { books = ndueNumbering.index(await json('index.json')); }
     catch (e) {
       $('text').innerHTML = '<p class="msg">Der Text konnte nicht geladen werden. Prüfe deine Internetverbindung.</p><button class="btn" type="button">Nochmals versuchen</button>';
       $('text').querySelector('button').onclick = start; return;
