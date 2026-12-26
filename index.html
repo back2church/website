@@ -377,6 +377,7 @@ footer.site nav a:hover{color:var(--text)}
   </div>
 </footer>
 
+<script src="bibel/numbering.js"></script>
 <script>
 (() => {
   /* ---------- i18n ---------- */
@@ -667,6 +668,7 @@ footer.site nav a:hover{color:var(--text)}
   window.addEventListener('hashchange', route);
 
   /* ---------- NDÜ verse tooltip ---------- */
+  // Verse numbers are German ones (bibel/numbering.js).
   // The text comes from the Bible reader's own files, so a revised verse shows up here at once.
   const tip = document.createElement('div');
   tip.className = 'vtip'; tip.id = 'vtip'; tip.hidden = true; tip.lang = 'de';
@@ -706,12 +708,14 @@ footer.site nav a:hover{color:var(--text)}
     };
     draw('<p>Der Vers wird geladen …</p>');
     Promise.all([bible('index'), bible(a.dataset.b)]).then(([index, book]) => {
-      const out = [], done = index.find(x => x.id === a.dataset.b)?.done || [];
+      const out = [], id = a.dataset.b, done = ndueNumbering.index(index).find(x => x.id === id)?.done || [];
+      book = ndueNumbering.book(id, book);
       let review = false;
       for (const part of a.dataset.s.split(',')){
         const [from, to] = part.split('-').map(x => x.split(':').map(Number));
         for (let c = from[0]; c <= to[0] && book[c]; c++){
           if (!done.includes(c)) review = true;
+          if (book[c].titles && (c > from[0] || from[1] <= book[c].titles)) out.push(`<p><sup>${book[c].tn}</sup><i>${esc(clean(book[c].t))}</i></p>`);
           for (const [n, s] of book[c].v)
             if ((c > from[0] || n >= from[1]) && (c < to[0] || n <= Math.max(to[1], from[1]))) out.push(`<p><sup>${n}</sup>${esc(clean(s))}</p>`);
         }

@@ -7,11 +7,14 @@
 // No dependencies.
 
 import { readFileSync } from 'node:fs';
+import '../bibel/numbering.js';   // German verse numbering
 
 const ndue = file => JSON.parse(readFileSync(new URL(`../bibel/data/${file}.json`, import.meta.url), 'utf8'));
 // NDÜ books in canonical order (the same order as BOOKS below); chapters are loaded on first use.
-const INDEX = ndue('index'), CACHE = new Map();
-const chapters = id => CACHE.get(id) || CACHE.set(id, ndue(id)).get(id);
+// References on German pages are read with German verse numbering (Psalm 51,12; Joel 3,1).
+const { ndueNumbering: numbering } = globalThis;
+const INDEX = numbering.index(ndue('index')), CACHE = new Map();
+const chapters = id => CACHE.get(id) || CACHE.set(id, numbering.book(id, ndue(id))).get(id);
 
 // [USFM code, English name + abbreviations, German name (bibleserver) + abbreviations]
 const BOOKS = [
@@ -140,9 +143,14 @@ function reader(book, loc) {
   const b = INDEX[BOOKS.indexOf(book)];
   const list = passages(loc.replace(/(ff?)\.(?=;|$)/g, '$1'), b.count === 1);
   if (!list.length) return null;
+  // A verse the NDÜ has inside another one (e.g. 4. Mose 25,19) points to that verse.
+  for (const p of list) if (p[1]) {
+    [p[0], p[1]] = numbering.resolve(b.id, p[0], p[1]);
+    [p[2], p[3]] = numbering.resolve(b.id, p[2], p[3]);
+  }
   const has = ([c, a, c2, z]) => {
     const ch = b.have.includes(c) && chapters(b.id)[c];
-    return !!ch && (!a || ch.v.some(([n]) => n >= a && (c2 > c || n <= Math.max(a, z))));
+    return !!ch && (!a || a <= (ch.titles || 0) || ch.v.some(([n]) => n >= a && (c2 > c || n <= Math.max(a, z))));
   };
   if (!list.every(has)) return null;
   const [c, a, c2, z] = list[0];

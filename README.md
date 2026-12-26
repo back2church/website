@@ -11,7 +11,7 @@ Static website for **back2church.org**: landing page, Good News & Truth app link
 - Bible references in the page text become links (`scripts/verse-links.mjs`):
   - English pages: "John 3:16", "1 Cor 15:1-5", "Matthew 5:3-12; 6:1-4" → the passage in the **NASB 1995** on BibleGateway.
   - German pages (Language = German): "Johannes 3,16", "1. Mose 1:1-3", "1Kor 15,1-5" → our **NDÜ** in the Bible reader (`bibel/`), with the verse text in a tooltip (hover or tap) and a small **ELB03** link (Elberfelder, Edition CSV) on bible.com. The tooltip also links the **NLB** on bibleserver.com. A reference to a verse the NDÜ leaves out goes to ELB03 and NLB.
-  - The NDÜ counts chapters and verses like English Bibles (Psalm superscriptions are not verses, Joel has 3 chapters, Maleachi 4).
+  - German pages and the reader count like the Elberfelder (Psalm superscriptions are verses, Joel has 4 chapters, Maleachi 3). The files in `bibel/data/` still count like English Bibles; `bibel/numbering.js` converts them for the reader, the tooltip and the sync.
   - Text that is already a link or code is left alone. Names that are also everyday words (Job, Mark, John, Lukas, Rut, …) are only linked with a verse, so prose like "Mark my words" stays plain.
 - Full list of what the site needs from Notion: Notion page "Notion dependencies – website, app & automations" (back2church Dashboard).
 - Contacts, Tasks, Meetings, Events, drafts and private fields (Email, Mobile, Address, Birthdate) are never exported. Pages titled "…template…" are skipped.
