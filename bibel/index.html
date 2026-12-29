@@ -31,7 +31,7 @@ try { if (localStorage.getItem('ndue-theme') === 'light') document.documentEleme
   --card:#f5f5f5; --card-hover:#ebebeb; --line:#dedede; --line-2:#c4c4c4; --muted:#5f5f5f; --bar:rgba(255,255,255,.95); --mark:rgba(242,107,29,.25); color-scheme:light;
 }
 *{box-sizing:border-box}
-html{scroll-padding-top:84px}
+html{scroll-padding-top:84px;overflow-anchor:none}
 body{margin:0;background:var(--bg);color:var(--read);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
 [hidden]{display:none!important}
 a{color:var(--accent)}
@@ -54,6 +54,7 @@ header{position:sticky;top:0;z-index:10;background:var(--bar);border-bottom:1px 
 .pick{min-height:48px;display:inline-flex;align-items:center;gap:8px;padding:0 18px;border:1px solid var(--line-2);border-radius:999px;color:var(--text);font:700 16px var(--head);white-space:nowrap}
 .pick:hover{border-color:var(--accent);color:var(--accent)}
 .pick svg.i{width:16px;height:16px;stroke-width:3.25}
+.pick .l{overflow:hidden;text-overflow:ellipsis}
 .pick .s{display:none}
 
 /* text */
@@ -71,25 +72,52 @@ h2.ch{margin:0 0 20px;color:var(--text);font:700 clamp(30px,5vw,40px)/1.15 var(-
 .review{margin:0 0 36px;padding:14px 18px;border:1px solid var(--accent);border-radius:12px;font-size:15px;line-height:1.5}
 .review b{display:block;color:var(--accent);font-weight:700}
 .ptitle{margin:0 0 24px;color:var(--muted);font-style:italic}
-.ptitle .n{margin-right:.4em;color:var(--accent);font:700 .68em var(--body);font-style:normal;vertical-align:.45em}
-.v{margin:0 0 .85em;font-size:var(--fs);line-height:1.7;overflow-wrap:break-word;border-radius:6px}
-.v.hit{background:var(--mark);box-shadow:0 0 0 6px var(--mark)}
-.v .n{margin-right:.4em;color:var(--accent);font:700 .68em var(--body);vertical-align:.45em;text-decoration:none}
+.ptitle .n{margin-right:.35em;color:var(--muted);font:400 .68em/0 var(--body);font-style:normal;vertical-align:.45em}
+.v{margin:0;font-size:var(--fs);line-height:1.7;overflow-wrap:break-word;border-radius:6px}
+.v.hit{background:var(--mark)}
+.v .n{margin-right:.35em;color:var(--muted);font:400 .68em/0 var(--body);vertical-align:.45em;text-decoration:none}
 .v .n:hover{text-decoration:underline}
 .v,.ptitle.has{cursor:pointer;-webkit-tap-highlight-color:transparent}
-@media(hover:hover){.v:hover,.ptitle.has:hover{background:var(--card);box-shadow:0 0 0 6px var(--card)}.v.hit:hover{background:var(--mark);box-shadow:0 0 0 6px var(--mark)}}
-.v.sel{background:var(--mark);box-shadow:0 0 0 6px var(--mark)}
-.m{margin-left:.3em;padding:0 .2em;color:var(--accent);vertical-align:-.12em}
+@media(hover:hover){.v:hover,.ptitle.has:hover{background:var(--card)}.v.hit:hover{background:var(--mark)}}
+.v.sel{background:var(--mark)}
+.m{margin:0 -1.25em 0 .2em;padding:0 .2em;color:var(--muted);line-height:0;vertical-align:-.08em}
 .m svg.i{display:inline-block;width:.85em;height:.85em;vertical-align:0}
-.alt{color:var(--muted);font-size:.88em}
+.alt{color:var(--muted);font-size:.88em;line-height:0}
 .no-alt .alt{display:none}
 .pager{display:flex;justify-content:space-between;gap:12px;margin-top:56px}
-.about{margin-top:64px;border-top:1px solid var(--line)}
+#about{margin-top:64px;border-top:1px solid var(--line)}
 .about summary{padding:20px 0;cursor:pointer;color:var(--text);font:700 18px var(--head)}
 .about h3{margin:24px 0 8px;color:var(--text);font:700 16px var(--head)}
 .about p,.about ul{margin:0 0 12px;font-size:16px}
 .about ul{padding-left:20px}
 .msg{padding:48px 0;color:var(--muted)}
+
+/* bottom bar: always on phones, elsewhere only for turning pages */
+#foot{position:sticky;bottom:0;z-index:10;display:none;align-items:center;justify-content:space-between;padding:4px 8px calc(4px + env(safe-area-inset-bottom));background:var(--bar);border-top:1px solid var(--line)}
+#foot .c{display:flex;align-items:center;gap:16px;color:var(--muted);font-size:15px;font-variant-numeric:tabular-nums}
+#foot .pick{min-height:44px;font:600 15px var(--body)}
+#tip{position:fixed;left:50%;bottom:calc(32px + env(safe-area-inset-bottom));z-index:20;width:max-content;max-width:calc(100% - 48px);padding:12px 20px;border-radius:12px;background:var(--text);color:var(--bg);font-size:15px;text-align:center;transform:translateX(-50%);opacity:0;pointer-events:none;transition:opacity .3s}
+#tip.on{opacity:1}
+
+/* reading mode: only the text */
+.reading header,.reading #foot,.reading .welcome,.reading .ch,.reading .review,.reading #about,.reading #text .n,.reading .m,.reading .alt{display:none}
+.reading main{padding-top:calc(48px + env(safe-area-inset-top))}
+html.reading:not(.paged) main{padding-bottom:60vh} /* room to keep the verse in place when the text gets shorter */
+.reading .v,.reading .ptitle{cursor:default}
+.reading .v,.reading .v:hover,.reading .ptitle:hover{background:none}
+.reading .prose .v{display:inline}
+
+/* turning pages: the text flows into columns as wide as the page */
+.paged,.paged body{height:100%;overflow:hidden}
+.paged body{height:100dvh;display:flex;flex-direction:column}
+.paged:not(.reading) #foot{display:flex}
+.paged main{flex:1;min-height:0;width:100%;padding-top:32px;padding-bottom:20px;overflow:hidden;touch-action:pinch-zoom}
+.paged.reading main{padding-bottom:calc(32px + env(safe-area-inset-bottom))}
+.paged #flow{height:100%;columns:1;column-gap:48px;column-fill:auto;orphans:2;widows:2}
+.paged .pager,.paged #about{display:none}
+.paged .ch,.paged .review{break-inside:avoid;break-after:avoid}
+.paged .welcome{margin-bottom:40px;padding-bottom:32px}
+@media(prefers-reduced-motion:no-preference){.paged #flow.move{transition:transform .22s ease-out}}
 
 /* panels */
 dialog{width:min(760px,100%);max-width:none;max-height:none;height:min(86dvh,900px);margin:auto;padding:0;border:1px solid var(--line-2);border-radius:16px;background:var(--bg);color:var(--read);overflow:hidden}
@@ -136,6 +164,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
 .row:last-child{margin:0}
 .row>span{display:block;margin-bottom:8px;color:var(--text);font-weight:600;font-size:15px}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
+@media(min-width:641px){#foot .pick{display:none}#foot{justify-content:center;gap:24px}}
 @media(max-width:640px){
   .bar{padding:6px 8px;gap:0}
   .brand span{display:none}
@@ -143,7 +172,10 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
   .mid{gap:0;min-width:0}
   .ib{width:44px}
   .pick{padding:0 12px;font-size:15px}
-  .pick .l{display:none}.pick .s{display:inline}
+  .pick.long .l{display:none}.pick.long .s{display:inline}
+  .mid .ib{display:none}.mid .pick{max-width:calc(100vw - 168px)}
+  #openRead{display:none}
+  html:not(.reading) #foot{display:flex}
   main{padding-top:32px}
   dialog:not(#set,#vp){height:100dvh;border:0;border-radius:0;padding-top:env(safe-area-inset-top)}
   #vp{width:100%;margin:auto 0 0;border-width:1px 0 0;border-radius:16px 16px 0 0;padding-bottom:env(safe-area-inset-bottom)}
@@ -157,18 +189,20 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
   <symbol id="down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
   <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></symbol>
   <symbol id="note" viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 9h6M9 14h6"/></symbol>
+  <symbol id="read" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol>
   <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
 </svg>
 
 <header>
   <div class="bar">
-    <div class="side"><a class="brand" href="../" aria-label="Zur Startseite von back2church"><img src="../assets/logo.png" alt="" width="40" height="40"><span>NDÜ</span></a></div>
+    <div class="side"><a class="brand" href="../" aria-label="Zur Startseite von back2church"><img src="../assets/logo.png" alt="" width="40" height="40"></a></div>
     <nav class="mid" aria-label="Kapitel">
       <button class="ib" id="prev" type="button" aria-label="Voriges Kapitel" title="Voriges Kapitel"><svg class="i"><use href="#left"/></svg></button>
       <button class="pick" id="pick" type="button" aria-haspopup="dialog" title="Buch und Kapitel wählen"><span class="l" id="pickL">1. Mose 1</span><span class="s" id="pickS">1Mo 1</span><svg class="i"><use href="#down"/></svg></button>
       <button class="ib" id="next" type="button" aria-label="Nächstes Kapitel" title="Nächstes Kapitel"><svg class="i"><use href="#right"/></svg></button>
     </nav>
     <div class="side r">
+      <button class="ib" id="openRead" type="button" aria-label="Nur Text" title="Nur Text"><svg class="i"><use href="#read"/></svg></button>
       <button class="ib" id="openSearch" type="button" aria-haspopup="dialog" aria-label="Suchen" title="Suchen"><svg class="i"><use href="#search"/></svg></button>
       <button class="ib" id="openSet" type="button" aria-haspopup="dialog" aria-label="Darstellung" title="Darstellung"><span class="aa" aria-hidden="true">Aa</span></button>
     </div>
@@ -176,6 +210,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
 </header>
 
 <main>
+<div id="flow">
   <section class="welcome" id="welcome" hidden>
     <h1>Willkommen! Schön, dass du die Bibel liest.</h1>
     <p>Das ist die Neue Deutsche Übersetzung (NDÜ): nah am Grundtext und in dem Deutsch, das wir heute sprechen. Sie ist noch in Arbeit. Beginne hier ganz am Anfang oder wähle ein Buch.</p>
@@ -185,11 +220,13 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
     </div>
   </section>
   <article id="text" aria-live="polite"><p class="msg">Der Text wird geladen …</p></article>
-  <details class="about">
+  <details class="about" id="about">
     <summary>Über diese Übersetzung</summary>
     <h3>So liest du den Text</h3>
     <ul>
       <li>Tippe oder klicke auf einen Vers, um ihn zu kopieren und die Übersetzernotizen zu lesen. Mit «bis Vers» kopierst du mehrere Verse. Verse mit Notiz haben ein kleines Notizzeichen.</li>
+      <li>«Nur Text» blendet Menü, Versnummern, Notizzeichen und Klammern aus. Tippe auf den Text, um alles wieder zu zeigen.</li>
+      <li>Unter «Aa» kannst du wählen, ob du scrollen oder Seite für Seite wischen möchtest.</li>
       <li>In [eckigen Klammern] stehen andere mögliche Übersetzungen («oder:»), die wörtliche Angabe bei Zeit, Geld, Mass und Gewicht («w.:») oder das Wort im Grundtext. Unter «Aa» kannst du sie ausblenden.</li>
       <li>Verse, die in den ältesten Handschriften fehlen, sind nicht übersetzt. Die Verszählung springt dann.</li>
       <li>Kapitel und Verse sind wie in der Elberfelder Bibel gezählt. Darum ist in vielen Psalmen die Überschrift Vers 1.</li>
@@ -202,7 +239,15 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
     <h3>Fehler gefunden?</h3>
     <p>Die Übersetzung entsteht mit Hilfe von KI und wird laufend geprüft. Schreib uns an <a href="mailto:info@back2church.org?subject=ND%C3%9C">info@back2church.org</a>, wenn dir etwas auffällt.</p>
   </details>
+</div>
 </main>
+
+<nav id="foot" aria-label="Blättern">
+  <button class="ib" id="fPrev" type="button"><svg class="i"><use href="#left"/></svg></button>
+  <div class="c"><button class="pick" id="fRead" type="button"><svg class="i"><use href="#read"/></svg>Nur Text</button><span id="pageNo" hidden></span></div>
+  <button class="ib" id="fNext" type="button"><svg class="i"><use href="#right"/></svg></button>
+</nav>
+<div id="tip" role="status"></div>
 
 <dialog id="nav" aria-labelledby="navT">
   <div class="dh"><button class="ib" id="navBack" type="button" aria-label="Zurück zu den Büchern" hidden><svg class="i"><use href="#left"/></svg></button><h2 id="navT">Buch wählen</h2><button class="ib" data-close type="button" aria-label="Schliessen"><svg class="i"><use href="#close"/></svg></button></div>
@@ -233,8 +278,15 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
   <div class="db">
     <div class="row"><span>Schriftgrösse</span><div class="seg" data-set="size"><button type="button" data-v="17">Klein</button><button type="button" data-v="19">Mittel</button><button type="button" data-v="23">Gross</button></div></div>
     <div class="row"><span>Hintergrund</span><div class="seg" data-set="theme"><button type="button" data-v="dark">Dunkel</button><button type="button" data-v="light">Hell</button></div></div>
+    <div class="row"><span>Blättern</span><div class="seg" data-set="turn"><button type="button" data-v="scroll">Scrollen</button><button type="button" data-v="swipe">Wischen</button></div></div>
     <div class="row"><span>Alternativen in Klammern</span><div class="seg" data-set="alt"><button type="button" data-v="on">Zeigen</button><button type="button" data-v="off">Ausblenden</button></div></div>
+    <button class="btn ghost" id="openInfo" type="button">Über diese Übersetzung</button>
   </div>
+</dialog>
+
+<dialog id="info" aria-labelledby="infoT">
+  <div class="dh"><h2 id="infoT">Über diese Übersetzung</h2><button class="ib" data-close type="button" aria-label="Schliessen"><svg class="i"><use href="#close"/></svg></button></div>
+  <div class="db about"></div>
 </dialog>
 
 <script src="numbering.js"></script>
@@ -276,9 +328,10 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
       if (go) { $('resume').href = link(lb, +ch); $('resume').textContent = 'Weiterlesen: ' + label(lb, +ch); }
     } else store.set('last', b.slug + '/' + c);
     $('pickL').textContent = label(b, c); $('pickS').textContent = b.abbr + ' ' + c;
+    $('pick').classList.toggle('long', b.name.length > 13);
     document.title = (home ? 'Neue Deutsche Übersetzung (NDÜ)' : label(b, c) + ' – NDÜ') + ' – back2church';
     const i = order.findIndex(o => o.b === b && o.c === c), p = order[i - 1], n = order[i + 1];
-    $('prev').disabled = !p; $('next').disabled = !n;
+    $('prev').disabled = !p; $('next').disabled = !n; ends = [!p, !n]; bar();
     let ch;
     try { ch = (await load(b))[c]; }
     catch (e) {
@@ -289,25 +342,122 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
     if (run !== shown) return;
     cur.ch = ch;
     const noted = new Set((ch.n || []).flatMap(x => x[0])), mark = k => noted.has(k) ? '<button class="m" type="button" aria-label="Notiz anzeigen"><svg class="i"><use href="#note"/></svg></button>' : '';
+    $('text').className = POEMS.includes(+b.id) ? '' : 'prose';
     $('text').innerHTML = `<h2 class="ch">${esc(label(b, c))}</h2>`
       + (b.done.includes(c) ? '' : '<p class="review"><b>In Überprüfung</b>Dieses Kapitel ist ein Entwurf und wird noch geprüft. Der Wortlaut kann sich ändern.</p>')
       + (ch.t ? `<p class="ptitle${noted.has(0) ? ' has' : ''}${v && v <= (ch.titles || 0) ? ' v hit' : ''}" data-v="0">${ch.tn ? `<span class="n">${ch.tn}</span>` : ''}${verse(ch.t)}${mark(0)}</p>` : '')
-      + ch.v.map(([k, s]) => `<p class="v${v && k >= v && k <= to ? ' hit' : ''}" id="v${k}" data-v="${k}"><a class="n" href="${link(b, c, k)}" aria-label="Vers ${k}">${k}</a>${verse(s)}${mark(k)}</p>`).join('')
+      + ch.v.map(([k, s]) => `<p class="v${v && k >= v && k <= to ? ' hit' : ''}" id="v${k}" data-v="${k}"><a class="n" href="${link(b, c, k)}" aria-label="Vers ${k}">${k}</a>${verse(s)}${mark(k)}</p>`).join(' ')
       + '<nav class="pager" aria-label="Weiterblättern">'
       + (p ? `<a class="btn ghost" href="${link(p.b, p.c)}"><svg class="i"><use href="#left"/></svg>${esc(label(p.b, p.c))}</a>` : '<span></span>')
       + (n ? `<a class="btn" href="${link(n.b, n.c)}">${esc(label(n.b, n.c))}<svg class="i"><use href="#right"/></svg></a>` : '') + '</nav>';
     const el = v && ($('v' + v) || $('text').querySelector('.ptitle.hit'));
-    if (el) el.scrollIntoView({block:'center'}); else scrollTo(0, 0);
+    const end = toEnd; toEnd = false;
+    if (paged()) go(el ? pageOf(el) : end ? pages() - 1 : 0);
+    else if (el) el.scrollIntoView({block:'center'}); else scrollTo(0, 0);
   }
   function step(d){
     const o = order[order.findIndex(x => x.b === cur.b && x.c === cur.c) + d];
     if (o) location.hash = link(o.b, o.c);
   }
+
+  /* turning pages, and the reading mode that shows only the text */
+  const POEMS = [18, 19, 20, 22, 25]; // Job, Psalms, Proverbs, Song of Songs, Lamentations: one line per verse in reading mode too
+  const root = document.documentElement, flow = $('flow'), GAP = 48;
+  const paged = () => root.classList.contains('paged'), reading = () => root.classList.contains('reading');
+  let place = null, page = 0, toEnd = false, ends = [true, true];
+  const width = () => flow.clientWidth + GAP, pages = () => Math.max(1, Math.round((flow.scrollWidth + GAP) / width()));
+  const pageOf = el => Math.max(0, Math.floor((el.getClientRects()[0].left - flow.getBoundingClientRect().left + 2) / width()));
+  function go(n, move){
+    page = Math.min(Math.max(n, 0), pages() - 1);
+    flow.classList.toggle('move', !!move);
+    flow.style.transform = page ? `translateX(${-page * width()}px)` : '';
+    place = remember(); bar();
+  }
+  function bar(){
+    const p = paged(), n = p ? pages() : 1, word = p ? 'Seite' : 'Kapitel';
+    $('pageNo').hidden = !p; $('pageNo').textContent = `${page + 1} / ${n}`; $('pageNo').setAttribute('aria-label', `Seite ${page + 1} von ${n}`);
+    $('fPrev').disabled = ends[0] && !(p && page > 0); $('fNext').disabled = ends[1] && !(p && page < n - 1);
+    [['fPrev', p ? 'Vorige ' : 'Voriges '], ['fNext', p ? 'Nächste ' : 'Nächstes ']].forEach(([id, t]) => { $(id).title = t + word; $(id).setAttribute('aria-label', t + word); });
+  }
+  function turn(d){
+    if (!cur) return;
+    if (paged() && page + d >= 0 && page + d < pages()) go(page + d, true);
+    else { toEnd = paged() && d < 0 && !ends[0]; step(d); }
+  }
+  // the first verse that is visible now
+  function remember(){
+    const vs = [...$('text').querySelectorAll('[data-v]')];
+    if (!vs.length) return null;
+    if (paged()) return page ? {el: vs.find(x => pageOf(x) === page) || vs.filter(x => pageOf(x) < page).pop()} : {};
+    const line = reading() ? 0 : document.querySelector('header').offsetHeight;
+    if (vs[0].getClientRects()[0].top >= line) return {};
+    const el = vs.find(x => x.getBoundingClientRect().bottom > line + 8) || vs[vs.length - 1];
+    return {el, y: el.getClientRects()[0].top};
+  }
+  // changes the layout, but keeps that verse in its place
+  function keep(change){
+    const at = remember(), was = paged();
+    change();
+    if (!paged()) { flow.style.transform = ''; page = 0; }
+    if (at && at.el) {
+      if (paged()) go(pageOf(at.el));
+      else scrollBy(0, at.el.getClientRects()[0].top - (was ? 100 : at.y));
+    } else if (paged()) go(0); else if (at) scrollTo(0, 0);
+    bar();
+  }
+  let tipTimer;
+  function read(on){
+    if (!cur || on === reading()) return;
+    keep(() => root.classList.toggle('reading', on));
+    clearTimeout(tipTimer);
+    $('tip').textContent = on ? 'Tippe auf den Text, um das Menü wieder zu zeigen' : '';
+    $('tip').classList.toggle('on', on);
+    if (on) tipTimer = setTimeout(() => $('tip').classList.remove('on'), 3000); else if (document.activeElement === document.body) $('pick').focus({preventScroll:true});
+  }
+  $('openRead').onclick = $('fRead').onclick = e => { e.stopPropagation(); e.currentTarget.blur(); read(true); };
+  addEventListener('click', e => { if (reading() && !e.target.closest('a, button, dialog') && !String(getSelection())) read(false); });
+  $('fPrev').onclick = () => turn(-1);
+  $('fNext').onclick = () => turn(1);
+
+  const view = document.querySelector('main');
+  let touch = null, wheel = 0, wheelAt = -1e3;
+  view.addEventListener('touchstart', e => { touch = paged() && e.touches.length === 1 && !String(getSelection()) ? {x:e.touches[0].clientX, y:e.touches[0].clientY, t:e.timeStamp, dx:0} : null; }, {passive:true});
+  view.addEventListener('touchmove', e => {
+    if (!touch) return;
+    if (e.touches.length > 1 || String(getSelection())) { touch = null; go(page, true); return; }
+    if (e.cancelable) e.preventDefault();
+    touch.dx = e.touches[0].clientX - touch.x; touch.dy = e.touches[0].clientY - touch.y;
+    flow.classList.remove('move'); flow.style.transform = `translateX(${touch.dx - page * width()}px)`;
+  }, {passive:false});
+  view.addEventListener('touchend', e => {
+    const s = touch; touch = null;
+    if (!s || !s.dx) return;
+    const far = Math.abs(s.dx) > Math.abs(s.dy) && (Math.abs(s.dx) > view.clientWidth / 4 || (Math.abs(s.dx) > 30 && e.timeStamp - s.t < 350)), d = s.dx < 0 ? 1 : -1;
+    go(page, true);
+    if (far) turn(d);
+  });
+  view.addEventListener('touchcancel', () => { if (touch) { touch = null; go(page, true); } });
+  view.addEventListener('wheel', e => {
+    if (!paged() || e.ctrlKey) return;
+    e.preventDefault();
+    const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY, now = e.timeStamp;
+    if (now - wheelAt < 450) return;
+    wheel += d;
+    if (Math.abs(wheel) > 40) { turn(wheel > 0 ? 1 : -1); wheel = 0; wheelAt = now; }
+  }, {passive:false});
+  // focus moving to a link on another page would scroll the box, so turn to that page instead
+  view.addEventListener('scroll', () => { if (!view.scrollLeft && !view.scrollTop) return; view.scrollLeft = view.scrollTop = 0; const a = document.activeElement; if (paged() && flow.contains(a)) go(pageOf(a)); });
+  new ResizeObserver(() => { if (paged() && cur && cur.ch) go(place && place.el && place.el.isConnected ? pageOf(place.el) : page); }).observe(view);
+  document.fonts.ready.then(() => { if (paged() && cur && cur.ch) go(page); });
+
   $('prev').onclick = () => step(-1);
   $('next').onclick = () => step(1);
   addEventListener('keydown', e => {
     if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || !cur || document.querySelector('dialog[open]')) return;
-    if (e.key === 'ArrowLeft') step(-1); else if (e.key === 'ArrowRight') step(1);
+    if (e.key === 'ArrowLeft') turn(-1); else if (e.key === 'ArrowRight') turn(1);
+    else if (e.key === 'Escape') read(false);
+    else if (paged() && (e.key === 'PageDown' || (e.key === ' ' && !e.target.closest('button, a')))) { e.preventDefault(); turn(1); }
+    else if (paged() && e.key === 'PageUp') { e.preventDefault(); turn(-1); }
   });
 
   /* panels */
@@ -334,7 +484,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
   }
   $('text').onclick = e => {
     const p = e.target.closest('[data-v]');
-    if (!p || e.ctrlKey || e.metaKey || e.shiftKey || !cur.ch || String(getSelection())) return;
+    if (reading() || !p || e.ctrlKey || e.metaKey || e.shiftKey || !cur.ch || String(getSelection())) return;
     const {ch} = cur, k = +p.dataset.v;
     if (!k && !(ch.n || []).some(x => x[0].includes(0))) return;
     e.preventDefault();
@@ -433,18 +583,22 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
   $('openSearch').onclick = () => { if (!cur) return; $('find').showModal(); $('q').focus(); $('q').select(); if (!$('q').value) search(); };
 
   /* display settings */
-  const set = {size:store.get('size') || '19', theme:document.documentElement.dataset.theme, alt:store.get('alt') || 'on'};
+  const set = {size:store.get('size') || '19', theme:document.documentElement.dataset.theme, alt:store.get('alt') || 'on', turn:store.get('turn') || 'scroll'};
   function apply(){
-    const root = document.documentElement;
-    root.style.setProperty('--fs', set.size + 'px'); root.dataset.theme = set.theme; root.classList.toggle('no-alt', set.alt === 'off');
+    root.style.setProperty('--fs', set.size + 'px'); root.dataset.theme = set.theme; root.classList.toggle('no-alt', set.alt === 'off'); root.classList.toggle('paged', set.turn === 'swipe');
     document.querySelector('meta[name=theme-color]').content = set.theme === 'light' ? '#ffffff' : '#000000';
     document.querySelectorAll('[data-set] button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === set[x.parentNode.dataset.set]));
   }
   $('set').addEventListener('click', e => {
     const x = e.target.closest('[data-v]'); if (!x) return;
-    const k = x.parentNode.dataset.set; set[k] = x.dataset.v; store.set(k, x.dataset.v); apply();
+    const k = x.parentNode.dataset.set; set[k] = x.dataset.v; store.set(k, x.dataset.v); keep(apply);
   });
   $('openSet').onclick = () => $('set').showModal();
+  $('openInfo').onclick = () => {
+    const box = $('info').querySelector('.db');
+    if (!box.firstChild) [...$('about').children].slice(1).forEach(x => box.append(x.cloneNode(true)));
+    $('set').close(); $('info').showModal();
+  };
   apply();
 
   async function start(){
