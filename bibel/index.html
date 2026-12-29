@@ -89,7 +89,10 @@ h2.ch{margin:0 0 20px;color:var(--text);font:700 clamp(30px,5vw,40px)/1.15 var(-
 .m svg.i{display:inline-block;width:.85em;height:.85em;vertical-align:0}
 .alt{color:var(--muted);font-size:.88em;line-height:0}
 .no-alt .alt,.no-num #text .n,.no-title .ch{display:none}
+.br{display:none}
+.v.pstart{margin-top:.8em}
 .flow .prose .v{display:inline}
+.flow .prose .br,.reading .prose .br{display:block;height:.8em}
 .flow .prose .m{margin-right:.1em}
 .pager{display:flex;justify-content:space-between;gap:12px;margin-top:56px}
 #about{margin-top:64px;border-top:1px solid var(--line)}
@@ -236,6 +239,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
     <h3>So liest du den Text</h3>
     <ul>
       <li>Tippe oder klicke auf einen Vers, um ihn zu kopieren und die Übersetzernotizen zu lesen. Mit «bis Vers» kopierst du mehrere Verse. Verse mit Notiz haben ein kleines Notizzeichen.</li>
+      <li>Die Absätze folgen dem hebräischen und griechischen Grundtext.</li>
       <li>«Nur Text» blendet Menü, Versnummern, Notizzeichen und Klammern aus. Tippe auf den Text, um alles wieder zu zeigen.</li>
       <li>Unter «Aa» kannst du wählen, ob du scrollen oder Seite für Seite wischen möchtest. Dort findest du auch die Schriftart, den fliessenden Text und die Schalter für Versnummern und Titel. Psalmen und andere poetische Bücher behalten immer einen Vers pro Zeile.</li>
       <li>In [eckigen Klammern] stehen andere mögliche Übersetzungen («oder:»), die wörtliche Angabe bei Zeit, Geld, Mass und Gewicht («w.:») oder das Wort im Grundtext. Unter «Aa» kannst du sie ausblenden.</li>
@@ -317,7 +321,16 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
 
   /* data */
   async function json(f){ const r = await fetch('data/' + f, {cache:'no-cache'}); if (!r.ok) throw new Error(r.status); return r.json(); }
-  function load(b){ return cache[b.id] || (cache[b.id] = json(b.id + '.json').then(d => ndueNumbering.book(b.id, d)).catch(e => { delete cache[b.id]; throw e; })); }
+  let breaks = null;   // where paragraphs start (from the Hebrew and Greek text); the reader works without them
+  function paragraphs(){ return breaks || (breaks = json('paragraphs.json').catch(() => { breaks = null; return {}; })); }
+  function load(b){ return cache[b.id] || (cache[b.id] = Promise.all([json(b.id + '.json'), paragraphs()]).then(([d, p]) => {
+    const book = ndueNumbering.book(b.id, d);
+    for (const [c, vs] of Object.entries(p[b.id] || {})) for (const v of vs) {
+      const [dc, dv] = ndueNumbering.target(b.id, +c, v);
+      if (book[dc]) (book[dc].p ||= new Set()).add(dv);
+    }
+    return book;
+  }).catch(e => { delete cache[b.id]; throw e; })); }
   const label = (b, c) => (b.slug === 'psalmen' ? 'Psalm' : b.name) + ' ' + c;
   const link = (b, c, v) => `#/${b.slug}/${c}${v ? '/' + v : ''}`;
 
@@ -361,7 +374,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
     $('text').innerHTML = `<h2 class="ch">${esc(label(b, c))}</h2>`
       + (b.done.includes(c) ? '' : '<p class="review"><b>In Überprüfung</b>Dieses Kapitel ist ein Entwurf und wird noch geprüft. Der Wortlaut kann sich ändern.</p>')
       + (ch.t ? `<p class="ptitle${noted.has(0) ? ' has' : ''}${v && v <= (ch.titles || 0) ? ' v hit' : ''}" data-v="0">${ch.tn ? `<span class="n">${ch.tn}</span>` : ''}${verse(ch.t)}${mark(0)}</p>` : '')
-      + ch.v.map(([k, s]) => `<p class="v${v && k >= v && k <= to ? ' hit' : ''}" id="v${k}" data-v="${k}"><a class="n" href="${link(b, c, k)}" aria-label="Vers ${k}">${k}</a>${verse(s)}${mark(k)}</p>`).join(' ')
+      + ch.v.map(([k, s], i) => `${i && ch.p?.has(k) ? '<span class="br"></span>' : ''}<p class="v${i && ch.p?.has(k) ? ' pstart' : ''}${v && k >= v && k <= to ? ' hit' : ''}" id="v${k}" data-v="${k}"><a class="n" href="${link(b, c, k)}" aria-label="Vers ${k}">${k}</a>${verse(s)}${mark(k)}</p>`).join(' ')
       + '<nav class="pager" aria-label="Weiterblättern">'
       + (p ? `<a class="btn ghost" href="${link(p.b, p.c)}"><svg class="i"><use href="#left"/></svg>${esc(label(p.b, p.c))}</a>` : '<span></span>')
       + (n ? `<a class="btn" href="${link(n.b, n.c)}">${esc(label(n.b, n.c))}<svg class="i"><use href="#right"/></svg></a>` : '') + '</nav>';
