@@ -14,7 +14,7 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;1,400&family=Lexend&family=Andika:ital,wght@0,400;1,400&family=Literata:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
 <script>
 /* before the first paint, so a light page never flashes dark */
 try { if (localStorage.getItem('ndue-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
@@ -24,8 +24,12 @@ try { if (localStorage.getItem('ndue-theme') === 'light') document.documentEleme
   --bg:#000; --text:#fff; --read:#e6e6e6; --accent:#f26b1d; --on-accent:#000;
   --card:#141414; --card-hover:#1f1f1f; --line:#2a2a2a; --line-2:#3a3a3a; --muted:#9a9a9a; --bar:rgba(0,0,0,.94); --mark:rgba(242,107,29,.32);
   --head:Montserrat,"Helvetica Neue",Arial,sans-serif; --body:Inter,"Helvetica Neue",Arial,sans-serif;
-  --fs:19px; color-scheme:dark;
+  --fs:19px; --font:var(--body); color-scheme:dark;
 }
+[data-font=atkinson]{--font:"Atkinson Hyperlegible Next",var(--body)}
+[data-font=lexend]{--font:Lexend,var(--body)}
+[data-font=andika]{--font:Andika,var(--body)}
+[data-font=literata]{--font:Literata,Georgia,serif}
 [data-theme=light]{
   --bg:#fff; --text:#000; --read:#222; --accent:#b8480f; --on-accent:#fff;
   --card:#f5f5f5; --card-hover:#ebebeb; --line:#dedede; --line-2:#c4c4c4; --muted:#5f5f5f; --bar:rgba(255,255,255,.95); --mark:rgba(242,107,29,.25); color-scheme:light;
@@ -71,9 +75,9 @@ main{max-width:720px;margin:0 auto;padding:48px 24px 96px}
 h2.ch{margin:0 0 20px;color:var(--text);font:700 clamp(30px,5vw,40px)/1.15 var(--head)}
 .review{margin:0 0 36px;padding:14px 18px;border:1px solid var(--accent);border-radius:12px;font-size:15px;line-height:1.5}
 .review b{display:block;color:var(--accent);font-weight:700}
-.ptitle{margin:0 0 24px;color:var(--muted);font-style:italic}
+.ptitle{font-family:var(--font);margin:0 0 24px;color:var(--muted);font-style:italic}
 .ptitle .n{margin-right:.35em;color:var(--muted);font:400 .68em/0 var(--body);font-style:normal;vertical-align:.45em}
-.v{margin:0;font-size:var(--fs);line-height:1.7;overflow-wrap:break-word;border-radius:6px}
+.v{margin:0;font-family:var(--font);font-size:var(--fs);line-height:1.7;overflow-wrap:break-word;border-radius:6px}
 .v.hit{background:var(--mark)}
 .v .n{margin-right:.35em;color:var(--muted);font:400 .68em/0 var(--body);vertical-align:.45em;text-decoration:none}
 .v .n:hover{text-decoration:underline}
@@ -83,7 +87,9 @@ h2.ch{margin:0 0 20px;color:var(--text);font:700 clamp(30px,5vw,40px)/1.15 var(-
 .m{margin:0 -1.25em 0 .2em;padding:0 .2em;color:var(--muted);line-height:0;vertical-align:-.08em}
 .m svg.i{display:inline-block;width:.85em;height:.85em;vertical-align:0}
 .alt{color:var(--muted);font-size:.88em;line-height:0}
-.no-alt .alt{display:none}
+.no-alt .alt,.no-num #text .n,.no-title .ch{display:none}
+.flow .prose .v{display:inline}
+.flow .prose .m{margin-right:.1em}
 .pager{display:flex;justify-content:space-between;gap:12px;margin-top:56px}
 #about{margin-top:64px;border-top:1px solid var(--line)}
 .about summary{padding:20px 0;cursor:pointer;color:var(--text);font:700 18px var(--head)}
@@ -149,9 +155,13 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 .res a:hover b{text-decoration:underline}
 .res b{display:block;color:var(--accent);font-size:14px}
 mark{background:var(--mark);color:inherit;border-radius:3px}
-#set{height:fit-content;width:min(420px,calc(100% - 32px))}
+#set{height:fit-content;max-height:calc(100dvh - 32px);width:min(460px,calc(100% - 32px))}
+#set .fonts{grid-auto-flow:row;grid-template-columns:1fr 1fr}
+#set .fonts button{padding:6px 12px;font-size:16px;font-weight:400;font-family:var(--font);line-height:1.25}
+#set .fonts small{display:block;font:400 13px/1.3 var(--body)}
+#set .fonts button:first-child{grid-column:1/-1}
 #vp{height:fit-content;max-height:min(80dvh,720px);width:min(520px,calc(100% - 32px))}
-#vpText{margin:0;white-space:pre-line;color:var(--text);font-size:18px;line-height:1.6}
+#vpText{margin:0;font-family:var(--font);white-space:pre-line;color:var(--text);font-size:18px;line-height:1.6}
 #vpDo{display:flex;margin-bottom:20px;flex-wrap:wrap;align-items:center;gap:12px 20px}
 #vpDo[hidden],#vpToL[hidden]{display:none!important}
 #vpDo label{display:flex;align-items:center;gap:8px;color:var(--text);font-size:16px}
@@ -226,7 +236,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
     <ul>
       <li>Tippe oder klicke auf einen Vers, um ihn zu kopieren und die Übersetzernotizen zu lesen. Mit «bis Vers» kopierst du mehrere Verse. Verse mit Notiz haben ein kleines Notizzeichen.</li>
       <li>«Nur Text» blendet Menü, Versnummern, Notizzeichen und Klammern aus. Tippe auf den Text, um alles wieder zu zeigen.</li>
-      <li>Unter «Aa» kannst du wählen, ob du scrollen oder Seite für Seite wischen möchtest.</li>
+      <li>Unter «Aa» kannst du wählen, ob du scrollen oder Seite für Seite wischen möchtest. Dort findest du auch die Schriftart, den fliessenden Text und die Schalter für Versnummern und Titel. Psalmen und andere poetische Bücher behalten immer einen Vers pro Zeile.</li>
       <li>In [eckigen Klammern] stehen andere mögliche Übersetzungen («oder:»), die wörtliche Angabe bei Zeit, Geld, Mass und Gewicht («w.:») oder das Wort im Grundtext. Unter «Aa» kannst du sie ausblenden.</li>
       <li>Verse, die in den ältesten Handschriften fehlen, sind nicht übersetzt. Die Verszählung springt dann.</li>
       <li>Kapitel und Verse sind wie in der Elberfelder Bibel gezählt. Darum ist in vielen Psalmen die Überschrift Vers 1.</li>
@@ -277,8 +287,12 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
   <div class="dh"><h2 id="setT">Darstellung</h2><button class="ib" data-close type="button" aria-label="Schliessen"><svg class="i"><use href="#close"/></svg></button></div>
   <div class="db">
     <div class="row"><span>Schriftgrösse</span><div class="seg" data-set="size"><button type="button" data-v="17">Klein</button><button type="button" data-v="19">Mittel</button><button type="button" data-v="23">Gross</button></div></div>
+    <div class="row"><span>Schriftart</span><div class="seg fonts" data-set="font"><button type="button" data-v="inter" data-font="inter">Inter<small>Standard</small></button><button type="button" data-v="atkinson" data-font="atkinson">Atkinson<small>klare Buchstaben</small></button><button type="button" data-v="lexend" data-font="lexend">Lexend<small>breit und ruhig</small></button><button type="button" data-v="andika" data-font="andika">Andika<small>für Leseanfänger</small></button><button type="button" data-v="literata" data-font="literata">Literata<small>wie im Buch</small></button></div></div>
     <div class="row"><span>Hintergrund</span><div class="seg" data-set="theme"><button type="button" data-v="dark">Dunkel</button><button type="button" data-v="light">Hell</button></div></div>
     <div class="row"><span>Blättern</span><div class="seg" data-set="turn"><button type="button" data-v="scroll">Scrollen</button><button type="button" data-v="swipe">Wischen</button></div></div>
+    <div class="row"><span>Verse</span><div class="seg" data-set="lines"><button type="button" data-v="verse">Einer pro Zeile</button><button type="button" data-v="flow">Fliessend</button></div></div>
+    <div class="row"><span>Versnummern</span><div class="seg" data-set="num"><button type="button" data-v="on">Zeigen</button><button type="button" data-v="off">Ausblenden</button></div></div>
+    <div class="row"><span>Kapiteltitel</span><div class="seg" data-set="title"><button type="button" data-v="on">Zeigen</button><button type="button" data-v="off">Ausblenden</button></div></div>
     <div class="row"><span>Alternativen in Klammern</span><div class="seg" data-set="alt"><button type="button" data-v="on">Zeigen</button><button type="button" data-v="off">Ausblenden</button></div></div>
     <button class="btn ghost" id="openInfo" type="button">Über diese Übersetzung</button>
   </div>
@@ -361,7 +375,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
   }
 
   /* turning pages, and the reading mode that shows only the text */
-  const POEMS = [18, 19, 20, 22, 25]; // Job, Psalms, Proverbs, Song of Songs, Lamentations: one line per verse in reading mode too
+  const POEMS = [18, 19, 20, 22, 25]; // Job, Psalms, Proverbs, Song of Songs, Lamentations: always one line per verse
   const root = document.documentElement, flow = $('flow'), GAP = 48;
   const paged = () => root.classList.contains('paged'), reading = () => root.classList.contains('reading');
   let place = null, page = 0, toEnd = false, ends = [true, true];
@@ -583,15 +597,18 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
   $('openSearch').onclick = () => { if (!cur) return; $('find').showModal(); $('q').focus(); $('q').select(); if (!$('q').value) search(); };
 
   /* display settings */
-  const set = {size:store.get('size') || '19', theme:document.documentElement.dataset.theme, alt:store.get('alt') || 'on', turn:store.get('turn') || 'scroll'};
+  const set = {size:store.get('size') || '19', theme:document.documentElement.dataset.theme, alt:store.get('alt') || 'on', turn:store.get('turn') || 'scroll',
+    font:store.get('font') || 'inter', lines:store.get('lines') || 'verse', num:store.get('num') || 'on', title:store.get('title') || 'on'};
   function apply(){
     root.style.setProperty('--fs', set.size + 'px'); root.dataset.theme = set.theme; root.classList.toggle('no-alt', set.alt === 'off'); root.classList.toggle('paged', set.turn === 'swipe');
+    root.dataset.font = set.font; root.classList.toggle('flow', set.lines === 'flow'); root.classList.toggle('no-num', set.num === 'off'); root.classList.toggle('no-title', set.title === 'off');
     document.querySelector('meta[name=theme-color]').content = set.theme === 'light' ? '#ffffff' : '#000000';
     document.querySelectorAll('[data-set] button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === set[x.parentNode.dataset.set]));
   }
   $('set').addEventListener('click', e => {
     const x = e.target.closest('[data-v]'); if (!x) return;
     const k = x.parentNode.dataset.set; set[k] = x.dataset.v; store.set(k, x.dataset.v); keep(apply);
+    if (k === 'font') document.fonts.load('19px ' + getComputedStyle(root).getPropertyValue('--font')).then(() => keep(() => {}), () => {}); // the pages change once the font is there
   });
   $('openSet').onclick = () => $('set').showModal();
   $('openInfo').onclick = () => {
