@@ -11,8 +11,8 @@
 {
 "w": "Allmächtiger",
 "f": [
-"Allmächtige",
 "Allmächtigen",
+"Allmächtige",
 "Allmächtiger"
 ],
 "d": "Ein Name für Gott: Er hat alle Macht, nichts ist für Ihn zu schwer.",
@@ -30,32 +30,91 @@
 "w": "Sohn Gottes",
 "f": [
 "Sohn Gottes",
-"Sohnes Gottes",
-"Gottes Sohn"
+"Sohnes Gottes"
 ],
 "d": "Titel von Jesus: Er gehört ganz zu Gott, Seinem Vater, und ist selbst göttlich.",
-"r": "Johannes 20,31"
+"r": "Johannes 20,31",
+"books": [
+40,
+41,
+42,
+43,
+44,
+45,
+46,
+47,
+48,
+49,
+50,
+51,
+52,
+53,
+54,
+55,
+56,
+57,
+58,
+59,
+60,
+61,
+62,
+63,
+64,
+65,
+66
+]
 },
 {
-"w": "Menschensohn (auch: Sohn des Menschen)",
+"w": "Sohn des Menschen (auch: Menschensohn)",
 "f": [
-"Menschensohn",
-"Menschensohnes",
-"Menschensohns",
 "Sohn des Menschen",
-"Sohnes des Menschen"
+"Sohnes des Menschen",
+"Menschensohn"
 ],
 "d": "So nennt Jesus sich selbst. Er ist wirklich Mensch und zugleich der Herrscher, den Daniel angekündigt hat (Daniel 7,13–14).",
-"r": "Markus 10,45"
+"r": "Markus 10,45",
+"books": [
+40,
+41,
+42,
+43,
+44,
+45,
+46,
+47,
+48,
+49,
+50,
+51,
+52,
+53,
+54,
+55,
+56,
+57,
+58,
+59,
+60,
+61,
+62,
+63,
+64,
+65,
+66
+]
 },
 {
 "w": "Sohn Davids",
 "f": [
-"Sohn Davids",
-"Sohnes Davids"
+"Sohn Davids"
 ],
 "d": "Titel für den versprochenen König aus der Familie von König David.",
-"r": "Matthäus 21,9"
+"r": "Matthäus 21,9",
+"books": [
+40,
+41,
+42
+]
 },
 {
 "w": "Lamm Gottes",
@@ -69,8 +128,7 @@
 "w": "Retter",
 "f": [
 "Retter",
-"Retters",
-"Rettern"
+"Retters"
 ],
 "d": "Einer, der aus Gefahr befreit. Jesus rettet von Sünde und Tod.",
 "r": "Lukas 2,11"
@@ -86,12 +144,10 @@
 {
 "w": "Heiliger Geist",
 "f": [
-"Heilige Geist",
 "Heiligen Geist",
+"Heilige Geist",
 "Heiligen Geistes",
-"Heiliger Geist",
-"Heiligem Geist",
-"Heiligen Geiste"
+"Heiligem Geist"
 ],
 "d": "Gott selbst, der in den Glaubenden wohnt. Er hilft, führt, verändert und gibt Gaben.",
 "r": "Johannes 14,26"
@@ -107,8 +163,8 @@
 {
 "w": "Glaube",
 "f": [
-"Glaube",
 "Glauben",
+"Glaube",
 "Glaubens"
 ],
 "d": "Gott vertrauen und sich auf Ihn verlassen, auch wenn man Ihn nicht sieht.",
@@ -121,7 +177,7 @@
 "Sünden"
 ],
 "d": "Alles, womit Menschen gegen Gott und Seinen Willen handeln. Sie trennt von Gott.",
-"r": "Römer 3,23"
+"r": "Römer 6,23"
 },
 {
 "w": "Umkehr",
@@ -142,11 +198,13 @@
 {
 "w": "erlösen",
 "f": [
-"erlösen",
 "erlöst",
+"Erlöser",
+"erlösen",
+"Erlösung",
+"erlöse",
 "erlöste",
-"erlösten",
-"Erlösung"
+"Erlösten"
 ],
 "d": "Jemanden freikaufen. Jesus hat mit Seinem Leben bezahlt, um Menschen zu befreien.",
 "r": "Epheser 1,7"
@@ -155,7 +213,7 @@
 "w": "Lösegeld",
 "f": [
 "Lösegeld",
-"Lösegeldes"
+"Lösegelds"
 ],
 "d": "Der Preis, mit dem ein Gefangener oder Sklave freigekauft wird.",
 "r": "Markus 10,45"
@@ -173,9 +231,9 @@
 "w": "Sühne",
 "f": [
 "Sühne",
-"sühnen",
-"sühnt",
-"gesühnt"
+"gesühnt",
+"Sühnung",
+"sühnen"
 ],
 "d": "Die Schuld wird durch ein Opfer zugedeckt und weggenommen, damit Mensch und Gott wieder zusammenkommen.",
 "r": "3. Mose 17,11"
@@ -183,20 +241,80 @@
 {
 "w": "Versöhnung",
 "f": [
-"Versöhnung",
 "versöhnt",
+"Versöhnung",
 "versöhnen"
 ],
 "d": "Aus Feinden werden wieder Freunde. Gott schafft Frieden durch Jesus.",
-"r": "2. Korinther 5,18"
+"r": "2. Korinther 5,18",
+"books": [
+40,
+41,
+42,
+43,
+44,
+45,
+46,
+47,
+48,
+49,
+50,
+51,
+52,
+53,
+54,
+55,
+56,
+57,
+58,
+59,
+60,
+61,
+62,
+63,
+64,
+65,
+66
+]
 },
 {
-"w": "gerecht gesprochen",
+"w": "für gerecht erklärt",
 "f": [
-"gerecht gesprochen"
+"für gerecht erklärt",
+"gerecht gesprochen",
+"für gerecht erklären"
 ],
 "d": "Wie vor Gericht: Gott erklärt einen Menschen für gerecht, weil er an Jesus glaubt.",
-"r": "Römer 5,1"
+"r": "Römer 5,1",
+"books": [
+40,
+41,
+42,
+43,
+44,
+45,
+46,
+47,
+48,
+49,
+50,
+51,
+52,
+53,
+54,
+55,
+56,
+57,
+58,
+59,
+60,
+61,
+62,
+63,
+64,
+65,
+66
+]
 },
 {
 "w": "Gerechtigkeit",
@@ -209,9 +327,9 @@
 {
 "w": "heilig",
 "f": [
+"heiligen",
 "heilig",
 "heilige",
-"heiligen",
 "heiliger",
 "heiliges",
 "heiligem"
@@ -230,11 +348,12 @@
 {
 "w": "auserwählt",
 "f": [
-"auserwählt",
-"auserwählte",
-"auserwählten",
 "Auserwählten",
-"Auserwählte"
+"auserwählt",
+"auserwählten",
+"Auserwählte",
+"auserwähltes",
+"auserwählte"
 ],
 "d": "Von Gott ausgewählt, um zu Ihm zu gehören und Ihm zu dienen.",
 "r": "1. Petrus 2,9"
@@ -242,8 +361,8 @@
 {
 "w": "sündige Natur",
 "f": [
-"sündige Natur",
-"sündigen Natur"
+"sündigen Natur",
+"sündige Natur"
 ],
 "d": "Die Seite im Menschen, die ohne Gott leben will. Wörtlich heisst es «Fleisch».",
 "r": "Römer 7,18"
@@ -252,10 +371,41 @@
 "w": "gute Nachricht",
 "f": [
 "gute Nachricht",
-"guten Nachricht"
+"guten Nachricht",
+"guter Nachricht"
 ],
 "d": "Die Botschaft, dass Gott durch Jesus rettet. Andere Bibeln sagen «Evangelium».",
-"r": "1. Korinther 15,1"
+"r": "1. Korinther 15,1",
+"books": [
+23,
+40,
+41,
+42,
+43,
+44,
+45,
+46,
+47,
+48,
+49,
+50,
+51,
+52,
+53,
+54,
+55,
+56,
+57,
+58,
+59,
+60,
+61,
+62,
+63,
+64,
+65,
+66
+]
 },
 {
 "w": "Herrlichkeit",
@@ -268,12 +418,12 @@
 {
 "w": "barmherzig / Erbarmen",
 "f": [
-"barmherzig",
-"barmherzige",
-"barmherzigen",
-"barmherziger",
 "Erbarmen",
-"Barmherzigkeit"
+"barmherzig",
+"barmherziger",
+"Barmherzigkeit",
+"Erbarmens",
+"barmherzige"
 ],
 "d": "Tiefes Mitgefühl, das auch hilft.",
 "r": "2. Mose 34,6"
@@ -285,14 +435,15 @@
 "Segens"
 ],
 "d": "Gutes, das Gott schenkt oder das man jemandem von Gott her zuspricht.",
-"r": "4. Mose 6,24"
+"r": "5. Mose 11,26"
 },
 {
 "w": "Fluch",
 "f": [
 "Fluch",
+"Flüche",
 "Fluches",
-"Fluchs"
+"Flüchen"
 ],
 "d": "Das Gegenteil von Segen: Unheil, das über jemanden ausgesprochen wird.",
 "r": "Galater 3,13"
@@ -301,8 +452,7 @@
 "w": "Reich Gottes",
 "f": [
 "Reich Gottes",
-"Reiches Gottes",
-"Reich von Gott"
+"Reiches Gottes"
 ],
 "d": "Dort, wo Gott als König regiert. Es hat mit Jesus begonnen und wird einmal vollständig sichtbar.",
 "r": "Markus 1,15"
@@ -319,10 +469,11 @@
 {
 "w": "ewiges Leben",
 "f": [
-"ewiges Leben",
 "ewige Leben",
+"ewiges Leben",
+"ewigen Lebens",
 "ewigen Leben",
-"ewigen Lebens"
+"ewigem Leben"
 ],
 "d": "Leben mit Gott, das jetzt beginnt und nie aufhört.",
 "r": "Johannes 17,3"
@@ -339,19 +490,52 @@
 "w": "Gericht",
 "f": [
 "Gericht",
-"Gerichts",
-"Gerichtes",
-"Gerichte"
+"Gerichts"
 ],
 "d": "Gott beurteilt gerecht, was Menschen getan haben.",
-"r": "Hebräer 9,27"
+"r": "Hebräer 9,27",
+"books": [
+19,
+21,
+40,
+41,
+42,
+43,
+44,
+45,
+46,
+47,
+48,
+49,
+50,
+51,
+52,
+53,
+54,
+55,
+56,
+57,
+58,
+59,
+60,
+61,
+62,
+63,
+64,
+65,
+66
+]
 },
 {
 "w": "Zorn",
 "f": [
-"Zorn",
-"Zornes",
-"Zorns"
+"Zorn des HERRN",
+"Zorn Gottes",
+"Zorns des HERRN",
+"Gottes Zorn",
+"Zornes Gottes",
+"Zorn des Lammes",
+"Zorns Gottes"
 ],
 "d": "Gottes Zorn ist Sein gerechtes Nein gegen das Böse, keine Laune.",
 "r": "Römer 1,18"
@@ -360,7 +544,6 @@
 "w": "Totenreich",
 "f": [
 "Totenreich",
-"Totenreiches",
 "Totenreichs"
 ],
 "d": "Der Ort der Toten, hebräisch «Scheol», griechisch «Hades».",
@@ -378,10 +561,7 @@
 "w": "Bund",
 "f": [
 "Bund",
-"Bundes",
-"Bunde",
-"Bünde",
-"Bündnisse"
+"Bundes"
 ],
 "d": "Eine feste Abmachung mit Versprechen. Gott schliesst sie mit Menschen; durch Jesus gibt es den neuen Bund.",
 "r": "Lukas 22,20"
@@ -389,6 +569,7 @@
 {
 "w": "Bundeslade",
 "f": [
+"Lade des Bundes",
 "Bundeslade"
 ],
 "d": "Eine vergoldete Kiste mit den Tafeln der Gebote. Zeichen, dass Gott bei Seinem Volk ist.",
@@ -398,8 +579,7 @@
 "w": "Gesetz",
 "f": [
 "Gesetz",
-"Gesetzes",
-"Gesetze"
+"Gesetzes"
 ],
 "d": "Gottes Weisungen an Israel durch Mose. Auch Name für die fünf Bücher Mose.",
 "r": "Johannes 1,17"
@@ -407,21 +587,18 @@
 {
 "w": "Gebot",
 "f": [
-"Gebot",
-"Gebots",
-"Gebotes",
 "Gebote",
+"Gebot",
 "Geboten"
 ],
 "d": "Ein klarer Auftrag von Gott: Tu das, oder tu das nicht.",
-"r": "Matthäus 22,37"
+"r": "Matthäus 22,38"
 },
 {
 "w": "Zelt der Begegnung",
 "f": [
 "Zelt der Begegnung",
-"Zeltes der Begegnung",
-"Zelts der Begegnung"
+"Zeltes der Begegnung"
 ],
 "d": "Das Zelt, in dem Gott Seinem Volk in der Wüste begegnete.",
 "r": "2. Mose 40,34"
@@ -430,8 +607,7 @@
 "w": "Tempel",
 "f": [
 "Tempel",
-"Tempels",
-"Tempeln"
+"Tempels"
 ],
 "d": "Gottes Haus in Jerusalem, wo Israel betete und Opfer brachte.",
 "r": "Lukas 2,46"
@@ -439,29 +615,55 @@
 {
 "w": "Allerheiligste",
 "f": [
-"Allerheiligste",
-"Allerheiligsten"
+"Allerheiligsten",
+"Allerheiligste"
 ],
 "d": "Der innerste Raum im Zelt und im Tempel. Nur der Hohepriester durfte hinein, einmal im Jahr.",
-"r": "Hebräer 9,7"
+"r": "Hebräer 9,3"
 },
 {
 "w": "Vorhang",
 "f": [
-"Vorhang",
-"Vorhangs",
-"Vorhanges"
+"Vorhang"
 ],
 "d": "Er trennte das Allerheiligste ab. Als Jesus starb, riss er: Der Weg zu Gott ist offen.",
-"r": "Matthäus 27,51"
+"r": "Matthäus 27,51",
+"books": [
+40,
+41,
+42,
+43,
+44,
+45,
+46,
+47,
+48,
+49,
+50,
+51,
+52,
+53,
+54,
+55,
+56,
+57,
+58,
+59,
+60,
+61,
+62,
+63,
+64,
+65,
+66
+]
 },
 {
 "w": "Altar",
 "f": [
 "Altar",
-"Altars",
-"Altares",
 "Altäre",
+"Altars",
 "Altären"
 ],
 "d": "Ein erhöhter Platz aus Erde, Stein oder Metall, auf dem man Gott Opfer brachte.",
@@ -471,8 +673,8 @@
 "w": "Brandopfer",
 "f": [
 "Brandopfer",
-"Brandopfers",
-"Brandopfern"
+"Brandopfern",
+"Brandopfers"
 ],
 "d": "Ein Opfertier, das ganz verbrannt wurde: Zeichen der völligen Hingabe an Gott.",
 "r": "3. Mose 1,9"
@@ -481,8 +683,10 @@
 "w": "Speisopfer",
 "f": [
 "Speisopfer",
+"Speiseopfer",
+"Speisopfern",
 "Speisopfers",
-"Speisopfern"
+"Speiseopfern"
 ],
 "d": "Ein Opfer aus Mehl, Öl oder Gebäck.",
 "r": "3. Mose 2,1"
@@ -491,10 +695,10 @@
 "w": "Friedensopfer",
 "f": [
 "Friedensopfer",
-"Friedensopfers",
-"Friedensopfern"
+"Friedensopfern",
+"Friedensopfers"
 ],
-"d": "Ein Opfer als Dank oder Versprechen. Danach gab es ein gemeinsames Essen.",
+"d": "Ein Opfer aus Dank, wegen eines Versprechens oder einfach freiwillig. Danach gab es ein gemeinsames Essen.",
 "r": "3. Mose 3,1"
 },
 {
@@ -521,10 +725,11 @@
 "w": "rein / unrein",
 "f": [
 "unrein",
-"unreine",
 "unreinen",
+"unreine",
+"unreines",
 "unreiner",
-"unreines"
+"unreinem"
 ],
 "d": "Ob jemand am Gottesdienst teilnehmen durfte. Unrein ist nicht dasselbe wie schmutzig oder böse.",
 "r": "3. Mose 11,44"
@@ -532,8 +737,8 @@
 {
 "w": "Zehnte",
 "f": [
-"Zehnte",
-"Zehnten"
+"Zehnten",
+"Zehnte"
 ],
 "d": "Der zehnte Teil von Ernte und Vieh, den man Gott gab.",
 "r": "3. Mose 27,30"
@@ -551,11 +756,16 @@
 {
 "w": "salben",
 "f": [
+"gesalbt",
 "salben",
 "salbte",
+"salbe",
 "salbten",
-"gesalbt",
-"salbe"
+"gesalbte",
+"salbt",
+"gesalbten",
+"salbst",
+"gesalbter"
 ],
 "d": "Öl auf den Kopf giessen: Zeichen, dass Gott jemanden für eine Aufgabe einsetzt.",
 "r": "1. Samuel 16,13"
@@ -563,7 +773,10 @@
 {
 "w": "Beschneidung",
 "f": [
-"Beschneidung"
+"beschnitten",
+"Beschneidung",
+"beschneiden",
+"beschnitt"
 ],
 "d": "Die Vorhaut wird entfernt. Für Israel das Zeichen des Bundes mit Gott.",
 "r": "1. Mose 17,11"
@@ -573,9 +786,10 @@
 "f": [
 "Fasten",
 "fasten",
-"fastet",
+"fasteten",
 "fastete",
-"fasteten"
+"fastet",
+"fastest"
 ],
 "d": "Eine Zeit lang nichts essen, um sich ganz auf Gott auszurichten.",
 "r": "Matthäus 6,16"
@@ -584,9 +798,10 @@
 "w": "Sabbat",
 "f": [
 "Sabbat",
-"Sabbats",
 "Sabbate",
-"Sabbaten"
+"Sabbattag",
+"Sabbaten",
+"Sabbats"
 ],
 "d": "Der siebte Tag (Freitagabend bis Samstagabend): Ruhetag für Gott.",
 "r": "2. Mose 20,8"
@@ -595,8 +810,10 @@
 "w": "Passa",
 "f": [
 "Passa",
-"Passas",
-"Passafest"
+"Passafest",
+"Passamahl",
+"Passalamm",
+"Passafestes"
 ],
 "d": "Fest zur Erinnerung an die Befreiung aus Ägypten.",
 "r": "2. Mose 12,11"
@@ -613,8 +830,8 @@
 {
 "w": "Pfingsten",
 "f": [
-"Pfingsten",
-"Pfingstfest"
+"Pfingsttag",
+"Pfingsten"
 ],
 "d": "Erntefest rund 50 Tage nach dem Passa. An diesem Tag kam der Heilige Geist.",
 "r": "Apostelgeschichte 2,1"
@@ -622,9 +839,7 @@
 {
 "w": "Laubhüttenfest",
 "f": [
-"Laubhüttenfest",
-"Laubhüttenfestes",
-"Fest der Laubhütten"
+"Laubhüttenfest"
 ],
 "d": "Erntefest, bei dem man in Hütten aus Zweigen wohnte, zur Erinnerung an die Zeit in der Wüste.",
 "r": "3. Mose 23,34"
@@ -632,8 +847,7 @@
 {
 "w": "Versöhnungstag",
 "f": [
-"Versöhnungstag",
-"Tag der Versöhnung"
+"Versöhnungstag"
 ],
 "d": "Der eine Tag im Jahr, an dem die Sünden des ganzen Volkes gesühnt wurden.",
 "r": "3. Mose 23,27"
@@ -642,8 +856,8 @@
 "w": "Priester",
 "f": [
 "Priester",
-"Priesters",
-"Priestern"
+"Priestern",
+"Priesters"
 ],
 "d": "Er brachte die Opfer und stand zwischen dem Volk und Gott.",
 "r": "3. Mose 4,20"
@@ -651,13 +865,11 @@
 {
 "w": "Hohepriester",
 "f": [
-"Hohepriester",
-"Hohepriesters",
 "Hohenpriester",
+"Hohepriester",
 "Hohenpriesters",
 "Hohenpriestern",
-"Hohe Priester",
-"Hohen Priester"
+"Hoherpriester"
 ],
 "d": "Der oberste Priester. Jesus ist unser grosser Hohepriester.",
 "r": "Hebräer 4,14"
@@ -665,17 +877,18 @@
 {
 "w": "Levit",
 "f": [
-"Levit",
-"Leviten"
+"Leviten",
+"Levit"
 ],
 "d": "Nachkomme von Levi. Die Leviten halfen beim Dienst im Heiligtum.",
-"r": "4. Mose 3,6"
+"r": "4. Mose 3,9"
 },
 {
 "w": "Prophet",
 "f": [
+"Propheten",
 "Prophet",
-"Propheten"
+"Prophetin"
 ],
 "d": "Ein Mensch, der weitergibt, was Gott ihm sagt. Manchmal geht es um die Zukunft.",
 "r": "5. Mose 18,18"
@@ -684,16 +897,18 @@
 "w": "Nasiräer",
 "f": [
 "Nasiräer",
-"Nasiräers"
+"Nasiräers",
+"Nasiräern"
 ],
-"d": "Jemand, der sich für Gott besonders abgesondert hat: kein Wein, keine Haare schneiden.",
+"d": "Jemand, der sich für Gott besonders abgesondert hat: kein Wein, keine Haare schneiden, keine Toten berühren.",
 "r": "4. Mose 6,2"
 },
 {
 "w": "Pharisäer",
 "f": [
 "Pharisäer",
-"Pharisäern"
+"Pharisäern",
+"Pharisäers"
 ],
 "d": "Jüdische Gruppe, die das Gesetz und viele Zusatzregeln sehr genau befolgte.",
 "r": "Markus 7,3"
@@ -710,8 +925,8 @@
 {
 "w": "Schriftgelehrte",
 "f": [
-"Schriftgelehrte",
 "Schriftgelehrten",
+"Schriftgelehrte",
 "Schriftgelehrter"
 ],
 "d": "Fachleute für das Gesetz. Sie studierten und erklärten es.",
@@ -720,11 +935,8 @@
 {
 "w": "Hoher Rat",
 "f": [
-"Hohe Rat",
 "Hohen Rat",
-"Hoher Rat",
-"Hohen Rates",
-"Hohen Rats"
+"Hohe Rat"
 ],
 "d": "Das oberste jüdische Gericht in Jerusalem.",
 "r": "Markus 14,55"
@@ -733,17 +945,16 @@
 "w": "Samariter",
 "f": [
 "Samariter",
-"Samaritern",
-"Samariterin"
+"Samariterin",
+"Samaritern"
 ],
-"d": "Volk in Samaria, mit den Juden verwandt, aber mit ihnen verfeindet.",
+"d": "Bewohner von Samaria, ein Mischvolk aus Israeliten und Fremden. Juden und Samariter mieden einander.",
 "r": "Johannes 4,9"
 },
 {
 "w": "Zöllner",
 "f": [
 "Zöllner",
-"Zöllners",
 "Zöllnern"
 ],
 "d": "Er zog für die Römer Abgaben ein und galt als Verräter und Betrüger.",
@@ -754,7 +965,8 @@
 "f": [
 "Jünger",
 "Jüngern",
-"Jüngers"
+"Jüngers",
+"Jüngerin"
 ],
 "d": "Schüler, die ihrem Lehrer folgen und von ihm lernen.",
 "r": "Lukas 14,27"
@@ -763,8 +975,7 @@
 "w": "Apostel",
 "f": [
 "Apostel",
-"Aposteln",
-"Apostels"
+"Aposteln"
 ],
 "d": "«Gesandter»: von Jesus selbst beauftragt, die gute Nachricht weiterzugeben.",
 "r": "Lukas 6,13"
@@ -810,17 +1021,86 @@
 {
 "w": "Älteste",
 "f": [
-"Älteste",
-"Ältesten"
+"Ältesten",
+"Älteste"
 ],
 "d": "Erfahrene Leiter in Israel und später in den Gemeinden.",
-"r": "Titus 1,5"
+"r": "Titus 1,5",
+"books": [
+1,
+2,
+3,
+4,
+5,
+6,
+7,
+8,
+9,
+10,
+11,
+12,
+14,
+15,
+16,
+17,
+18,
+19,
+20,
+21,
+22,
+23,
+24,
+25,
+26,
+27,
+28,
+29,
+30,
+31,
+32,
+33,
+34,
+35,
+36,
+37,
+38,
+39,
+40,
+41,
+42,
+43,
+44,
+45,
+46,
+47,
+48,
+49,
+50,
+51,
+52,
+53,
+54,
+55,
+56,
+57,
+58,
+59,
+60,
+61,
+62,
+63,
+64,
+65,
+66
+]
 },
 {
 "w": "Sklave",
 "f": [
+"Sklaven",
 "Sklave",
-"Sklaven"
+"Sklavin",
+"Sklavinnen"
 ],
 "d": "Ein Mensch, der einem Herrn gehört. Paulus nennt sich so: Er gehört ganz Jesus.",
 "r": "Römer 1,1"
@@ -838,8 +1118,8 @@
 "w": "Engel",
 "f": [
 "Engel",
-"Engels",
-"Engeln"
+"Engeln",
+"Engels"
 ],
 "d": "«Bote»: ein himmlisches Wesen, das Gott dient.",
 "r": "Lukas 1,26"
@@ -847,8 +1127,9 @@
 {
 "w": "Cherub (auch: Kerub)",
 "f": [
-"Cherub",
 "Cherubim",
+"Cherub",
+"Cherubs",
 "Kerub",
 "Kerubim"
 ],
@@ -861,15 +1142,14 @@
 "Satan",
 "Satans"
 ],
-"d": "«Ankläger»: der Gegner Gottes, auch Teufel genannt.",
+"d": "«Gegner»: der Feind Gottes und der Menschen, auch Teufel genannt.",
 "r": "Offenbarung 12,9"
 },
 {
 "w": "Dämon",
 "f": [
-"Dämon",
 "Dämonen",
-"Dämons"
+"Dämon"
 ],
 "d": "Ein böser Geist, der Menschen quälen kann. Jesus ist stärker.",
 "r": "Markus 1,34"
@@ -896,15 +1176,18 @@
 "Sela"
 ],
 "d": "Zeichen in den Psalmen, vermutlich eine Pause oder ein Hinweis für die Musik. Genau weiss man es nicht.",
-"r": "Psalm 3,2"
+"r": "Psalm 3,2",
+"books": [
+19,
+35
+]
 },
 {
 "w": "Gleichnis",
 "f": [
 "Gleichnis",
-"Gleichnisse",
 "Gleichnissen",
-"Gleichnisses"
+"Gleichnisse"
 ],
 "d": "Eine kurze Geschichte aus dem Alltag, die etwas über Gott erklärt.",
 "r": "Markus 4,2"
@@ -920,12 +1203,15 @@
 {
 "w": "taufen",
 "f": [
-"taufen",
-"taufe",
-"tauft",
-"taufte",
 "getauft",
-"Taufe"
+"taufen",
+"Taufe",
+"taufe",
+"taufte",
+"tauft",
+"Tauft",
+"taufst",
+"Taufen"
 ],
 "d": "Im Wasser untertauchen: Zeichen der Umkehr und dafür, dass man zu Jesus gehört.",
 "r": "Apostelgeschichte 2,38"
@@ -933,8 +1219,12 @@
 {
 "w": "Götze",
 "f": [
-"Götze",
-"Götzen"
+"Götzen",
+"Götzenbild",
+"Götzenbilder",
+"Götzenbildern",
+"Götzenbildes",
+"Götze"
 ],
 "d": "Etwas, das Menschen an Gottes Stelle verehren, oft eine Figur.",
 "r": "2. Mose 20,4"
@@ -943,24 +1233,31 @@
 "w": "Baal",
 "f": [
 "Baal",
+"Baalen",
+"Baale",
 "Baals"
 ],
-"d": "Gott der Kanaaniter, der Regen und Ernte bringen sollte.",
+"d": "Der wichtigste Götze der Kanaaniter. Viele Israeliten liefen ihm nach.",
 "r": "1. Könige 18,21"
 },
 {
 "w": "Aschera",
 "f": [
+"Ascherapfähle",
+"Ascherapfahl",
 "Aschera",
-"Ascheren"
+"Ascherapfählen",
+"Ascheren",
+"Ascherapfahls"
 ],
-"d": "Göttin der Kanaaniter. Ihr Zeichen war ein Holzpfahl.",
+"d": "Göttin der Kanaaniter. Auch ihr heiliger Holzpfahl heisst so.",
 "r": "1. Könige 18,19"
 },
 {
 "w": "Efod",
 "f": [
-"Efod"
+"Efod",
+"Efods"
 ],
 "d": "Ein besonderes Priestergewand, wie eine Schürze.",
 "r": "2. Mose 28,6"
@@ -981,5 +1278,1412 @@
 ],
 "d": "Der Berg in Jerusalem; oft die ganze Stadt oder Gottes Volk.",
 "r": "Psalm 2,6"
+},
+{
+"w": "Heerscharen",
+"f": [
+"Heerscharen"
+],
+"d": "Grosse Heere, im Himmel oder auf der Erde. «HERR der Heerscharen» heisst: Gott befiehlt über alle Mächte.",
+"r": "1. Samuel 17,45"
+},
+{
+"w": "Gesalbter",
+"f": [
+"Gesalbten",
+"Gesalbte",
+"Gesalbter"
+],
+"d": "Jemand, den Gott für eine Aufgabe eingesetzt hat, vor allem der König. Der grosse Gesalbte ist der Messias, Jesus.",
+"r": "Psalm 2,2"
+},
+{
+"w": "Spross",
+"f": [
+"Spross"
+],
+"d": "Ein junger Trieb an einem Baum. Bei den Propheten: der versprochene König aus Davids Familie.",
+"r": "Jeremia 23,5",
+"books": [
+23,
+24,
+38
+]
+},
+{
+"w": "Beistand",
+"f": [
+"Beistand"
+],
+"d": "Jemand, der hilft und für einen eintritt. So nennt Jesus den Heiligen Geist.",
+"r": "Johannes 14,16",
+"books": [
+43
+]
+},
+{
+"w": "Vermittler",
+"f": [
+"Vermittler"
+],
+"d": "Jemand, der zwischen zwei Seiten steht und sie zusammenbringt. Jesus ist der Vermittler zwischen Gott und den Menschen.",
+"r": "1. Timotheus 2,5",
+"books": [
+48,
+54,
+58
+]
+},
+{
+"w": "Eckstein",
+"f": [
+"Eckstein"
+],
+"d": "Der wichtigste Stein eines Gebäudes, der alles zusammenhält. Ein Bild für Jesus.",
+"r": "Epheser 2,20"
+},
+{
+"w": "Nazoräer",
+"f": [
+"Nazoräer"
+],
+"d": "Jemand aus Nazaret. So wurde Jesus genannt.",
+"r": "Matthäus 2,23"
+},
+{
+"w": "Hosanna",
+"f": [
+"Hosanna"
+],
+"d": "Hebräischer Ruf: «Hilf doch, rette uns!» Später auch ein Jubelruf.",
+"r": "Matthäus 21,9"
+},
+{
+"w": "Abba",
+"f": [
+"Abba"
+],
+"d": "Aramäisch für «Vater». So redet ein Kind seinen Vater vertraut an.",
+"r": "Römer 8,15"
+},
+{
+"w": "Rabbi",
+"f": [
+"Rabbi"
+],
+"d": "Hebräische Anrede für einen Lehrer.",
+"r": "Johannes 1,38"
+},
+{
+"w": "Maranatha",
+"f": [
+"Maranatha"
+],
+"d": "Aramäisch für «Unser Herr, komm!».",
+"r": "1. Korinther 16,22"
+},
+{
+"w": "Kreuz",
+"f": [
+"Kreuz",
+"Kreuzes"
+],
+"d": "Ein Holzbalken, an dem die Römer Menschen hinrichteten. Jesus starb am Kreuz für unsere Sünden.",
+"r": "1. Korinther 1,18"
+},
+{
+"w": "Ehrfurcht",
+"f": [
+"Ehrfurcht"
+],
+"d": "Tiefer Respekt vor Gott: Man nimmt Ihn ernst und vertraut Ihm.",
+"r": "Psalm 34,11"
+},
+{
+"w": "Seele",
+"f": [
+"Seele",
+"Seelen"
+],
+"d": "Das Innerste des Menschen, sein Leben, oft einfach der Mensch selbst.",
+"r": "Psalm 103,1"
+},
+{
+"w": "Ebenbild",
+"f": [
+"Ebenbild"
+],
+"d": "Gott hat den Menschen so gemacht, dass er Ihm ähnlich ist und Ihn auf der Erde vertritt.",
+"r": "1. Mose 1,27"
+},
+{
+"w": "neu geboren",
+"f": [
+"neu geboren"
+],
+"d": "Gott schenkt einem Menschen durch den Heiligen Geist ein neues Leben.",
+"r": "1. Petrus 1,3"
+},
+{
+"w": "verherrlichen",
+"f": [
+"verherrlicht",
+"verherrlichen",
+"verherrliche"
+],
+"d": "Zeigen, wie gross und gut jemand ist. Wir verherrlichen Gott, wenn wir Ihn ehren.",
+"r": "Johannes 17,1"
+},
+{
+"w": "Demut",
+"f": [
+"Demut"
+],
+"d": "Sich nicht wichtiger nehmen als andere und wissen, dass man Gott braucht.",
+"r": "Kolosser 3,12"
+},
+{
+"w": "Versuchung",
+"f": [
+"Versuchung",
+"Versuchungen"
+],
+"d": "Etwas lockt einen, Böses zu tun, oder prüft, ob man Gott treu bleibt.",
+"r": "1. Korinther 10,13",
+"books": [
+40,
+41,
+42,
+43,
+44,
+45,
+46,
+47,
+48,
+49,
+50,
+51,
+52,
+53,
+54,
+55,
+56,
+57,
+58,
+59,
+60,
+61,
+62,
+63,
+64,
+65,
+66
+]
+},
+{
+"w": "verhärten",
+"f": [
+"verhärtet",
+"verhärten",
+"verhärtete",
+"verhärteten"
+],
+"d": "Ein hartes Herz haben: nicht mehr auf Gott hören wollen.",
+"r": "Hebräer 3,8"
+},
+{
+"w": "Offenbarung",
+"f": [
+"Offenbarung",
+"Offenbarungen"
+],
+"d": "Gott zeigt etwas, das man sonst nicht wissen könnte.",
+"r": "Epheser 3,3"
+},
+{
+"w": "Geheimnis",
+"f": [
+"Geheimnis",
+"Geheimnisse",
+"Geheimnisses"
+],
+"d": "Im Neuen Testament meist: ein Plan Gottes, der lange verborgen war und jetzt bekannt ist.",
+"r": "Epheser 3,4",
+"books": [
+45,
+46,
+49,
+51,
+53,
+54,
+66
+]
+},
+{
+"w": "Lästerung",
+"f": [
+"Lästerungen",
+"Lästerung"
+],
+"d": "Böse und verächtlich über Gott reden.",
+"r": "Matthäus 12,31"
+},
+{
+"w": "Hurerei",
+"f": [
+"Hurerei"
+],
+"d": "Sex ausserhalb der Ehe. Bei den Propheten oft ein Bild: Das Volk ist Gott untreu und läuft Götzen nach.",
+"r": "Hosea 4,12"
+},
+{
+"w": "Gräuel",
+"f": [
+"Gräuel",
+"Gräueln"
+],
+"d": "Etwas, das Gott verabscheut.",
+"r": "5. Mose 18,12"
+},
+{
+"w": "Almosen",
+"f": [
+"Almosen"
+],
+"d": "Geld oder Essen, das man Armen schenkt.",
+"r": "Matthäus 6,2"
+},
+{
+"w": "Mammon",
+"f": [
+"Mammon"
+],
+"d": "Geld und Besitz, wenn sie wie ein Gott über das Leben bestimmen.",
+"r": "Matthäus 6,24"
+},
+{
+"w": "Tag des HERRN",
+"f": [
+"Tag des HERRN"
+],
+"d": "Der Tag, an dem Gott eingreift, richtet und rettet.",
+"r": "Joel 2,31"
+},
+{
+"w": "Paradies",
+"f": [
+"Paradies"
+],
+"d": "Der Ort bei Gott, wo alles gut ist. Das Wort bedeutet «Garten» oder «Park».",
+"r": "Lukas 23,43"
+},
+{
+"w": "Antichrist",
+"f": [
+"Antichrist",
+"Antichristen",
+"Antichrists"
+],
+"d": "Ein Gegner von Christus. Johannes nennt auch falsche Lehrer so.",
+"r": "1. Johannes 2,18"
+},
+{
+"w": "Harmagedon",
+"f": [
+"Harmagedon"
+],
+"d": "Ort der letzten grossen Schlacht. Der Name erinnert an die Stadt Megiddo.",
+"r": "Offenbarung 16,16"
+},
+{
+"w": "Abgrund",
+"f": [
+"Abgrund",
+"Abgrunds"
+],
+"d": "Eine Tiefe ohne Boden, in der böse Geister gefangen sind.",
+"r": "Offenbarung 20,1",
+"books": [
+42,
+66
+]
+},
+{
+"w": "Menschensohn (bei Hesekiel)",
+"f": [
+"Menschensohn"
+],
+"d": "So redet Gott den Propheten Hesekiel an. Es heisst einfach «Mensch».",
+"r": "Hesekiel 2,1",
+"books": [
+26
+]
+},
+{
+"w": "Heilige",
+"f": [
+"Heiligen"
+],
+"d": "Alle, die zu Jesus gehören. Gemeint sind nicht besonders fromme Einzelne.",
+"r": "Epheser 1,1",
+"books": [
+44,
+45,
+46,
+47,
+49,
+50,
+51,
+52,
+53,
+54,
+56,
+57,
+58,
+65,
+66
+]
+},
+{
+"w": "Heiligtum",
+"f": [
+"Heiligtum",
+"Heiligtums"
+],
+"d": "Ein Ort, der Gott gehört: das Zelt der Begegnung oder der Tempel.",
+"r": "2. Mose 25,8"
+},
+{
+"w": "Vorhof",
+"f": [
+"Vorhof",
+"Vorhofs"
+],
+"d": "Der Hof um das Zelt der Begegnung oder den Tempel.",
+"r": "2. Mose 27,9"
+},
+{
+"w": "Sühneplatte",
+"f": [
+"Sühneplatte",
+"Sühnedeckel"
+],
+"d": "Der goldene Deckel der Bundeslade. Dort wurde am Versöhnungstag das Blut des Opfers hingesprengt.",
+"r": "2. Mose 25,17"
+},
+{
+"w": "Leuchter",
+"f": [
+"Leuchter",
+"Leuchters"
+],
+"d": "Der goldene Leuchter mit sieben Lampen im Heiligtum.",
+"r": "2. Mose 25,31",
+"books": [
+2,
+3,
+4
+]
+},
+{
+"w": "Schaubrote",
+"f": [
+"Schaubrote"
+],
+"d": "Zwölf Brote, die im Heiligtum vor Gott lagen und jeden Sabbat erneuert wurden.",
+"r": "Matthäus 12,4"
+},
+{
+"w": "Räucherwerk",
+"f": [
+"Räucherwerk",
+"Räucherwerks"
+],
+"d": "Eine Mischung aus Harz und Gewürzen, die beim Verbrennen gut riecht.",
+"r": "2. Mose 30,7"
+},
+{
+"w": "Weihrauch",
+"f": [
+"Weihrauch"
+],
+"d": "Harz von einem Baum. Es duftet, wenn man es verbrennt.",
+"r": "Matthäus 2,11"
+},
+{
+"w": "Schlachtopfer",
+"f": [
+"Schlachtopfer",
+"Schlachtopfern"
+],
+"d": "Ein Opfer, für das ein Tier geschlachtet wurde.",
+"r": "1. Samuel 15,22"
+},
+{
+"w": "Feueropfer",
+"f": [
+"Feueropfer",
+"Feueropfern"
+],
+"d": "Ein Opfer, das auf dem Altar verbrannt wurde.",
+"r": "3. Mose 1,9"
+},
+{
+"w": "Dankopfer",
+"f": [
+"Dankopfer"
+],
+"d": "Ein Opfer, um Gott für etwas Gutes zu danken.",
+"r": "3. Mose 7,12"
+},
+{
+"w": "Trankopfer",
+"f": [
+"Trankopfer",
+"Trankopfern"
+],
+"d": "Wein, der für Gott am Altar ausgegossen wurde.",
+"r": "4. Mose 15,5"
+},
+{
+"w": "Schwingopfer",
+"f": [
+"Schwingopfer",
+"Schwingopfern"
+],
+"d": "Ein Teil des Opfers, den der Priester vor Gott hin und her bewegte.",
+"r": "2. Mose 29,24"
+},
+{
+"w": "Erstlinge",
+"f": [
+"Erstlinge",
+"Erstling",
+"Erstlingen"
+],
+"d": "Der erste Teil der Ernte. Er gehörte Gott.",
+"r": "Sprüche 3,9"
+},
+{
+"w": "Erstgeborener",
+"f": [
+"Erstgeborenen",
+"Erstgeborene",
+"Erstgeborener"
+],
+"d": "Der erste Sohn, oder das erste Junge eines Tieres. Der erste Sohn hatte besondere Rechte.",
+"r": "2. Mose 13,2",
+"books": [
+1,
+2,
+3,
+4,
+5,
+6,
+7,
+8,
+9,
+10,
+11,
+12,
+13,
+14,
+15,
+16,
+17,
+18,
+19,
+20,
+21,
+22,
+23,
+24,
+25,
+26,
+27,
+28,
+29,
+30,
+31,
+32,
+33,
+34,
+35,
+36,
+37,
+38,
+39,
+40,
+41,
+42,
+43,
+44,
+46,
+47,
+48,
+49,
+50,
+52,
+53,
+54,
+55,
+56,
+57,
+58,
+59,
+60,
+61,
+62,
+63,
+64,
+65
+]
+},
+{
+"w": "Erstgeborener (Jesus)",
+"f": [
+"Erstgeborene"
+],
+"d": "Bei Jesus ein Ehrentitel: Er steht über allem, was geschaffen ist.",
+"r": "Kolosser 1,15",
+"books": [
+45,
+51,
+66
+]
+},
+{
+"w": "Erstgeburtsrecht",
+"f": [
+"Erstgeburtsrecht"
+],
+"d": "Das Vorrecht des ersten Sohnes: mehr Erbe und die Leitung der Familie.",
+"r": "1. Mose 25,31"
+},
+{
+"w": "geweiht",
+"f": [
+"geweiht",
+"geweihten",
+"geweihtes"
+],
+"d": "Für Gott bestimmt und nicht mehr für den Alltag.",
+"r": "Lukas 2,23"
+},
+{
+"w": "Bann",
+"f": [
+"Bann"
+],
+"d": "Etwas wird ganz Gott übergeben. Meist heisst das: Es wird völlig vernichtet.",
+"r": "Josua 6,17"
+},
+{
+"w": "Sauerteig",
+"f": [
+"Sauerteig"
+],
+"d": "Alter, gärender Teig, der frischen Teig aufgehen lässt. Oft ein Bild für etwas, das alles durchdringt.",
+"r": "1. Korinther 5,6"
+},
+{
+"w": "Ysop",
+"f": [
+"Ysop"
+],
+"d": "Eine kleine Pflanze. Mit einem Büschel davon wurde Blut oder Wasser gesprengt, um rein zu machen.",
+"r": "Psalm 51,7"
+},
+{
+"w": "Asasel",
+"f": [
+"Asasel"
+],
+"d": "Schwer zu deuten: vielleicht der Bock, der die Sünden wegträgt, ein Ort in der Wüste oder ein böser Geist.",
+"r": "3. Mose 16,8"
+},
+{
+"w": "Urim und Tummim",
+"f": [
+"Urim",
+"Urim und die Tummim",
+"Urim und Tummim"
+],
+"d": "Gegenstände in der Brusttasche des Hohepriesters, mit denen man Gott um eine Entscheidung bat. Wie sie aussahen, weiss man nicht.",
+"r": "2. Mose 28,30"
+},
+{
+"w": "Brusttasche",
+"f": [
+"Brusttasche"
+],
+"d": "Ein Teil der Kleidung des Hohepriesters mit zwölf Edelsteinen, einem für jeden Stamm.",
+"r": "2. Mose 28,15"
+},
+{
+"w": "Blutschuld",
+"f": [
+"Blutschuld"
+],
+"d": "Die Schuld, wenn man einen Menschen zu Unrecht getötet hat.",
+"r": "2. Mose 22,2"
+},
+{
+"w": "Bluträcher",
+"f": [
+"Bluträcher",
+"Bluträchers"
+],
+"d": "Der nächste Verwandte eines Getöteten. Er durfte den Mörder töten.",
+"r": "4. Mose 35,19"
+},
+{
+"w": "Zufluchtsstadt",
+"f": [
+"Zufluchtsstadt",
+"Zufluchtsstädte"
+],
+"d": "Eine von sechs Städten, in denen sicher war, wer jemanden ohne Absicht getötet hatte.",
+"r": "4. Mose 35,11"
+},
+{
+"w": "Scheidebrief",
+"f": [
+"Scheidebrief"
+],
+"d": "Ein Schreiben, mit dem ein Mann seine Frau aus der Ehe entliess.",
+"r": "5. Mose 24,1"
+},
+{
+"w": "Nachlese",
+"f": [
+"Nachlese"
+],
+"d": "Was nach der Ernte übrig blieb. Es gehörte den Armen.",
+"r": "3. Mose 19,9"
+},
+{
+"w": "Quasten",
+"f": [
+"Quaste",
+"Quasten"
+],
+"d": "Fransen am Kleid. Sie sollten an Gottes Gebote erinnern.",
+"r": "4. Mose 15,38",
+"books": [
+4,
+5,
+40
+]
+},
+{
+"w": "Aussatz",
+"f": [
+"Aussatz"
+],
+"d": "Verschiedene Hautkrankheiten. Wer sie hatte, galt als unrein und musste allein leben.",
+"r": "3. Mose 13,9"
+},
+{
+"w": "Lepra",
+"f": [
+"Lepra"
+],
+"d": "Schwere Hautkrankheit. Wer sie hatte, galt als unrein und musste allein leben.",
+"r": "Markus 1,40"
+},
+{
+"w": "Wochenfest",
+"f": [
+"Wochenfest"
+],
+"d": "Erntefest sieben Wochen nach dem Passa, später «Pfingsten» genannt.",
+"r": "2. Mose 34,22"
+},
+{
+"w": "Jubeljahr",
+"f": [
+"Jubeljahr"
+],
+"d": "Jedes 50. Jahr: Sklaven aus Israel wurden frei, und verkauftes Land kam an die Familie zurück.",
+"r": "3. Mose 25,10"
+},
+{
+"w": "Neumond",
+"f": [
+"Neumond",
+"Neumonden",
+"Neumondtag",
+"Neumonds",
+"Neumonde"
+],
+"d": "Der erste Tag im Monat, mit besonderen Opfern.",
+"r": "Psalm 81,3"
+},
+{
+"w": "Purimfest",
+"f": [
+"Purim",
+"Purimtage"
+],
+"d": "Fest zur Erinnerung daran, dass die Juden in Persien gerettet wurden.",
+"r": "Ester 9,26"
+},
+{
+"w": "Tempelweihfest",
+"f": [
+"Tempelweihe"
+],
+"d": "Fest zur Erinnerung daran, dass der Tempel im Jahr 164 vor Christus wieder für Gott geweiht wurde.",
+"r": "Johannes 10,22"
+},
+{
+"w": "Rüsttag",
+"f": [
+"Rüsttag"
+],
+"d": "Der Freitag: Man bereitete alles für den Sabbat vor.",
+"r": "Markus 15,42"
+},
+{
+"w": "Mahl des Herrn",
+"f": [
+"Mahl des Herrn"
+],
+"d": "Das Abendmahl: Brot und Wein zur Erinnerung daran, dass Jesus für uns starb.",
+"r": "1. Korinther 11,20"
+},
+{
+"w": "Schrift",
+"f": [
+"Schrift"
+],
+"d": "Die heiligen Schriften Israels, unser Altes Testament.",
+"r": "2. Timotheus 3,16",
+"books": [
+40,
+41,
+42,
+43,
+44,
+45,
+46,
+48,
+54,
+55,
+59,
+60,
+61
+]
+},
+{
+"w": "in Sprachen reden",
+"f": [
+"in Sprachen"
+],
+"d": "Eine Gabe des Heiligen Geistes: in einer Sprache beten oder reden, die man nicht gelernt hat.",
+"r": "1. Korinther 14,18",
+"books": [
+44,
+46
+]
+},
+{
+"w": "weissagen / prophetisch reden",
+"f": [
+"prophetisch",
+"weissagen",
+"weissage",
+"geweissagt",
+"weissagten",
+"weissagt",
+"weissagte",
+"weissagst"
+],
+"d": "Weitergeben, was Gott einem zeigt. Das kann ermutigen, trösten, warnen oder die Zukunft betreffen.",
+"r": "1. Korinther 14,3"
+},
+{
+"w": "Diakon",
+"f": [
+"Diakone",
+"Diakonen"
+],
+"d": "«Diener»: jemand, der in der Gemeinde praktisch hilft und Verantwortung trägt.",
+"r": "1. Timotheus 3,8"
+},
+{
+"w": "Evangelist",
+"f": [
+"Evangelisten"
+],
+"d": "Jemand, der die gute Nachricht an neue Orte bringt.",
+"r": "Apostelgeschichte 21,8"
+},
+{
+"w": "Hebräer",
+"f": [
+"Hebräer",
+"Hebräern"
+],
+"d": "Ein anderes Wort für die Israeliten, vor allem, wenn Fremde von ihnen reden.",
+"r": "Jona 1,9"
+},
+{
+"w": "Nichtjuden",
+"f": [
+"Nichtjuden"
+],
+"d": "Alle Menschen, die nicht zum jüdischen Volk gehören. Andere Bibeln sagen «Heiden».",
+"r": "Apostelgeschichte 10,45"
+},
+{
+"w": "Heiden",
+"f": [
+"Heiden"
+],
+"d": "Menschen aus anderen Völkern, die den Gott Israels nicht kennen.",
+"r": "Matthäus 6,7"
+},
+{
+"w": "Proselyten",
+"f": [
+"Proselyten"
+],
+"d": "Nichtjuden, die den jüdischen Glauben angenommen haben.",
+"r": "Apostelgeschichte 2,11"
+},
+{
+"w": "Philister",
+"f": [
+"Philister",
+"Philistern",
+"Philisters"
+],
+"d": "Ein Volk an der Küste, lange Zeit Feinde Israels. Goliat war einer von ihnen.",
+"r": "1. Samuel 17,4"
+},
+{
+"w": "Chaldäer",
+"f": [
+"Chaldäer",
+"Chaldäern",
+"Chaldäers"
+],
+"d": "Das Volk von Babel. Es zerstörte Jerusalem und den Tempel.",
+"r": "2. Könige 25,4"
+},
+{
+"w": "Sippe",
+"f": [
+"Sippen",
+"Sippe"
+],
+"d": "Eine grosse Verwandtschaft: mehrere Familien mit demselben Vorfahren.",
+"r": "4. Mose 1,2"
+},
+{
+"w": "Richter",
+"f": [
+"Richter"
+],
+"d": "Im Buch Richter: Menschen, die Gott schickte, um Israel zu retten und zu leiten.",
+"r": "Richter 2,16",
+"books": [
+7
+]
+},
+{
+"w": "Seher",
+"f": [
+"Seher",
+"Sehers"
+],
+"d": "Ein älteres Wort für Prophet: Gott lässt ihn Dinge sehen.",
+"r": "1. Samuel 9,9"
+},
+{
+"w": "Pharao",
+"f": [
+"Pharao",
+"Pharaos"
+],
+"d": "Titel der Könige von Ägypten.",
+"r": "2. Mose 5,1"
+},
+{
+"w": "Statthalter",
+"f": [
+"Statthalter",
+"Statthalters",
+"Statthaltern"
+],
+"d": "Er regiert ein Gebiet für einen König oder Kaiser.",
+"r": "Matthäus 27,2"
+},
+{
+"w": "Satrap",
+"f": [
+"Satrapen"
+],
+"d": "Statthalter im Reich der Perser.",
+"r": "Daniel 6,1"
+},
+{
+"w": "Kaiser",
+"f": [
+"Kaiser",
+"Kaisers"
+],
+"d": "Der oberste Herrscher des Römischen Reiches.",
+"r": "Matthäus 22,21"
+},
+{
+"w": "Hauptmann",
+"f": [
+"Hauptmann",
+"Hauptmanns"
+],
+"d": "Römischer Offizier über etwa 100 Soldaten.",
+"r": "Matthäus 8,5",
+"books": [
+40,
+41,
+42,
+44
+]
+},
+{
+"w": "Legion",
+"f": [
+"Legion"
+],
+"d": "Die grösste Einheit im römischen Heer, etwa 6000 Mann. Auch ein Bild für «sehr viele».",
+"r": "Markus 5,9"
+},
+{
+"w": "Zelot",
+"f": [
+"Zelot",
+"Zeloten"
+],
+"d": "«Eiferer»: jemand, der sehr leidenschaftlich für Gottes Gesetz eintrat. So hiess auch eine jüdische Gruppe gegen die Römer.",
+"r": "Lukas 6,15"
+},
+{
+"w": "Eunuch",
+"f": [
+"Eunuch",
+"Eunuchen"
+],
+"d": "Ein kastrierter Mann, oft Diener an einem Königshof.",
+"r": "Jesaja 56,3"
+},
+{
+"w": "Nebenfrau",
+"f": [
+"Nebenfrau",
+"Nebenfrauen"
+],
+"d": "Eine Frau, die zu einem Mann gehörte, aber weniger Rechte hatte als seine Ehefrau.",
+"r": "Richter 19,1"
+},
+{
+"w": "Nikolaiten",
+"f": [
+"Nikolaiten"
+],
+"d": "Eine Gruppe mit falscher Lehre in den ersten Gemeinden.",
+"r": "Offenbarung 2,6"
+},
+{
+"w": "Serafim",
+"f": [
+"Serafim"
+],
+"d": "Himmlische Wesen mit sechs Flügeln bei Gottes Thron.",
+"r": "Jesaja 6,2"
+},
+{
+"w": "Erzengel",
+"f": [
+"Erzengels",
+"Erzengel"
+],
+"d": "Ein Anführer der Engel, zum Beispiel Michael.",
+"r": "Judas 1,9"
+},
+{
+"w": "besessen",
+"f": [
+"besessen",
+"Besessenen",
+"Besessene"
+],
+"d": "Von einem bösen Geist beherrscht.",
+"r": "Matthäus 8,16",
+"books": [
+40,
+41,
+42,
+43,
+44
+]
+},
+{
+"w": "Beelzebul",
+"f": [
+"Beelzebul"
+],
+"d": "Ein Name für den Satan als Anführer der Dämonen.",
+"r": "Matthäus 12,24"
+},
+{
+"w": "Leviatan",
+"f": [
+"Leviatan"
+],
+"d": "Ein gewaltiges Meerestier. Es steht auch für böse Mächte, die nur Gott besiegen kann.",
+"r": "Jesaja 27,1"
+},
+{
+"w": "Astarte",
+"f": [
+"Astarten",
+"Astarte"
+],
+"d": "Eine falsche Göttin der Kanaaniter, oft zusammen mit Baal verehrt.",
+"r": "Richter 2,13"
+},
+{
+"w": "Moloch",
+"f": [
+"Moloch"
+],
+"d": "Ein Götze der Ammoniter. Ihm wurden sogar Kinder geopfert.",
+"r": "3. Mose 18,21"
+},
+{
+"w": "Milkom",
+"f": [
+"Milkom"
+],
+"d": "Ein Götze der Ammoniter.",
+"r": "1. Könige 11,5"
+},
+{
+"w": "Kemosch",
+"f": [
+"Kemosch"
+],
+"d": "Der Götze der Moabiter.",
+"r": "1. Könige 11,7"
+},
+{
+"w": "Dagon",
+"f": [
+"Dagons",
+"Dagon"
+],
+"d": "Ein Götze der Philister.",
+"r": "1. Samuel 5,2",
+"books": [
+7,
+9,
+13
+]
+},
+{
+"w": "Artemis",
+"f": [
+"Artemis"
+],
+"d": "Eine griechische Göttin. Ihr Tempel stand in Ephesus.",
+"r": "Apostelgeschichte 19,24"
+},
+{
+"w": "Höhenheiligtümer",
+"f": [
+"Höhenheiligtümer",
+"Höhenheiligtümern"
+],
+"d": "Plätze auf Hügeln, an denen geopfert wurde, oft für Götzen.",
+"r": "1. Könige 12,31"
+},
+{
+"w": "Hausgötter",
+"f": [
+"Hausgötter"
+],
+"d": "Kleine Götzenfiguren, die man zu Hause hatte.",
+"r": "1. Mose 31,19"
+},
+{
+"w": "Totenbeschwörer",
+"f": [
+"Totenbeschwörer"
+],
+"d": "Jemand, der Tote befragen will. Gott hat das verboten.",
+"r": "3. Mose 19,31"
+},
+{
+"w": "Wahrsager",
+"f": [
+"Wahrsager",
+"Wahrsagern"
+],
+"d": "Jemand, der die Zukunft mit verbotenen Mitteln erfahren will.",
+"r": "5. Mose 18,14"
+},
+{
+"w": "Götzenopferfleisch",
+"f": [
+"Götzenopferfleisch"
+],
+"d": "Fleisch von Tieren, die für Götzen geopfert wurden.",
+"r": "1. Korinther 8,4"
+},
+{
+"w": "Babel",
+"f": [
+"Babel",
+"Babels"
+],
+"d": "Hauptstadt eines grossen Reiches im heutigen Irak. Dorthin wurde Juda verschleppt.",
+"r": "2. Könige 24,15"
+},
+{
+"w": "Babylon",
+"f": [
+"Babylon"
+],
+"d": "Griechischer Name für Babel. In der Offenbarung ein Bild für die Macht, die gegen Gott kämpft.",
+"r": "Offenbarung 18,2",
+"books": [
+40,
+44,
+60,
+66
+]
+},
+{
+"w": "Schilfmeer",
+"f": [
+"Schilfmeer",
+"Schilfmeers"
+],
+"d": "Das Meer, durch das Gott Israel aus Ägypten führte. Andere Bibeln sagen «Rotes Meer».",
+"r": "2. Mose 15,4"
+},
+{
+"w": "Negev",
+"f": [
+"Negev"
+],
+"d": "Trockenes Gebiet im Süden von Israel.",
+"r": "1. Mose 12,9"
+},
+{
+"w": "Ölberg",
+"f": [
+"Ölberg"
+],
+"d": "Ein Hügel im Osten von Jerusalem. Von dort kehrte Jesus in den Himmel zurück.",
+"r": "Apostelgeschichte 1,12"
+},
+{
+"w": "Areopag",
+"f": [
+"Areopag",
+"Areopags"
+],
+"d": "Ein Hügel in Athen und der Rat, der dort tagte.",
+"r": "Apostelgeschichte 17,19"
+},
+{
+"w": "Joch",
+"f": [
+"Joch",
+"Jochs"
+],
+"d": "Ein Holzbalken, mit dem Ochsen einen Wagen oder Pflug ziehen. Oft ein Bild für Last oder Herrschaft.",
+"r": "Matthäus 11,29"
+},
+{
+"w": "Tenne",
+"f": [
+"Tenne",
+"Tennen"
+],
+"d": "Ein fester, flacher Platz, auf dem man die Körner vom Stroh trennte.",
+"r": "Rut 3,2"
+},
+{
+"w": "Spreu",
+"f": [
+"Spreu"
+],
+"d": "Hüllen und Halme, die beim Dreschen übrig bleiben. Der Wind bläst sie weg.",
+"r": "Psalm 1,4"
+},
+{
+"w": "Kelter",
+"f": [
+"Kelter",
+"Keltern"
+],
+"d": "Ein Becken, in dem man Trauben mit den Füssen auspresste.",
+"r": "Jesaja 63,3"
+},
+{
+"w": "Zisterne",
+"f": [
+"Zisterne",
+"Zisternen"
+],
+"d": "Ein in den Boden gehauener Behälter für Regenwasser.",
+"r": "1. Mose 37,22"
+},
+{
+"w": "Schofar",
+"f": [
+"Schofar",
+"Schofars",
+"Schofarhörner",
+"Schofarhörnern",
+"Schofarbläser"
+],
+"d": "Ein Horn vom Widder, das man wie eine Trompete blies.",
+"r": "Josua 6,4"
+},
+{
+"w": "Siegel",
+"f": [
+"Siegel"
+],
+"d": "Ein Stempel in Wachs oder Ton. Er zeigt, wem etwas gehört, und dass es echt ist.",
+"r": "Offenbarung 6,3",
+"books": [
+1,
+11,
+18,
+22,
+23,
+24,
+27,
+45,
+46,
+47,
+49,
+55,
+66
+]
+},
+{
+"w": "Zepter",
+"f": [
+"Zepter",
+"Zepters"
+],
+"d": "Der Stab eines Königs, Zeichen seiner Macht.",
+"r": "1. Mose 49,10"
+},
+{
+"w": "Purpur",
+"f": [
+"Purpur"
+],
+"d": "Teurer Stoff in Rot oder Violett, oft für Könige und Reiche.",
+"r": "Sprüche 31,22"
+},
+{
+"w": "Karmesin",
+"f": [
+"Karmesin"
+],
+"d": "Leuchtend rote Farbe.",
+"r": "2. Mose 25,4"
+},
+{
+"w": "Myrrhe",
+"f": [
+"Myrrhe"
+],
+"d": "Duftendes, teures Harz, für Salböl und für Begräbnisse.",
+"r": "Matthäus 2,11"
+},
+{
+"w": "Narde",
+"f": [
+"Nardenöl",
+"Narden"
+],
+"d": "Sehr teures, duftendes Öl aus einer Pflanze.",
+"r": "Johannes 12,3"
+},
+{
+"w": "Wermut",
+"f": [
+"Wermut"
+],
+"d": "Eine sehr bittere Pflanze. Bild für Leid.",
+"r": "Offenbarung 8,11"
+},
+{
+"w": "Trauergewand",
+"f": [
+"Trauergewand",
+"Trauergewänder",
+"Trauergewändern"
+],
+"d": "Grober Stoff, den man trug, wenn man traurig war oder etwas bereute.",
+"r": "1. Mose 37,34"
+},
+{
+"w": "Totenklage",
+"f": [
+"Totenklage"
+],
+"d": "Lautes Weinen und Klagen um einen Toten.",
+"r": "2. Samuel 3,31"
+},
+{
+"w": "Geschlechtsregister",
+"f": [
+"Geschlechtsregister",
+"Geschlechtsregistern"
+],
+"d": "Liste der Vorfahren einer Familie.",
+"r": "1. Chronik 9,1"
+},
+{
+"w": "Talente",
+"f": [
+"Talente",
+"Talent",
+"Talenten"
+],
+"d": "Eine sehr grosse Menge Geld, viele Jahreslöhne.",
+"r": "Matthäus 25,15",
+"books": [
+40
+]
+},
+{
+"w": "Steinmal",
+"f": [
+"Steinmal",
+"Steinmale"
+],
+"d": "Ein aufgestellter Stein zur Erinnerung oder zur Verehrung, manchmal für Götzen.",
+"r": "1. Mose 28,18"
+},
+{
+"w": "Fronarbeit",
+"f": [
+"Fronarbeit"
+],
+"d": "Arbeit, zu der man gezwungen wird.",
+"r": "1. Könige 5,13"
 }
 ]
