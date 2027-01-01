@@ -15,7 +15,19 @@ Static website for **back2church.org**: landing page, Good News & Truth app link
   - Text that is already a link or code is left alone. Names that are also everyday words (Job, Mark, John, Lukas, Rut, …) are only linked with a verse, so prose like "Mark my words" stays plain.
 - Full list of what the site needs from Notion: Notion page "Notion dependencies – website, app & automations" (back2church Dashboard).
 - Contacts, Tasks, Meetings, Events, drafts and private fields (Email, Mobile, Address, Birthdate) are never exported. Pages titled "…template…" are skipped.
-- To publish a teaching: set its Status to **Published** in Notion. It appears after the next hourly run (or run the workflow manually: Actions → "Sync Notion wiki & deploy" → Run workflow).
+- To publish a teaching: set its Status to **Published** in Notion. With the automatic update below it appears within about 5 minutes. Without it, after the next scheduled run (GitHub often delays these by hours), or run the workflow manually: Actions → "Sync Notion wiki & deploy" → Run workflow.
+
+## Automatic update after a Notion change
+`worker/notion-watch.js` is a Cloudflare Worker (free plan). Every 5 minutes it checks whether anything in the B2C master database was edited since the last build, and only then starts the workflow. It pauses from Friday 18:00 to Saturday 18:00 (`PAUSE_ON_SABBATH`). The Mac can be off. The scheduled GitHub run stays as a backup and also picks up deleted pages.
+
+One-time setup:
+1. **GitHub token:** https://github.com/settings/personal-access-tokens/new → name "back2church notion watch", expiry 1 year, "Only select repositories" → `back2church/website`, Repository permissions → **Actions: Read and write**. Copy the token.
+2. **Notion secret:** the one of the integration "back2church website" (https://www.notion.so/profile/integrations).
+3. **Cloudflare:** https://dash.cloudflare.com → Workers & Pages → Create → Worker → name `notion-watch` → Deploy → Edit code → replace everything with `worker/notion-watch.js` → Deploy.
+4. Worker → Settings → Variables and Secrets → add the **secrets** `NOTION_TOKEN` and `GITHUB_TOKEN`.
+5. Worker → Settings → Triggers → add the Cron Trigger `*/5 * * * *`.
+
+Test: edit a published entry in Notion. Within 5 minutes a run appears under Actions. Errors show in the Worker's logs. Renew the GitHub token before it expires. Never put either secret in the repository.
 
 ## Bible reader (NDÜ)
 - `bibel/index.html` is the reader for the "Neue Deutsche Übersetzung" (back2church.org/bibel/). It reads one JSON file per book from `bibel/data/`.

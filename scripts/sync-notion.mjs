@@ -216,6 +216,8 @@ async function propValue(p) {
 const stripHtml = h => h.replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ').replace(/\s+/g, ' ').trim();
 
 async function main() {
+  // Taken before reading Notion, so an edit made during the build triggers another one (worker/notion-watch.js).
+  const generated = new Date().toISOString();
   await rm(path.join(OUT_DIR, 'media'), { recursive: true, force: true });
   await mkdir(path.join(OUT_DIR, 'media'), { recursive: true });
   await mkdir(path.join(OUT_DIR, 'data'), { recursive: true });
@@ -267,7 +269,7 @@ async function main() {
   }
   entries.sort((a, b) => a.title.localeCompare(b.title));
   await writeFile(path.join(OUT_DIR, 'data', 'wiki.json'),
-    JSON.stringify({ generated: new Date().toISOString(), count: entries.length, entries }));
+    JSON.stringify({ generated, count: entries.length, entries }));
   console.log(`\nExported ${entries.length} public entries, ${mediaCount} media files.`);
 }
 
