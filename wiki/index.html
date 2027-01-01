@@ -135,6 +135,7 @@ try{var s=localStorage,d=document.documentElement;if((s.getItem('b2c-theme')||s.
     data = j.entries.map(e => {
       const tags = [].concat(e.props.Tags||[], e.props['Lesson type']||[], e.props.Series||[]);
       const media = [].concat(e.props['Media type']||[]);
+      if (e.props['Entry type'] === 'Ressources') e.props['Entry type'] = 'Resources';   // older spelling
       return {...e, tags, media, _lang: entryLang(e.props.Language), _t: fold(e.title), _k: fold(tags.concat(media).join(' ')), _x: fold(e.text)};
     });
     renderChips(); renderSeries(); route();
@@ -146,7 +147,11 @@ try{var s=localStorage,d=document.documentElement;if((s.getItem('b2c-theme')||s.
     const ORDER = ['Teaching','Sermon','Resources']; types.sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b));
     $chips.innerHTML = [null, ...types].map(ty =>
       `<button class="chip" type="button" data-ty="${esc(ty||'')}" aria-pressed="${typeFilter===ty}">${ty ? esc(t('groups')[ty] || ty) : t('all')} (${ty ? langData().filter(e => e.props['Entry type'] === ty).length : langData().length})</button>`).join('');
-    $chips.querySelectorAll('.chip').forEach(b => b.onclick = () => { typeFilter = b.dataset.ty || null; renderChips(); search(); });
+    $chips.querySelectorAll('.chip').forEach(b => b.onclick = () => {
+      typeFilter = b.dataset.ty || null;
+      history.replaceState(null, '', typeFilter === 'Teaching' ? '#teachings' : typeFilter === 'Resources' ? '#resources' : location.pathname);
+      site.current(); renderChips(); search();
+    });
   }
 
   function score(e, terms){
@@ -229,8 +234,13 @@ try{var s=localStorage,d=document.documentElement;if((s.getItem('b2c-theme')||s.
 
   function route(){
     const m = location.hash.match(/^#(?:wiki\/)?([0-9a-f]{32})$/);
-    if (m && data.length) showEntry(m[1]);
-    else { $entry.hidden = true; $search.hidden = false; if (data.length) search(); }
+    if (m && data.length) { showEntry(m[1]); return; }
+    // the header links "Search", "Teachings" and "Resources"
+    const h = location.hash, view = h === '#teachings' ? 'Teaching' : h === '#resources' ? 'Resources' : h === '#search' ? null : undefined;
+    if (view !== undefined) { typeFilter = view; $q.value = ''; }
+    $entry.hidden = true; $search.hidden = false;
+    if (data.length) { renderChips(); search(); }
+    if (h === '#search') $q.focus();
   }
   window.addEventListener('hashchange', route);
   window.addEventListener('popstate', route);
@@ -314,7 +324,7 @@ try{var s=localStorage,d=document.documentElement;if((s.getItem('b2c-theme')||s.
   addEventListener('hashchange', hideTip);
   addEventListener('resize', hideTip);
 
-  site.init({ root:'../', page:'wiki', text:T, onLang(){ typeFilter = null; renderChips(); renderSeries(); route(); } });
+  site.init({ root:'../', page:'wiki', text:T, onLang(){ renderChips(); renderSeries(); route(); } });
 })();
 </script>
 </body>
