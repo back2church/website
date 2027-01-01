@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unsere Apps – back2church</title>
+<meta name="description" content="Lobpreis-Player, Gospel-App, NDÜ Bibel und Wiki von back2church.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../assets/logo.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/icon-192.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="back2church">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+/* before the first paint, so a light page never flashes dark */
+try{var s=localStorage,d=document.documentElement;if((s.getItem('b2c-theme')||s.getItem('ndue-theme'))==='light')d.dataset.theme='light';d.dataset.size=s.getItem('b2c-size')||'m'}catch(e){}
+</script>
+</head>
+<body>
+<header class="site"></header>
+<main>
+  <div class="wrap page-head">
+    <p class="label">Apps</p>
+    <h1 data-i18n="h"></h1>
+    <p class="lead" data-i18n="lead"></p>
+    <div class="app-grid">
+      <article class="app-card" id="worship">
+        <div class="top"><img src="../assets/apps/worship.png" alt="" width="64" height="64"><h2>Praise Songs with Subs</h2></div>
+        <p data-i18n="worshipText"></p>
+        <ul data-list="worshipList"></ul>
+        <div class="cta"><a class="btn" href="https://back2church.github.io/praise-songs-with-subs/" target="_blank" rel="noopener" data-i18n="openExt"></a></div>
+      </article>
+      <article class="app-card" id="gospel">
+        <div class="top"><img src="../assets/apps/gospel.png" alt="" width="64" height="64"><h2>Good News &amp; Truth</h2></div>
+        <p data-i18n="gospelText"></p>
+        <ul data-list="gospelList"></ul>
+        <div class="cta"><a class="btn app-link" href="https://gospel.back2church.org/?lang=de" target="_blank" rel="noopener" data-i18n="openExt"></a></div>
+      </article>
+      <article class="app-card" id="bible">
+        <div class="top"><img src="../assets/apps/bible.png" alt="" width="64" height="64"><h2>NDÜ Bibel</h2></div>
+        <p data-i18n="bibleText"></p>
+        <ul data-list="bibleList"></ul>
+        <div class="cta"><a class="btn" href="../bibel/" data-i18n="open"></a></div>
+      </article>
+      <article class="app-card" id="wiki">
+        <div class="top"><img src="../assets/apps/wiki.png" alt="" width="64" height="64"><h2>back2church Wiki</h2></div>
+        <p data-i18n="wikiText"></p>
+        <ul data-list="wikiList"></ul>
+        <div class="cta"><a class="btn" href="../wiki/" data-i18n="open"></a></div>
+      </article>
+    </div>
+    <h2 class="sub" data-i18n="howTitle"></h2>
+    <p class="lead" data-i18n="howLead"></p>
+      <details class="how"><summary data-i18n="iosT"></summary><p data-i18n="iosP"></p></details>
+      <details class="how"><summary data-i18n="androidT"></summary><p data-i18n="androidP"></p></details>
+      <details class="how"><summary data-i18n="deskT"></summary><p data-i18n="deskP"></p></details>
+  </div>
+</main>
+<footer class="site"></footer>
+
+<script src="../assets/site.js"></script>
+<script>
+(() => {
+  const T = {
+ "de": {
+  "doc": "Unsere Apps – back2church",
+  "h": "Unsere Apps",
+  "lead": "Vier Werkzeuge für Lobpreis, Evangelisation, Bibellesen und Lehre. Alle gratis.",
+  "open": "Öffnen →",
+  "openExt": "Öffnen ↗",
+  "howTitle": "So installierst du eine App",
+  "howLead": "Öffne zuerst die App, die du möchtest. Jede bekommt ihr eigenes Symbol auf deinem Gerät.",
+  "iosT": "iPhone und iPad",
+  "iosP": "Öffne die App in Safari, tippe auf Teilen (□↑) und dann auf «Zum Home-Bildschirm».",
+  "androidT": "Android",
+  "androidP": "Öffne die App in Chrome, tippe auf das Menü (⋮) und dann auf «App installieren» oder «Zum Startbildschirm hinzufügen».",
+  "deskT": "Computer",
+  "deskP": "In Chrome oder Edge: Klicke auf das Installieren-Symbol in der Adresszeile. In Safari auf dem Mac: «Ablage», dann «Zum Dock hinzufügen».",
+  "worshipText": "Lobpreis-Videos mit Liedtext zum Mitsingen und Folien für den Live-Lobpreis.",
+  "worshipList": [
+   "Liedersammlung mit Import und Export",
+   "Liedtexte gross, auch im Vollbild",
+   "Sets für den Gottesdienst zusammenstellen"
+  ],
+  "gospelText": "Das Evangelium klar und biblisch erklärt, zum Weitergeben.",
+  "gospelList": [
+   "Antworten auf häufige Glaubensfragen",
+   "Viele Sprachen",
+   "Für Gespräche unterwegs"
+  ],
+  "bibleText": "Die Neue Deutsche Übersetzung (NDÜ): nah am Grundtext, in heutigem Deutsch. Noch in Arbeit und Überprüfung.",
+  "bibleList": [
+   "Ruhiger Lesemodus, «Nur Text»",
+   "Übersetzernotizen und Worterklärungen",
+   "Schrift, Grösse, hell oder dunkel"
+  ],
+  "wikiText": "Unsere Lehren, Predigten und empfohlenen Ressourcen an einem Ort.",
+  "wikiList": [
+   "Volltextsuche",
+   "Filter nach Lehren, Predigten, Ressourcen",
+   "Deutsch und Englisch"
+  ]
+ },
+ "en": {
+  "doc": "Our apps – back2church",
+  "h": "Our apps",
+  "lead": "Four tools for worship, sharing the Gospel, reading the Bible and teaching. All free.",
+  "open": "Open →",
+  "openExt": "Open ↗",
+  "howTitle": "How to install an app",
+  "howLead": "Open the app you want first. Each one gets its own icon on your device.",
+  "iosT": "iPhone and iPad",
+  "iosP": "Open the app in Safari, tap Share (□↑), then “Add to Home Screen”.",
+  "androidT": "Android",
+  "androidP": "Open the app in Chrome, tap the menu (⋮), then “Install app” or “Add to Home screen”.",
+  "deskT": "Computer",
+  "deskP": "In Chrome or Edge, click the install icon in the address bar. In Safari on a Mac, choose “File”, then “Add to Dock”.",
+  "worshipText": "Worship videos with sing-along lyrics and slides for live worship.",
+  "worshipList": [
+   "Song collection with import and export",
+   "Large lyrics, also full screen",
+   "Build sets for a service"
+  ],
+  "gospelText": "The Gospel explained clearly and biblically, made for sharing.",
+  "gospelList": [
+   "Answers to common questions of faith",
+   "Many languages",
+   "For conversations on the go"
+  ],
+  "bibleText": "The Neue Deutsche Übersetzung (NDÜ), our German translation close to the original text. Still in progress and under review.",
+  "bibleList": [
+   "Quiet reading mode",
+   "Translator notes and word explanations",
+   "Font, size, light or dark"
+  ],
+  "wikiText": "Our teachings, sermons and recommended resources in one place.",
+  "wikiList": [
+   "Full-text search",
+   "Filter by teachings, sermons, resources",
+   "German and English"
+  ]
+ }
+};
+  site.init({ root:'../', page:'apps', text:T, onLang(){
+    document.title = site.t('doc');
+    document.querySelectorAll('[data-list]').forEach(u => u.innerHTML = site.t(u.dataset.list).map(x => `<li>${site.esc(x)}</li>`).join(''));
+  } });
+})();
+</script>
+</body>
+</html>

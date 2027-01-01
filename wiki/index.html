@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>back2church Wiki</title>
+<meta name="description" content="Lehren, Predigten und Ressourcen von back2church. Teachings, sermons and resources.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../assets/logo.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apps/wiki.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="b2c Wiki">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+/* before the first paint, so a light page never flashes dark */
+try{var s=localStorage,d=document.documentElement;if((s.getItem('b2c-theme')||s.getItem('ndue-theme'))==='light')d.dataset.theme='light';d.dataset.size=s.getItem('b2c-size')||'m'}catch(e){}
+</script>
+</head>
+<body>
+<header class="site"></header>
+<main>
+  <div class="wrap page-head">
+    <div id="wikiSearch">
+      <p class="label">Wiki</p>
+      <h1>back2church Wiki</h1>
+      <p class="lead" data-i18n="wikiLead"></p>
+      <div class="search-wrap">
+        <label class="field-label" for="q" data-i18n="searchLabel"></label>
+        <div class="search">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="search" autocomplete="off" spellcheck="false" data-i18n-ph="searchPh">
+        </div>
+        <div class="chips" id="chips"></div>
+      </div>
+      <div class="series" id="series">
+        <div class="series-head">
+          <h2 class="series-title" data-i18n="seriesTitle"></h2>
+          <span class="series-count" id="seriesCount"></span>
+        </div>
+        <p class="series-sub" data-i18n="seriesSub"></p>
+        <ol class="series-list" id="seriesList"></ol>
+      </div>
+      <p class="meta" id="meta" aria-live="polite"></p>
+      <ul class="results" id="results"></ul>
+    </div>
+    <div id="entry" hidden></div>
+  </div>
+</main>
+<footer class="site"></footer>
+
+<script src="../bibel/numbering.js"></script>
+<script src="../assets/site.js"></script>
+<script>
+(() => {
+  const T = {
+    de: {
+      seriesTitle:'Fundament des Glaubens', seriesSub:'Die Grundlagen des christlichen Glaubens – Schritt für Schritt.',
+      seriesCount:n=>`${n} ${n===1?'Lektion':'Lektionen'}`, seriesEmpty:'Die ersten Lektionen erscheinen hier in Kürze.', overview:'Übersicht',
+      wikiLead:'Durchsuche Lehren, Predigten und empfohlene Ressourcen. Wähle einen Treffer, um den Eintrag zu lesen.',
+      searchLabel:'Suchbegriff', searchPh:'z. B. Glaube, Gemeinde, Schöpfung …', all:'Alle', showAll:'Alle Einträge anzeigen',
+      hint:n=>`${n} ${n===1?'Eintrag':'Einträge'} – gib einen Suchbegriff ein.`, found:n=>n===1?'1 Treffer':`${n} Treffer`,
+      none:'Keine Treffer. Versuche einen anderen Begriff oder Filter.',
+      noLang:'Noch keine deutschen Einträge vorhanden. Wechsle auf EN für englische Einträge.',
+      back:'← Zurück zur Suche', open:'Website öffnen ↗', details:'Details', related:'Ähnliche Einträge',
+      fType:'Typ', fLang:'Sprache', fMedia:'Medium', fSeries:'Serie', fLink:'Link',
+      noBody:'Für diesen Eintrag gibt es noch keinen Text. Nutze den Link oben, um die Ressource zu öffnen.',
+      loadErr:'Das Wiki konnte nicht geladen werden.', langName:{de:'Deutsch',en:'Englisch'},
+      types:{'Teaching':'Lehre','Sermon':'Predigt','Ressources':'Ressource','Resources':'Ressource'},
+      all:'Alle', groups:{Teaching:'Lehren',Sermon:'Predigten',Resources:'Ressourcen'},
+      wikiLead:'Unsere Lehren, Predigten und empfohlenen Ressourcen. Suche oder wähle einen Eintrag.',
+      total:n=>`${n} ${n===1?'Eintrag':'Einträge'}`, none:'Keine Treffer. Versuche einen anderen Begriff oder Filter.',
+      noLang:'Noch keine deutschen Einträge vorhanden. Wechsle in den Einstellungen auf English.', back:'← Zum Wiki' },
+    en: {
+      seriesTitle:'Faith Foundations', seriesSub:'The foundations of the Christian faith – step by step.',
+      seriesCount:n=>`${n} ${n===1?'lesson':'lessons'}`, seriesEmpty:'The first lessons will appear here soon.', overview:'Overview',
+      wikiLead:'Search teachings, sermons and recommended resources. Pick a match to read the entry.',
+      searchLabel:'Search term', searchPh:'e.g. faith, church, creation …', all:'All', showAll:'Show all entries',
+      hint:n=>`${n} ${n===1?'entry':'entries'} – type to search.`, found:n=>n===1?'1 match':`${n} matches`,
+      none:'No matches. Try another term or filter.',
+      noLang:'No English entries yet. Switch to DE for German entries.',
+      back:'← Back to search', open:'Open website ↗', details:'Details', related:'Related entries',
+      fType:'Type', fLang:'Language', fMedia:'Medium', fSeries:'Series', fLink:'Link',
+      noBody:'No text for this entry yet. Use the link above to open the resource.',
+      loadErr:'The wiki could not be loaded.', langName:{de:'German',en:'English'},
+      types:{'Teaching':'Teaching','Sermon':'Sermon','Ressources':'Resource','Resources':'Resource'},
+      all:'All', groups:{Teaching:'Teachings',Sermon:'Sermons',Resources:'Resources'},
+      wikiLead:'Our teachings, sermons and recommended resources. Search or pick an entry.',
+      total:n=>`${n} ${n===1?'entry':'entries'}`, none:'No matches. Try another term or filter.',
+      noLang:'No English entries yet. Switch to Deutsch in the settings.', back:'← To the wiki' }
+  };
+
+  const t = site.t, esc = site.esc;
+  let data = [], typeFilter = null;
+
+  /* ---------- wiki data ---------- */
+  const $q = document.getElementById('q'), $res = document.getElementById('results'),
+        $meta = document.getElementById('meta'), $chips = document.getElementById('chips'),
+        $search = document.getElementById('wikiSearch'), $entry = document.getElementById('entry');
+  const fold = s => (s||'').toString().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ß/g,'ss');
+  const typeName = ty => esc(t('types')[ty] || ty || '');
+
+  // Notion "Language" → 'de' | 'en' | null (entries without a recognised language are hidden)
+  function entryLang(v){
+    const vals = [].concat(v||[]).map(fold);
+    if (vals.some(x => /^(de|deu|ger|deutsch|german)/.test(x))) return 'de';
+    if (vals.some(x => /^(en|eng|english|englisch)/.test(x))) return 'en';
+    return null;
+  }
+  const langData = () => data.filter(e => e._lang === site.lang);
+
+  // "Faith Foundations series" list: built from the synced wiki data, so it updates with Notion.
+  const SERIES = 'Faith Foundations series';
+  function renderSeries(){
+    const $l = document.getElementById('seriesList'), $c = document.getElementById('seriesCount');
+    if (!data.length) { $l.innerHTML = ''; $c.textContent = ''; return; }
+    const items = langData().filter(e => [].concat(e.props.Series||[]).includes(SERIES)).map(e => {
+      const m = e.title.match(/^\s*(?:Faith Foundations|Fundament des Glaubens)\s*(\d+)\s*[:.\-–]?\s*(.*)$/i);
+      return { e, n: m ? +m[1] : null, label: m ? (m[2] || e.title) : e.title };
+    }).sort((a,b) => (a.n ?? -1) - (b.n ?? -1) || a.label.localeCompare(b.label));
+    const lessons = items.filter(x => x.n !== null).length;
+    $c.textContent = lessons ? t('seriesCount')(lessons) : '';
+    $l.innerHTML = items.length ? items.map(x => `<li><a href="#${x.e.id}">${x.n !== null
+        ? `<span class="n">${String(x.n).padStart(2,'0')}</span><span>${esc(x.label)}</span>`
+        : `<span class="n">–</span><span><span class="ov">${t('overview')}</span> · ${esc(x.label)}</span>`}</a></li>`).join('')
+      : `<li class="series-empty">${t('seriesEmpty')}</li>`;
+  }
+
+  fetch('../data/wiki.json', {cache:'no-cache'}).then(r => r.json()).then(j => {
+    data = j.entries.map(e => {
+      const tags = [].concat(e.props.Tags||[], e.props['Lesson type']||[], e.props.Series||[]);
+      const media = [].concat(e.props['Media type']||[]);
+      return {...e, tags, media, _lang: entryLang(e.props.Language), _t: fold(e.title), _k: fold(tags.concat(media).join(' ')), _x: fold(e.text)};
+    });
+    renderChips(); renderSeries(); route();
+  }).catch(() => { $meta.textContent = t('loadErr'); });
+
+  function renderChips(){
+    const types = [...new Set(langData().map(e => e.props['Entry type']).filter(Boolean))];
+    if (types.length < 2) { $chips.innerHTML = ''; return; }
+    const ORDER = ['Teaching','Sermon','Resources']; types.sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b));
+    $chips.innerHTML = [null, ...types].map(ty =>
+      `<button class="chip" type="button" data-ty="${esc(ty||'')}" aria-pressed="${typeFilter===ty}">${ty ? esc(t('groups')[ty] || ty) : t('all')} (${ty ? langData().filter(e => e.props['Entry type'] === ty).length : langData().length})</button>`).join('');
+    $chips.querySelectorAll('.chip').forEach(b => b.onclick = () => { typeFilter = b.dataset.ty || null; renderChips(); search(); });
+  }
+
+  function score(e, terms){
+    let s = 0;
+    for (const w of terms){
+      let hit = 0;
+      if (e._t.includes(w)) hit += e._t.startsWith(w) ? 12 : 8;
+      if (e._k.includes(w)) hit += 5;
+      if (e._x.includes(w)) hit += 1 + Math.min(4, e._x.split(w).length - 2);
+      if (!hit) return 0;          // every term must match somewhere
+      s += hit;
+    }
+    return s;
+  }
+
+  function snippet(e, terms){
+    const src = e.text || '';
+    if (!src) return '';
+    const f = fold(src); let i = -1;
+    for (const w of terms){ i = f.indexOf(w); if (i >= 0) break; }
+    if (i < 0) return '';
+    let start = Math.max(0, i - 60), out = src.slice(start, start + 180);
+    out = (start ? '… ' : '') + esc(out) + (start + 180 < src.length ? ' …' : '');
+    for (const w of terms){ if (w.length < 2) continue;
+      out = out.replace(new RegExp('('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'), '<mark>$1</mark>'); }
+    return out;
+  }
+  const tagLine = e => esc(e.media.concat(e.tags).slice(0, 5).join(' · '));
+
+  function search(){
+    const terms = fold($q.value.trim()).split(/\s+/).filter(Boolean);
+    const pool = langData();
+    document.getElementById('series').hidden = !!($q.value.trim() || typeFilter) || !document.getElementById('seriesList').querySelector('a');
+    if (!pool.length){ $res.innerHTML = ''; $meta.textContent = data.length ? t('noLang') : ''; return; }
+    let list = pool.filter(e => !typeFilter || e.props['Entry type'] === typeFilter);
+    if (terms.length) list = list.map(e => [e, score(e, terms)]).filter(x => x[1]).sort((a,b) => b[1]-a[1]).map(x => x[0]);
+    $meta.textContent = list.length ? t(terms.length ? 'found' : 'total')(list.length) : '';
+    $res.innerHTML = list.length ? list.map(e => {
+      const sn = terms.length ? snippet(e, terms) : '';
+      return `<li><a class="card" href="#${e.id}">
+        <span class="t"><span class="tt">${e.icon ? esc(e.icon)+' ' : ''}${esc(e.title)}</span><span class="ts">${sn || tagLine(e)}</span></span>
+        <span class="ty">${typeName(e.props['Entry type'])}</span></a></li>`;
+    }).join('') : `<li class="empty">${t('none')}</li>`;
+  }
+  let timer; $q.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(search, 120); });
+
+  function host(u){ try { return new URL(u).hostname.replace(/^www\./,''); } catch(e){ return u; } }
+
+  function showEntry(id){
+    const e = langData().find(x => x.id === id);
+    if (!e) { history.replaceState(null, '', location.pathname); $entry.hidden = true; $search.hidden = false; search(); return; }
+    const p = e.props, ty = p['Entry type'];
+    const rows = [[t('fType'), typeName(ty)], [t('fLang'), esc(t('langName')[e._lang])],
+      e.media.length && [t('fMedia'), esc(e.media.join(', '))], p.Series && [t('fSeries'), esc([].concat(p.Series).join(', '))],
+      p.URL && [t('fLink'), `<a href="${esc(p.URL)}" target="_blank" rel="noopener">${esc(host(p.URL))}</a>`]].filter(Boolean);
+    const related = langData().filter(x => x.id !== e.id)
+      .map(x => [x, x.tags.filter(g => e.tags.includes(g)).length + (x.props['Entry type'] === ty ? .5 : 0)])
+      .filter(x => x[1] >= 1).sort((a,b) => b[1]-a[1]).slice(0, 3).map(x => x[0]);
+    $entry.innerHTML = `
+      <button class="back" type="button">${t('back')}</button>
+      <div class="entry-grid">
+        <article>
+          <p class="label">${typeName(ty)}</p>
+          <h1>${e.icon ? esc(e.icon)+' ' : ''}${esc(e.title)}</h1>
+          ${e.tags.length ? `<div class="pills">${e.tags.map(x => `<span class="pill">${esc(x)}</span>`).join('')}</div>` : ''}
+          ${p.URL ? `<a class="btn" href="${esc(p.URL)}" target="_blank" rel="noopener">${t('open')}</a>` : ''}
+          ${e.html ? `<div class="body">${e.html.replace(/(href|src)="(bibel|media)\//g, '$1="../$2/')}</div>` : `<div class="box body" style="color:var(--soft)">${t('noBody')}</div>`}
+        </article>
+        <aside>
+          <section class="box"><h2 class="label">${t('details')}</h2><dl>${rows.map(r => `<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('')}</dl></section>
+          ${related.length ? `<section><h2 class="label">${t('related')}</h2><div class="related">${related.map(x =>
+            `<a class="card" href="#${x.id}"><span class="tt">${esc(x.title)}</span><span class="ts">${tagLine(x)}</span></a>`).join('')}</div></section>` : ''}
+        </aside>
+      </div>`;
+    site.drawArrows($entry);
+    $entry.querySelector('.back').onclick = () => { history.pushState(null, '', location.pathname); route(); scrollTo(0, 0); };
+    $search.hidden = true; $entry.hidden = false;
+    scrollTo(0, 0);
+  }
+
+  function route(){
+    const m = location.hash.match(/^#(?:wiki\/)?([0-9a-f]{32})$/);
+    if (m && data.length) showEntry(m[1]);
+    else { $entry.hidden = true; $search.hidden = false; if (data.length) search(); }
+  }
+  window.addEventListener('hashchange', route);
+  window.addEventListener('popstate', route);
+
+  /* ---------- NDÜ verse tooltip ---------- */
+  // Verse numbers are German ones (bibel/numbering.js).
+  // The text comes from the Bible reader's own files, so a revised verse shows up here at once.
+  const tip = document.createElement('div');
+  tip.className = 'vtip'; tip.id = 'vtip'; tip.hidden = true; tip.lang = 'de';
+  tip.setAttribute('role', 'dialog'); tip.setAttribute('aria-label', 'Bibelvers');
+  document.body.append(tip);
+  const files = {};
+  const bible = f => files[f] || (files[f] = fetch('../bibel/data/' + f + '.json', {cache:'no-cache'})
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .catch(e => { delete files[f]; throw e; }));
+  // Same rule as the reader: brackets with translation notes are left out.
+  const clean = s => s.replace(/ ?\[([^\[\]]*)\]/g, (m, x) => /^(,.*|\p{Lu}\p{L}+)$/u.test(x) ? m : '').replace(/\*/g, '');
+  let tipFor = null, showTimer, hideTimer, touched = false;
+
+  function place(a){
+    const r = a.getClientRects()[0] || a.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+    const head = document.querySelector('header').offsetHeight;
+    const below = r.bottom + h + 12 < innerHeight || r.top - head < h + 12;
+    tip.style.left = Math.max(12, Math.min(r.left, document.documentElement.clientWidth - w - 12)) + scrollX + 'px';
+    tip.style.top = (below ? r.bottom + 8 : r.top - h - 8) + scrollY + 'px';
+  }
+  function hideTip(){
+    clearTimeout(showTimer); clearTimeout(hideTimer);
+    if (tipFor) tipFor.removeAttribute('aria-describedby');
+    tipFor = null; tip.hidden = true;
+  }
+  function showTip(a){
+    clearTimeout(showTimer); clearTimeout(hideTimer);
+    if (tipFor === a) return;
+    hideTip(); tipFor = a; a.setAttribute('aria-describedby', 'vtip');
+    const elb = a.nextElementSibling?.querySelector('a.verse-alt');
+    const draw = (body, review) => {
+      if (tipFor !== a) return;
+      tip.innerHTML = `<p class="label">${esc(a.textContent)} · NDÜ${review ? ' · in Überprüfung' : ''}</p><div class="tx">${body}</div>
+        <div class="go"><a href="${esc(a.getAttribute('href'))}" target="_blank" rel="noopener">Im Bibelleser öffnen</a>${
+          elb ? `<a href="${esc(elb.href)}" target="_blank" rel="noopener">ELB03</a>` : ''}<a href="${esc(a.dataset.nlb)}" target="_blank" rel="noopener">NLB</a></div>`;
+      tip.hidden = false; place(a);
+    };
+    draw('<p>Der Vers wird geladen …</p>');
+    Promise.all([bible('index'), bible(a.dataset.b)]).then(([index, book]) => {
+      const out = [], id = a.dataset.b, done = ndueNumbering.index(index).find(x => x.id === id)?.done || [];
+      book = ndueNumbering.book(id, book);
+      let review = false;
+      for (const part of a.dataset.s.split(',')){
+        const [from, to] = part.split('-').map(x => x.split(':').map(Number));
+        for (let c = from[0]; c <= to[0] && book[c]; c++){
+          if (!done.includes(c)) review = true;
+          if (book[c].titles && (c > from[0] || from[1] <= book[c].titles)) out.push(`<p><sup>${book[c].tn}</sup><i>${esc(clean(book[c].t))}</i></p>`);
+          for (const [n, s] of book[c].v)
+            if ((c > from[0] || n >= from[1]) && (c < to[0] || n <= Math.max(to[1], from[1]))) out.push(`<p><sup>${n}</sup>${esc(clean(s))}</p>`);
+        }
+      }
+      draw(out.slice(0, 30).join('') + (out.length > 30 ? '<p>… weiter im Bibelleser</p>' : ''), review);
+    }).catch(() => draw('<p>Der Vers konnte nicht geladen werden.</p>'));
+  }
+  const refAt = e => e.target.closest?.('a.ndue[data-s]');
+  const leave = () => { clearTimeout(showTimer); hideTimer = setTimeout(hideTip, 250); };
+  document.addEventListener('pointerover', e => {
+    if (e.pointerType === 'touch') return;
+    const a = refAt(e);
+    if (a) { clearTimeout(hideTimer); clearTimeout(showTimer); showTimer = setTimeout(() => showTip(a), 150); }
+    else if (tip.contains(e.target)) clearTimeout(hideTimer);
+  });
+  document.addEventListener('pointerout', e => { if (e.pointerType !== 'touch' && (refAt(e) || tip.contains(e.target))) leave(); });
+  document.addEventListener('pointerdown', e => { touched = e.pointerType !== 'mouse'; if (!refAt(e) && !tip.contains(e.target)) hideTip(); });
+  // On a touch screen the first tap shows the verse; the tooltip links lead on.
+  document.addEventListener('click', e => {
+    const a = refAt(e);
+    if (a && touched && e.detail) { e.preventDefault(); showTip(a); }
+  });
+  document.addEventListener('focusin', e => { const a = refAt(e); if (a && !touched) showTip(a); else if (!a && !tip.contains(e.target)) hideTip(); });
+  document.addEventListener('keydown', e => {
+    touched = false;
+    if (e.key === 'Escape' && tipFor) { const a = tipFor, inside = tip.contains(document.activeElement); if (inside) a.focus(); hideTip(); }
+  });
+  addEventListener('hashchange', hideTip);
+  addEventListener('resize', hideTip);
+
+  site.init({ root:'../', page:'wiki', text:T, onLang(){ typeFilter = null; renderChips(); renderSeries(); route(); } });
+})();
+</script>
+</body>
+</html>
