@@ -54,6 +54,9 @@ nav.main{margin-left:auto;display:flex;align-items:center;gap:4px;margin-right:8
 .menu .item{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:52px;padding:8px 16px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--text);text-align:left;text-decoration:none;font:600 15px var(--body);cursor:pointer}
 .menu .item:hover{background:var(--card-hover);color:var(--accent-text)}
 .menu .item[aria-current]::after{content:"●";color:var(--accent);font-size:12px}
+.ib{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:none;color:var(--text);display:inline-flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.ib:hover{background:var(--card);color:var(--accent-text)}
+.ib svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 .appnav{display:none;gap:4px}
 .appnav .ib{border:1px solid var(--line-2)}
 html.standalone .appnav{display:flex}
@@ -254,3 +257,16 @@ a.tool:hover,a.tool:focus-visible{border-color:var(--accent);background:var(--ca
 .nf .cta{justify-content:center}
 .series-title{margin:0;font:700 1.375rem/1.25 var(--head)}
 .page-head .results{max-width:760px}
+
+/* Keep clear of anything the phone draws at the sides, such as the status column of the iPhone Duo.
+   Left and right can differ, so each side is set on its own. Keep this at the end of the file. */
+:root{--safe-l:env(safe-area-inset-left,0px);--safe-r:env(safe-area-inset-right,0px)}
+.wrap{padding-left:max(24px,calc(var(--safe-l) + 16px));padding-right:max(24px,calc(var(--safe-r) + 16px))}
+.bar{padding-left:max(16px,calc(var(--safe-l) + 8px));padding-right:max(16px,calc(var(--safe-r) + 8px))}
+.menu,.panel{right:max(16px,calc(var(--safe-r) + 8px))}
+.ios-hint{left:max(16px,calc(var(--safe-l) + 8px));right:max(16px,calc(var(--safe-r) + 8px))}
+@media (max-width:700px){
+  .bar{padding-left:max(8px,var(--safe-l));padding-right:max(8px,var(--safe-r))}
+  .menu,.panel{right:max(8px,var(--safe-r));max-width:calc(100vw - 16px - var(--safe-l) - var(--safe-r))}
+}
+@media (max-width:640px){.vtip{left:max(12px,var(--safe-l))!important;right:max(12px,var(--safe-r))}}
