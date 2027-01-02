@@ -10,14 +10,17 @@
 <meta property="og:image" content="https://back2church.org/assets/hero.jpg">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="../assets/logo.png" type="image/png">
-<link rel="apple-touch-icon" href="../assets/icon-192.png">
-<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/apps/bible.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NDÜ Bibel">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;1,400&family=Lexend&family=Andika:ital,wght@0,400;1,400&family=Literata:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
 <script>
 /* before the first paint, so a light page never flashes dark */
-try { if (localStorage.getItem('ndue-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+try { if ((localStorage.getItem('b2c-theme') || localStorage.getItem('ndue-theme')) === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
 </script>
 <style>
 :root{
@@ -180,6 +183,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
 #vpNotes li{padding:12px 0;border-top:1px solid var(--line);font-size:16px;overflow-wrap:break-word}
 #vpNotes b{display:block;color:var(--accent);font-size:14px}
 .row{margin-bottom:24px}
+#install{display:flex;width:100%;margin-bottom:12px}
 .row:last-child{margin:0}
 .row>span{display:block;margin-bottom:8px;color:var(--text);font-weight:600;font-size:15px}
 .row>label{display:block;margin-bottom:4px;color:var(--text);font-weight:600;font-size:15px}
@@ -328,6 +332,8 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
       <button type="button" role="switch" class="sw" data-sw="title" data-on="on" data-off="off">Kapiteltitel<i aria-hidden="true"></i></button>
       <button type="button" role="switch" class="sw" data-sw="alt" data-on="on" data-off="off">Alternativen in Klammern<i aria-hidden="true"></i></button>
     </div>
+    <button class="btn" id="install" type="button" hidden>App installieren</button>
+    <p class="hint" id="installHint" hidden>Tippe unten auf «Teilen» (□↑) und dann auf «Zum Home-Bildschirm».</p>
     <button class="btn ghost" id="openInfo" type="button">Über diese Übersetzung</button>
   </div>
 </dialog>
@@ -698,7 +704,10 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
     const k = x.parentNode.dataset.set; set[k] = x.dataset.v; store.set(k, x.dataset.v); keep(apply);
     if (k === 'font') document.fonts.load('19px ' + getComputedStyle(root).getPropertyValue('--font')).then(() => keep(() => {}), () => {}); // the pages change once the font is there
   });
-  const choose = (k, v) => { set[k] = v; store.set(k, v); keep(apply); };
+  const choose = (k, v) => {
+    set[k] = v; store.set(k, v); keep(apply);
+    if (k === 'theme') try { localStorage.setItem('b2c-theme', v); } catch (e) {}   // the website follows
+  };
   $('size').oninput = () => choose('size', $('size').value);
   $('openSet').onclick = () => $('set').showModal();
   $('openInfo').onclick = () => {
@@ -707,6 +716,18 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
     $('set').close(); $('info').showModal();
   };
   apply();
+
+  /* install as its own app */
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('../sw.js').catch(() => {});
+  let installEvent = null;
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvent = e; $('install').hidden = false; });
+  addEventListener('appinstalled', () => { installEvent = null; $('install').hidden = true; });
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  if (!standalone && (/iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1))) $('install').hidden = false;
+  $('install').onclick = async () => {
+    if (!installEvent) { $('installHint').hidden = false; return; }
+    installEvent.prompt(); await installEvent.userChoice; installEvent = null; $('install').hidden = true;
+  };
 
   async function start(){
     try { books = ndueNumbering.index(await json('index.json')); }

@@ -2,6 +2,11 @@
 
 Static website for **back2church.org**: landing page, Good News & Truth app link (gospel.back2church.org) and a searchable wiki fed from the Notion "B2C master database". Hosted free on GitHub Pages.
 
+## Pages
+- `index.html` home, `wiki/` wiki search and list, `apps/` introduction of the apps, `404.html`. Shared: `assets/site.css`, `assets/site.js` (header, "Menu" / "Apps" list with install, "Aa" settings, footer).
+- Installable apps, each with its own `manifest.webmanifest` and icon: website (`/`), Wiki (`/wiki/`), NDÜ Bibel (`/bibel/`). The Gospel app and the worship player live in their own repositories.
+- A new top-level folder must be added to the `cp` line in `.github/workflows/deploy.yml`.
+
 ## How the wiki works
 - `scripts/sync-notion.mjs` runs in GitHub Actions on every push and hourly (at :17).
 - It exports **only** public entries to `data/wiki.json`:
