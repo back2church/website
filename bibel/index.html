@@ -221,6 +221,19 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
   dialog:not(#set,#vp,#def){height:100dvh;border:0;border-radius:0;padding-top:env(safe-area-inset-top)}
   #vp,#def{width:100%;margin:auto 0 0;border-width:1px 0 0;border-radius:16px 16px 0 0;padding-bottom:env(safe-area-inset-bottom)}
 }
+
+/* keep clear of anything the phone draws at the sides, such as the status column of the iPhone Duo */
+:root{--safe-l:env(safe-area-inset-left,0px);--safe-r:env(safe-area-inset-right,0px)}
+.bar{padding-left:max(16px,calc(var(--safe-l) + 8px));padding-right:max(16px,calc(var(--safe-r) + 8px))}
+.mid{padding-left:max(8px,var(--safe-l));padding-right:max(8px,var(--safe-r))}
+.menu{right:max(16px,calc(var(--safe-r) + 8px))}
+main{padding-left:max(24px,calc(var(--safe-l) + 16px));padding-right:max(24px,calc(var(--safe-r) + 16px))}
+#foot{padding-left:max(8px,var(--safe-l));padding-right:max(8px,var(--safe-r))}
+@media(max-width:640px){
+  .bar{padding-left:max(8px,var(--safe-l));padding-right:max(8px,var(--safe-r))}
+  .menu{right:max(8px,var(--safe-r));max-width:calc(100vw - 16px - var(--safe-l) - var(--safe-r))}
+  dialog{padding-left:var(--safe-l);padding-right:var(--safe-r)}
+}
 </style>
 </head>
 <body>
