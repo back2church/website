@@ -39,7 +39,7 @@ try { if ((localStorage.getItem('b2c-theme') || localStorage.getItem('ndue-theme
   --card:#f5f5f5; --card-hover:#ebebeb; --line:#dedede; --line-2:#c4c4c4; --muted:#5f5f5f; --bar:rgba(255,255,255,.95); --mark:rgba(242,107,29,.25); color-scheme:light;
 }
 *{box-sizing:border-box}
-html{scroll-padding-top:84px;overflow-anchor:none}
+html{scroll-padding-top:136px;overflow-anchor:none}
 body{margin:0;background:var(--bg);color:var(--read);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
 [hidden]{display:none!important}
 a{color:var(--accent)}
@@ -49,16 +49,25 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 
 /* top bar */
 header{position:sticky;top:0;z-index:10;background:var(--bar);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
-.bar{max-width:1120px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.side{flex:1;display:flex;align-items:center;gap:4px}
-.side.r{justify-content:flex-end}
+.bar{position:relative;max-width:1120px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:8px}
 .brand{display:flex;align-items:center;gap:12px;min-height:48px;color:var(--text);text-decoration:none;font:800 16px var(--head);letter-spacing:.04em}
+.links{margin-left:auto;display:flex;gap:4px;margin-right:8px}
+.navlink{min-height:44px;padding:0 12px;border-bottom:2px solid transparent;color:var(--muted);font:500 15px var(--body);white-space:nowrap}
+.navlink:hover{color:var(--text)}
+.pill-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--line-2);border-radius:999px;color:var(--text);font:700 14px var(--body);white-space:nowrap}
+.pill-btn:hover,.pill-btn[aria-expanded=true]{border-color:var(--accent);color:var(--accent)}
+.pill-btn svg.i{width:12px;height:12px;stroke-width:3.5}
+.narrow,.narrow-only{display:none}
+.menu{position:absolute;z-index:20;top:calc(100% + 1px);right:16px;width:min(340px,calc(100vw - 16px));max-height:calc(100dvh - 90px);overflow-y:auto;background:var(--card);border:1px solid var(--line-2);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.menu h2{margin:0;padding:14px 16px 4px;color:var(--accent);font:700 11px var(--body);letter-spacing:.2em;text-transform:uppercase}
+.menu .item{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:52px;padding:8px 16px;border-bottom:1px solid var(--line);color:var(--text);text-align:left;text-decoration:none;font:600 15px var(--body)}
+.menu .item:hover{background:var(--card-hover);color:var(--accent)}
+.menu .item[aria-current]::after{content:"●";color:var(--accent);font-size:12px}
 .brand img{width:40px;height:40px;border-radius:50%;display:block}
-.mid{display:flex;align-items:center;gap:4px}
+.mid{display:flex;align-items:center;justify-content:center;gap:4px;padding:0 8px 6px}
 .ib{width:48px;height:48px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--text);padding:0}
 .ib:hover:not(:disabled),.ib[aria-expanded=true]{background:var(--card);color:var(--accent)}
 .ib:disabled{color:var(--line-2);cursor:default}
-.ib .aa{font:700 19px var(--head)}
 .pick{min-height:48px;display:inline-flex;align-items:center;gap:8px;padding:0 18px;border:1px solid var(--line-2);border-radius:999px;color:var(--text);font:700 16px var(--head);white-space:nowrap}
 .pick:hover{border-color:var(--accent);color:var(--accent)}
 .pick svg.i{width:16px;height:16px;stroke-width:3.25}
@@ -183,7 +192,6 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
 #vpNotes li{padding:12px 0;border-top:1px solid var(--line);font-size:16px;overflow-wrap:break-word}
 #vpNotes b{display:block;color:var(--accent);font-size:14px}
 .row{margin-bottom:24px}
-#install{display:flex;width:100%;margin-bottom:12px}
 .row:last-child{margin:0}
 .row>span{display:block;margin-bottom:8px;color:var(--text);font-weight:600;font-size:15px}
 .row>label{display:block;margin-bottom:4px;color:var(--text);font-weight:600;font-size:15px}
@@ -199,19 +207,32 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
 @media(min-width:641px){#foot .pick{display:none}#foot{justify-content:center;gap:24px}}
 @media(max-width:640px){
-  .bar{padding:6px 8px;gap:0}
-  .brand span{display:none}
-  .side,.side.r{flex:none;gap:0}
-  .mid{gap:0;min-width:0}
-  .ib{width:44px}
+  .bar{padding:6px 8px;gap:6px}
+  .brand{margin-right:auto;font-size:15px;gap:10px}
+  .links,.wide{display:none}
+  .narrow{display:inline}
+  .narrow-only{display:block}
+  .menu{right:8px}
   .pick{padding:0 12px;font-size:15px}
   .pick.long .l{display:none}.pick.long .s{display:inline}
-  .mid .ib{display:none}.mid .pick{max-width:calc(100vw - 168px)}
-  #openRead{display:none}
+  .mid .ib{display:none}   /* the bar at the bottom turns pages on phones */
   html:not(.reading) #foot{display:flex}
   main{padding-top:32px}
   dialog:not(#set,#vp,#def){height:100dvh;border:0;border-radius:0;padding-top:env(safe-area-inset-top)}
   #vp,#def{width:100%;margin:auto 0 0;border-width:1px 0 0;border-radius:16px 16px 0 0;padding-bottom:env(safe-area-inset-bottom)}
+}
+
+/* keep clear of anything the phone draws at the sides, such as the status column of the iPhone Duo */
+:root{--safe-l:env(safe-area-inset-left,0px);--safe-r:env(safe-area-inset-right,0px)}
+.bar{padding-left:max(16px,calc(var(--safe-l) + 8px));padding-right:max(16px,calc(var(--safe-r) + 8px))}
+.mid{padding-left:max(8px,var(--safe-l));padding-right:max(8px,var(--safe-r))}
+.menu{right:max(16px,calc(var(--safe-r) + 8px))}
+main{padding-left:max(24px,calc(var(--safe-l) + 16px));padding-right:max(24px,calc(var(--safe-r) + 16px))}
+#foot{padding-left:max(8px,var(--safe-l));padding-right:max(8px,var(--safe-r))}
+@media(max-width:640px){
+  .bar{padding-left:max(8px,var(--safe-l));padding-right:max(8px,var(--safe-r))}
+  .menu{right:max(8px,var(--safe-r));max-width:calc(100vw - 16px - var(--safe-l) - var(--safe-r))}
+  dialog{padding-left:var(--safe-l);padding-right:var(--safe-r)}
 }
 </style>
 </head>
@@ -228,18 +249,29 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
 
 <header>
   <div class="bar">
-    <div class="side"><a class="brand" href="../" aria-label="Zur Startseite von back2church"><img src="../assets/logo.png" alt="" width="40" height="40"></a></div>
-    <nav class="mid" aria-label="Kapitel">
-      <button class="ib" id="prev" type="button" aria-label="Voriges Kapitel" title="Voriges Kapitel"><svg class="i"><use href="#left"/></svg></button>
-      <button class="pick" id="pick" type="button" aria-haspopup="dialog" title="Buch und Kapitel wählen"><span class="l" id="pickL">1. Mose 1</span><span class="s" id="pickS">1Mo 1</span><svg class="i"><use href="#down"/></svg></button>
-      <button class="ib" id="next" type="button" aria-label="Nächstes Kapitel" title="Nächstes Kapitel"><svg class="i"><use href="#right"/></svg></button>
+    <a class="brand" href="./" aria-label="Start der Bibel"><img src="../assets/logo.png" alt="" width="40" height="40"><span>Bibel</span></a>
+    <nav class="links" aria-label="Bibel">
+      <button class="navlink" data-do="book" type="button">Buch</button>
+      <button class="navlink" id="openSearch" type="button" aria-haspopup="dialog">Suche</button>
+      <button class="navlink" id="openRead" type="button">Nur Text</button>
     </nav>
-    <div class="side r">
-      <button class="ib" id="openRead" type="button" aria-label="Nur Text" title="Nur Text"><svg class="i"><use href="#read"/></svg></button>
-      <button class="ib" id="openSearch" type="button" aria-haspopup="dialog" aria-label="Suchen" title="Suchen"><svg class="i"><use href="#search"/></svg></button>
-      <button class="ib" id="openSet" type="button" aria-haspopup="dialog" aria-label="Darstellung" title="Darstellung"><span class="aa" aria-hidden="true">Aa</span></button>
+    <button class="pill-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu"><span class="narrow">Menü</span><span class="wide">Apps</span><svg class="i"><use href="#down"/></svg></button>
+    <button class="pill-btn" id="openSet" type="button" aria-haspopup="dialog" aria-label="Darstellung" title="Darstellung">Aa</button>
+    <div class="menu" id="menu" hidden>
+      <div class="narrow-only"><h2>In dieser App</h2>
+        <button class="item" data-do="book" type="button">Buch wählen</button>
+        <button class="item" data-do="search" type="button">Suche</button>
+        <button class="item" data-do="read" type="button">Nur Text</button>
+      </div>
+      <h2>Unsere Apps</h2><a class="item" href="../"><span>back2church</span></a><a class="item" href="https://back2church.github.io/praise-songs-with-subs/"><span>Lobpreis-Player</span></a><a class="item" href="https://gospel.back2church.org/?lang=de"><span>Gospel-App</span></a><a class="item" href="./" aria-current="true"><span>Bibel</span></a><a class="item" href="../wiki/"><span>Wiki</span></a>
+      <button class="item" id="install" type="button">Diese App installieren</button>
     </div>
   </div>
+  <nav class="mid" aria-label="Kapitel">
+    <button class="ib" id="prev" type="button" aria-label="Voriges Kapitel" title="Voriges Kapitel"><svg class="i"><use href="#left"/></svg></button>
+    <button class="pick" id="pick" type="button" aria-haspopup="dialog" title="Buch und Kapitel wählen"><span class="l" id="pickL">1. Mose 1</span><span class="s" id="pickS">1Mo 1</span><svg class="i"><use href="#down"/></svg></button>
+    <button class="ib" id="next" type="button" aria-label="Nächstes Kapitel" title="Nächstes Kapitel"><svg class="i"><use href="#right"/></svg></button>
+  </nav>
 </header>
 
 <main>
@@ -332,8 +364,6 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
       <button type="button" role="switch" class="sw" data-sw="title" data-on="on" data-off="off">Kapiteltitel<i aria-hidden="true"></i></button>
       <button type="button" role="switch" class="sw" data-sw="alt" data-on="on" data-off="off">Alternativen in Klammern<i aria-hidden="true"></i></button>
     </div>
-    <button class="btn" id="install" type="button" hidden>App installieren</button>
-    <p class="hint" id="installHint" hidden>Tippe unten auf «Teilen» (□↑) und dann auf «Zum Home-Bildschirm».</p>
     <button class="btn ghost" id="openInfo" type="button">Über diese Übersetzung</button>
   </div>
 </dialog>
@@ -720,14 +750,28 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
   /* install as its own app */
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('../sw.js').catch(() => {});
   let installEvent = null;
-  addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvent = e; $('install').hidden = false; });
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvent = e; });
   addEventListener('appinstalled', () => { installEvent = null; $('install').hidden = true; });
-  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-  if (!standalone && (/iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1))) $('install').hidden = false;
+  $('install').hidden = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  // Without a browser prompt (iPhone, iPad, Safari, or already offered) explain the way by hand.
   $('install').onclick = async () => {
-    if (!installEvent) { $('installHint').hidden = false; return; }
-    installEvent.prompt(); await installEvent.userChoice; installEvent = null; $('install').hidden = true;
+    menu(false);
+    if (installEvent) { installEvent.prompt(); await installEvent.userChoice; installEvent = null; return; }
+    $('tip').textContent = ios ? 'Tippe auf «Teilen» (□↑) und dann auf «Zum Home-Bildschirm».' : 'Öffne das Menü deines Browsers und wähle «App installieren» oder «Zum Startbildschirm hinzufügen».';
+    $('tip').classList.add('on'); clearTimeout(tipTimer); tipTimer = setTimeout(() => $('tip').classList.remove('on'), 8000);
   };
+
+  /* menu */
+  function menu(open){ $('menu').hidden = !open; $('menuBtn').setAttribute('aria-expanded', open); }
+  $('menuBtn').onclick = () => menu($('menu').hidden);
+  addEventListener('click', e => { if (!e.target.closest('#menu, #menuBtn')) menu(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !$('menu').hidden) { menu(false); $('menuBtn').focus(); } });
+  $('menu').addEventListener('click', e => { if (e.target.closest('a')) menu(false); });
+  document.querySelectorAll('[data-do]').forEach(x => x.onclick = e => {
+    e.stopPropagation(); menu(false);
+    if (x.dataset.do === 'book') $('pick').click(); else if (x.dataset.do === 'search') $('openSearch').click(); else read(true);
+  });
 
   async function start(){
     try { books = ndueNumbering.index(await json('index.json')); }
